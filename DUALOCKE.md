@@ -179,6 +179,12 @@ Estas son las reglas que usaban en Platino. La idea es mantenerlas lo más parec
     - **Al montar el equipo en Showdown** (Jorge, 24/11/2026, primer combate):
       - El formato es **[Gen 9] Custom Game**, porque las habilidades y los movimientos de la semilla no son legales en los otros.
       - Hay habilidades que en Showdown no funcionan igual que en el juego. **Evocarrecuerdos** (Embody Aspect) solo se activa con Ogerpon: en el juego, el Armaldo de Jorge subía Velocidad al entrar, y en Showdown no. Hay que tenerlo en cuenta al elegir el equipo.
+      - **El equipo, sacado de la partida (Miguel, 01/12/2026): `tools/dualocke/pokepaste.py`.**
+        - **Cómo se usa:** guarda en el juego y lanza `python tools/dualocke/pokepaste.py "partida.sav" --rom "partida.gba"` desde la raíz del repo. Con `--salida equipo.txt` lo escribe en un archivo. En Showdown: Teambuilder → New Team → Import from text, y pegar.
+        - **Qué saca:** el equipo de la última partida guardada, en el formato de Showdown y con los nombres en inglés: mote, especie (con las formas regionales: "Tauros-Paldea-Combat"), sexo, variocolor, objeto, habilidad, nivel, naturaleza (con las mentas), EVs, IVs y movimientos.
+        - **No hace falta compilar.** Lee la partida (`include/save.h`: la copia más nueva y, en la SaveBlock1, el equipo) y descifra cada Pokémon como `src/pokemon.c`. Los números y los nombres salen de los `.h` del repo, así que el repo tiene que estar en la versión de la ROM (o en una con los mismos números de especies, movimientos, objetos y habilidades).
+        - **La habilidad sale de la ROM:** con el randomizer, cada especie tiene las suyas según la semilla (`sDualockeHabilidades`). El script busca esa tabla en la ROM: tiene vacíos los mismos huecos que el original, y eso la distingue de cualquier otra cosa. Con la ROM de Miguel (9.1), 1.361 especies tienen habilidades distintas de las originales. Sin `--rom`, pone las del juego original y avisa.
+        - **Megas:** al megaevolucionar en Showdown, la habilidad es la de Showdown, no la de la semilla.
   - El ganador de cada tanda tiene **2 capturas extra** en la siguiente ruta no visitada (+ un objeto evolutivo si no es obtenible antes del postgame). El perdedor, **1 captura extra** con las mismas condiciones.
 
 ### Qué regla se hace dentro del juego y cuál no
@@ -1373,6 +1379,7 @@ Quién hace cada cosa y cómo se sube: sección 13.
 | Mapa interactivo (mundo, plantas, capas, buscador, zonas de captura) | `MAPA.html` (`tools/dualocke/mapa_interactivo.py` y `tools/dualocke/mapa/plantilla.html`) |
 | Emulador sin pantalla y ROM de pruebas (`make DUALOCKE_PRUEBA=1`) | `tools/dualocke/emulador/`, `src/dualocke_prueba.c`, `include/dualocke_prueba.h`; ganchos con `#ifdef DUALOCKE_PRUEBA` en `main_menu.c`, `new_game.c`, `overworld.c`, `field_weather_effect.c` y `trainer_see.c` |
 | Bot que se pasa el juego con la ROM normal | `tools/dualocke/bot/` (`piloto.py`; ver su `README.md`) |
+| El equipo de la partida para Showdown (Pokepaste) | `tools/dualocke/pokepaste.py` |
 | Evolución por nivel de los entrenadores normales | `tools/dualocke/evolucionar_entrenadores.py` |
 | Entrenadores | `src/data/trainers.party` |
 | Tiendas | scripts de cada mapa en `data/maps/*/scripts.inc` (`pokemart`) |
