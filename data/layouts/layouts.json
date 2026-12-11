@@ -9648,7 +9648,7 @@
       "id": "LAYOUT_CIELO_TORMENTOSO",
       "name": "CieloTormentoso_Layout",
       "width": 27,
-      "height": 19,
+      "height": 23,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Pacifidlog",
       "border_filepath": "data/layouts/CieloTormentoso/border.bin",
@@ -9677,10 +9677,10 @@
     {
       "id": "LAYOUT_GUARIDA_TORCIDA",
       "name": "GuaridaTorcida_Layout",
-      "width": 20,
-      "height": 30,
+      "width": 31,
+      "height": 31,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
+      "secondary_tileset": "gTileset_Fortree",
       "border_filepath": "data/layouts/GuaridaTorcida/border.bin",
       "blockdata_filepath": "data/layouts/GuaridaTorcida/map.bin"
     },
@@ -9707,8 +9707,8 @@
     {
       "id": "LAYOUT_ISLA_CRECIENTE",
       "name": "IslaCreciente_Layout",
-      "width": 33,
-      "height": 28,
+      "width": 40,
+      "height": 34,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Rustboro",
       "border_filepath": "data/layouts/IslaCreciente/border.bin",

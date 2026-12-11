@@ -102,13 +102,14 @@ Todo lo grande ya está en `master`: reglas del locke, randomizer, equilibrio y 
 - [ ] **Hoja Antigua:** al vencer o capturar al dominante del BOSQUE ESPEJISMO, después del premio, te da la Hoja Antigua. Sale el BOSQUE SIN SENDA en el mapa de VUELO (al este del BOSQUE PETALIA).
 - [ ] **Escama Fabulosa** (ISLA ESPEJISMO) y **Raíz Retorcida** (CUEVA ESPEJISMO): al cogerlas, salen la CUEVA FABULOSA (al norte de la RUTA 134) y la GUARIDA TORCIDA (al norte del MONTE CENIZO).
 - [ ] **Talismán Clima:** con la flauta, el científico del INSTITUTO METEOROLÓGICO (2F, el que da Castform) te reta. Se puede decir que no. En el combate, el Castform tiene aura y **no se puede capturar** (la Ball no deja). Si pierdes o huyes, se puede repetir. Si ganas, te da el talismán y sale el CIELO TORMENTOSO (sobre ARBORADA). Después, el científico habla como siempre.
-- [ ] **CIELO TORMENTOSO:** tormenta con rayos, sin la puerta de bajada. El dominante tapa la Piedra Trueno: al irse el dominante, se coge.
+- [ ] **CIELO TORMENTOSO:** tormenta con rayos; tres terrazas con escaleras en zigzag hasta el altar. No hay grietas ni agujeros. El dominante tapa la Piedra Trueno: al irse el dominante, se coge.
 - [ ] **BOSQUE SIN SENDA:** niebla; sendas de hierba muy alta. Gema del Lago arriba a la izquierda; dominante arriba a la derecha.
 - [ ] **CUEVA FABULOSA:** la sala de dragones; sin agujeros de salida. Gema del Lago en el centro; dominante arriba a la derecha.
-- [ ] **GUARIDA TORCIDA:** el hielo resbala. Se llega al dominante (arriba, en un hueco), a la Gema del Lago (abajo a la izquierda) y a la Piedra Hielo. De algunos huecos solo se sale con VUELO.
+- [ ] **GUARIDA TORCIDA:** nieve; laberinto de árboles en anillos. Desde la llegada se da la vuelta entera a cada anillo hasta el claro del centro (dominante). La Gema del Lago y la Piedra Hielo están al final de los anillos.
 - [ ] **CAVERNA ANÓNIMA:** sale con las tres Gemas del Lago (junto a ARRECÍPOLIS). Pluma Lunar al fondo, a la derecha del lago. Con ella sale la ISLA CRECIENTE (al sureste de la RUTA 129).
 - [ ] **Emblema Llanura:** el anciano de la casa 5 de PACIFIDLOG. Con la flauta y sin los tres dominantes (SIN SENDA, FABULOSA, TORCIDA), te dice dónde están. Con los tres, te da el emblema y sale la LLANURA IGNOTA (al sur de la RUTA 131). Sin la flauta, o ya con el emblema, habla como siempre de la ISLA ESPEJISMO.
-- [ ] **LLANURA IGNOTA** e **ISLA CRECIENTE:** llegada (centro de abajo / muelle), dominante, objetos y salvajes.
+- [ ] **LLANURA IGNOTA:** llegada (centro de abajo), dominante, objetos y salvajes.
+- [ ] **ISLA CRECIENTE:** forma de luna; llegada en la punta de abajo, dominante en la de arriba, Piedra Lunar en el islote de la laguna (con SURF).
 - [ ] **Cada lugar:** su cartel, su zona de captura propia y su dominante (aura, captura, premio, no vuelve).
 - [ ] **Partida de antes:** carga bien, y los flags nuevos salen a 0.
 

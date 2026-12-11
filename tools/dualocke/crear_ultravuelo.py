@@ -152,6 +152,9 @@ def guardar_layout(carpeta, ancho, alto, celdas, base):
         j = texto.index("}", i)
         trozo = re.sub(r'"width": \d+', f'"width": {ancho}', texto[i:j])
         trozo = re.sub(r'"height": \d+', f'"height": {alto}', trozo)
+        # y si cambia de gráficos (la GUARIDA TORCIDA era una cueva), también
+        trozo = re.sub(r'"primary_tileset": "\w+"', f'"primary_tileset": "{base["primary_tileset"]}"', trozo)
+        trozo = re.sub(r'"secondary_tileset": "\w+"', f'"secondary_tileset": "{base["secondary_tileset"]}"', trozo)
         texto = texto[:i] + trozo + texto[j:]
         escribir("data/layouts/layouts.json", texto)
     else:
@@ -457,22 +460,60 @@ LLAVES = {"ISLA": ("ITEM_EON_FLUTE", 1), "BOSQUE": ("ITEM_EON_FLUTE", 1), "CUEVA
 
 # CIELO TORMENTOSO: la cima del PILAR CELESTE, con tormenta. En Rubí Omega y Zafiro Alfa las nubes de tormenta se
 # cruzan volando; aquí es un lugar sobre las nubes. La puerta de bajada y su marco se tapan con la pared.
+# El CIELO TORMENTOSO (Miguel, 11/12/2026: "son poco creativos"): con las piezas de la cima del PILAR CELESTE,
+# tres terrazas que suben en zigzag hasta un altar rodeado de rocas. Sin las grietas del pilar (MB_CRACKED_FLOOR y
+# MB_CRACKED_FLOOR_HOLE): aquí no hay piso de abajo al que caer (Miguel: "no se puede avanzar").
+# Cada letra del plano copia la casilla del PILAR CELESTE que dice TORMENTA_PIEZAS (con su altura y colisión).
+TORMENTA_PIEZAS = {
+    "S": (0, 0),                                   # cielo
+    "n": (0, 3), "P": (3, 3),                      # borde de arriba y sus columnas
+    ".": (0, 5),                                   # suelo (sin las grietas: se rompen y te caes)
+    "o": (0, 4), "O": (13, 4), "r": (23, 4),       # rocas
+    "w": (0, 13), "v": (0, 14),                    # el muro entre terrazas
+    "L": (10, 13), "a": (11, 13), "b": (12, 13), "R": (13, 13),   # la escalera (arriba)
+    "J": (10, 14), "A": (11, 14), "B": (12, 14), "K": (13, 14),   # la escalera (abajo)
+    "h": (0, 15), "q": (1, 15),                    # la sombra del muro
+    "z": (0, 18), "Z": (0, 19),                    # el borde de abajo
+}
+TORMENTA_PLANO = """
+SSSSSSSSSSSSSSSSSSSSSSSSSSS
+SSSSSSSSSSSSSSSSSSSSSSSSSSS
+SSSSSSSSSSSSSSSSSSSSSSSSSSS
+nnnPnnnPnnnPPPPPnnnPnnnPnnn
+.........oO.....Oo.........
+..r.....o.........o.....r..
+........O.........O........
+........o.........o........
+....o....oO.....Oo....o....
+...........................
+wwwLabRwwwwwwwwwwwwwwwwwwww
+vvvJABKvvvvvvvvvvvvvvvvvvvv
+qhqhhhhqhqhqhqhqhqhqhqhqhqh
+..o....o...........r....o..
+............r..............
+..r........o...........o...
+wwwwwwwwwwwwwwwwwwwLabRwwww
+vvvvvvvvvvvvvvvvvvvJABKvvvv
+qhqhqhqhqhqhqhqhqhqhhhhqhqh
+.....r.................o...
+.o..........o..............
+zzzzzzzzzzzzzzzzzzzzzzzzzzz
+ZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+"""
 TORMENTA = {
-    "base": "SkyPillar_Top", "caja": (0, 0, 27, 19), "tipo": "MAP_TYPE_ROUTE",
-    "retoques": [((x, y), (x + 4, y)) for x in (15, 16, 17) for y in (13, 14)],   # la puerta y su marco
-    "llegada": (11, 16),             # abajo, donde se sube por la escalera
-    "dominante": (14, 7, "SPECIES_PIDGEOT", 70, "ITEM_DAMP_ROCK"),   # donde estaba Rayquaza
+    "piezas": (TORMENTA_PLANO, TORMENTA_PIEZAS), "base": "SkyPillar_Top", "tipo": "MAP_TYPE_ROUTE",
+    "llegada": (3, 19),              # abajo a la izquierda
+    "dominante": (13, 6, "SPECIES_PIDGEOT", 70, "ITEM_DAMP_ROCK"),   # en el altar de arriba
     "objetos": [
-        (0x102D, "bola", "ITEM_THUNDER_STONE", 14, 5),        # detrás del dominante
-        (0x102E, "oculta", "ITEM_ELECTIRIZER", 11, 11),
-        (0x102F, "oculta", "ITEM_ZAP_PLATE", 17, 10),
+        (0x102D, "bola", "ITEM_THUNDER_STONE", 13, 4),
+        (0x102E, "oculta", "ITEM_ELECTIRIZER", 1, 14),
+        (0x102F, "oculta", "ITEM_ZAP_PLATE", 25, 19),
     ],
     "musica": "MUS_ABNORMAL_WEATHER",
     "tiempo": "WEATHER_RAIN_THUNDERSTORM",
 }
 
-# BOSQUE SIN SENDA: como el de ORAS, sin camino: árboles cerrados y sendas de hierba muy alta que se retuercen
-# entre claros, con niebla. Pintado con el autotile, como el BOSQUE ESPEJISMO.
+
 SENDA_PLANO = """
 TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
 TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
@@ -534,19 +575,53 @@ FABULOSA = {
     "tiempo": "WEATHER_NONE",
 }
 
-# GUARIDA TORCIDA: la sala de hielo de la CUEVA CORAL (marea baja), entera: se resbala por el hielo.
+# GUARIDA TORCIDA (Miguel, 11/12/2026: "son poco creativos"; antes era la sala de hielo de la CUEVA CORAL, la misma
+# que la CUEVA HELADA de la ISLA NEVADA): un laberinto de árboles en anillos, bajo la nieve. Cada anillo tiene un
+# solo hueco y un tapón, así que el camino se retuerce hasta el claro del centro, donde espera el dominante.
+TORCIDA_PLANO = """
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTT.,,,....,,,....,,,....,,,TTT
+TTT,,,....,,,....,,,....,,,.TTT
+TTT,,....,,,....,,,....,,,..TTT
+TTT,..TTTTTTTTTTTTTTTTTTT...TTT
+TTT...TTTTTTTTTTTTTTTTTTT...TTT
+TTT...TT........,,,,,,,TT..,TTT
+TTT..,TT........,,,,,,,TT.,,TTT
+TTT.,,TT..TTTT...TTTT,,TT,,,TTT
+TTT,,,TT..TTTT...TTTT,,TT,,.TTT
+TTT,,.TT..TT.......TT,,TT,..TTT
+TTT,..TT..TT.......TT,,TT...TTT
+TTT...TT..TT.......TT,,TT...TTT
+TTT...TT..TT.......TT,,TT..,TTT
+TTT,,,TT..TT.......TT,,TT.,,TTT
+TTT,,,TT..TT.......TT,,TT,,,TTT
+TTT,,,TT..TT.......TT,,TT,,.TTT
+TTT,,,TT..TTTTTTTTTTT,,TT,..TTT
+TTT,,,TT..TTTTTTTTTTT,,TT...TTT
+TTT,,,TT.........TT,,,,TT...TTT
+TTT,,,TT.........TT,,,,TT..,TTT
+TTT,,,TTTTTTTT...TTTTTTTT.,,TTT
+TTT,,,TTTTTTTT...TTTTTTTT,,,TTT
+TTT,,,,,,.,TT....,,,....,,,.TTT
+TTT,,,,,,,,TT...,,,....,,,..TTT
+TTT,,,,,,,,TT..,,,....,,,...TTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+"""
 TORCIDA = {
-    "base": "ShoalCave_LowTideIceRoom", "caja": (0, 0, 20, 30), "tipo": "MAP_TYPE_ROUTE",
-    "retoques": [],
-    "llegada": (16, 11),             # junto a la escalera (de adorno)
-    "dominante": (12, 7, "SPECIES_ABOMASNOW", 70, "ITEM_NEVER_MELT_ICE"),   # en un hueco bajo el hielo de arriba
-    "objetos": [                     # (la parte alta del centro queda de paisaje: en el juego no se llega)
-        (0x1036, "bola", "ITEM_LAKE_GEM", 8, 22),
-        (0x1037, "oculta", "ITEM_ICY_ROCK", 2, 15),
-        (0x1038, "bola", "ITEM_ICE_STONE", 5, 26),
+    "plano": TORCIDA_PLANO, "base_graficos": "Route119", "tipo": "MAP_TYPE_ROUTE",
+    "llegada": (5, 26),              # en el pasillo de fuera, abajo a la izquierda
+    "dominante": (15, 15, "SPECIES_ABOMASNOW", 70, "ITEM_NEVER_MELT_ICE"),   # en el claro del centro
+    "objetos": [
+        (0x1036, "bola", "ITEM_LAKE_GEM", 20, 21),        # al final del anillo de en medio
+        (0x1037, "oculta", "ITEM_ICY_ROCK", 15, 4),
+        (0x1038, "bola", "ITEM_ICE_STONE", 13, 26),       # al final del anillo de fuera
     ],
     "musica": "MUS_SEALED_CHAMBER",
-    "tiempo": "WEATHER_NONE",
+    "tiempo": "WEATHER_SNOW",
 }
 
 # CAVERNA ANÓNIMA: la parte de abajo de la sala de Kyogre de la CAVERNA ABISAL (sala 9): un pasillo que baja hasta
@@ -611,15 +686,54 @@ LLANURA = {
 
 # ISLA CRECIENTE: la ISLA SUR por fuera (bosque, acantilados, playa y muelle), sin barco, cartel ni PNJ. La entrada
 # al bosque de dentro se cierra con árboles (copiados de los de al lado, con la misma paridad).
+# La ISLA CRECIENTE tiene forma de luna creciente (Miguel, 11/12/2026: "son poco creativos"): un arco de arena con
+# bosque y hierba por dentro, abierto hacia una laguna con un islote. Se pinta como las islas del sur
+# (crear_islas_sur.py): m mar, b bajío, s arena, c camino, . hierba, , hierba alta, * flores, T árbol grande,
+# X roca de mar, W roca con remolino.
+CRECIENTE_PLANO = """
+mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+mmmmmmmmmmmmmmmbbbbbbbbmmmmmmmmmmmmmmmmm
+mmWWmmmmmmmbbbbbbbbbbbbmmmmmmmmmmmmmmmmm
+mmWWmmmmmbbbbbbbbssssbbmmmmmmmmmmmmmmmmm
+mmmmmmmmbbbbbssssssssbbmmmmmmmmmmmmXXmmm
+mmmmmmmbbbbsssssssssbbbmmmmmmmmmmmmXXmmm
+mmmmmmbbbbssssscsssbbbbmmmmmmmmmmmmmmmmm
+mmmmmbbbbsssscccsssbbbmmmmmmmmmmmmmmmmmm
+mmmmbbbbsssscc.cssbbbmmmmbbbbbbbmmmmmmmm
+mmmmbbbsssscc..cssbbbmmmmbbbbbbbmmmmmmmm
+mmmbbbsssscc.,,cssbbmmmmmbbsssbbmmmmmmmm
+mmmbbbssscc..,,cssbbmmmmmbbsssbbmmmmmmmm
+mmmbbssscc...,,cssbbmmmmmbbsssbbmmmmmmmm
+mmmbbsssc....,,cssbbmmmmmbbbbbbbmmmmmmmm
+mmbbbsscc......cssbbbmmmmbbbbbbbmmmmmmmm
+mmbbbsscTT.....cssbbbmmmmmmmmmmmmWWmmmmm
+mmbbssscTT.,,,,csssbbbmmmmmmmmmmmWWmmmmm
+mmbbssscTT.,,,,csssbbbbmmmmmmmmmmmmmmmmm
+mmbbssscTT.,,,,ccsssbbbbmmmmmmmmmmmmmmmm
+mmbbssscTT.,,,,.cssssbbbbbmmmmbbbbbmmmmm
+mmbbbssc........ccssssbbbbbbbbbbbbbmmmmm
+mmbbbsscc...*....ccsssssbbbbbbbbsbbmmmmm
+mmmbbsssc.....TT..ccsssssssssssssbbmmmmm
+mmmbbssscc,,,.TT,,,cccsssssssssssbbmmmmm
+mmmbbbssscc,,.TT,,,,TTcccccccsssbbbmmmmm
+mmmbbbsssscc..TT,,,,TT....ccssssbbbmmmmm
+mmmmbbbsssscc.TT....TT.*.ccssssbbbmmmmmm
+mmmmbbbbsssscc...*......ccssssbbbbmmmmmm
+mmmmmbbbbssssccc......cccssssbbbbmmmXXmm
+mmmmmmbbbbsssssccccccccsssssbbbbmmmmXXmm
+mmmmmmmbbbbssssssssssssssssbbbbmmmmmmmmm
+mmmmmmmmbbbbbssssssssssssbbbbbmmmmmmmmmm
+mmmmmmmmmbbbbbbbbssssbbbbbbbbmmmmmmmmmmm
+mmmmmmmmmmmmbbbbbbbbbbbbbbbmmmmmmmmmmmmm
+"""
 CRECIENTE = {
-    "base": "SouthernIsland_Exterior", "caja": (0, 0, 33, 28), "tipo": "MAP_TYPE_OCEAN_ROUTE",
-    "retoques": [((x, y), (x - 2, y)) for x in (14, 15) for y in (4, 5, 6)] + [((16, 7), (15, 7))],
-    "llegada": (14, 22),             # en el muelle
-    "dominante": (14, 7, "SPECIES_ALAKAZAM", 70, "ITEM_TWISTED_SPOON"),   # donde estaba la entrada al bosque
+    "isla": CRECIENTE_PLANO, "base_graficos": "SouthernIsland_Exterior", "tipo": "MAP_TYPE_OCEAN_ROUTE",
+    "llegada": (29, 22),             # en la punta de abajo de la luna
+    "dominante": (17, 4, "SPECIES_ALAKAZAM", 70, "ITEM_TWISTED_SPOON"),   # en la punta de arriba
     "objetos": [
-        (0x103F, "bola", "ITEM_MOON_STONE", 25, 10),
-        (0x1040, "oculta", "ITEM_STARDUST", 22, 8),
-        (0x1041, "oculta", "ITEM_COMET_SHARD", 17, 9),
+        (0x103F, "bola", "ITEM_MOON_STONE", 28, 11),      # en el islote de la laguna (con SURF)
+        (0x1040, "oculta", "ITEM_STARDUST", 6, 20),       # en la playa de fuera
+        (0x1041, "oculta", "ITEM_COMET_SHARD", 17, 24),   # en la hierba alta
     ],
     "musica": "MUS_ROUTE118",
     "tiempo": "WEATHER_NONE",
@@ -651,10 +765,35 @@ def crear_pintado(carpeta, d):
     return guardar_layout(carpeta, ancho, alto, c, LAYOUTS[base])
 
 
+def crear_isla_pintada(carpeta, d):
+    import crear_islas_sur as islas
+    base = json.loads(leer(f"data/maps/{d['base_graficos']}/map.json"))["layout"]
+    filas, ancho, alto, c = islas.dibujar(d["isla"], {})
+    for (x, y) in [d["llegada"], d["dominante"][:2]] + [o[3:5] for o in d["objetos"]]:
+        assert filas[y][x] in "sc.,*" and not (c[y * ancho + x] >> 10) & 3, ("sitio fuera del suelo", carpeta, x, y)
+    return guardar_layout(carpeta, ancho, alto, c, LAYOUTS[base])
+
+
+def crear_por_piezas(carpeta, d):
+    plano, piezas = d["piezas"]
+    m = json.loads(leer(f"data/maps/{d['base']}/map.json"))
+    base = LAYOUTS[m["layout"]]
+    W = base["width"]
+    todo = struct.unpack(f"<{W * base['height']}H", open(base["blockdata_filepath"], "rb").read())
+    filas = plano.strip().splitlines()
+    alto, ancho = len(filas), len(filas[0])
+    assert all(len(f) == ancho for f in filas), "las filas del plano no miden lo mismo"
+    c = [todo[piezas[ch][1] * W + piezas[ch][0]] for f in filas for ch in f]
+    for (x, y) in [d["llegada"], d["dominante"][:2]] + [o[3:5] for o in d["objetos"]]:
+        assert not (c[y * ancho + x] >> 10) & 3, ("sitio con colisión", carpeta, x, y)
+    return guardar_layout(carpeta, ancho, alto, c, base)
+
+
 def crear_especiales():
     for clave, carpeta in ESPECIALES:
         d = globals()[clave]
-        layout = crear_pintado(carpeta, d) if "plano" in d else crear_recorte(carpeta, d)
+        layout = (crear_pintado(carpeta, d) if "plano" in d else crear_isla_pintada(carpeta, d) if "isla" in d
+                  else crear_por_piezas(carpeta, d) if "piezas" in d else crear_recorte(carpeta, d))
         crear_mapa(carpeta, clave, d, layout, d["tipo"])
 
 

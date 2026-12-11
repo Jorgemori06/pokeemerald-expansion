@@ -91,11 +91,22 @@ Miguel: "Sí, sigue". Fotos enviadas: `fotos_zonas/32` a `38`.
   - en la CUEVA FABULOSA pasa lo mismo con la parte de arriba: se quedó de paisaje.
 - **Retoques vistos en las fotos:** la puerta del PILAR CELESTE y su marco, los agujeros de salida de las CATARATAS METEORO, la entrada al bosque y el cartel de la ISLA SUR, y la Roca Helada, que caía en una escalera.
 
+
+## Lugares menos parecidos a los del juego
+
+Miguel: "Están muy bien, pero son poco creativos, modifica un poco las zonas para que no parezcan las mismas, enséñamelas antes de cambiar nada". Se probaron cinco propuestas en una copia aparte (fotos enviadas). Miguel se quedó con tres:
+- **CIELO TORMENTOSO:** terrazas en zigzag hasta un altar. Miguel vio que no se podía avanzar: las grietas del pilar son suelo que se rompe y agujeros (`MB_CRACKED_FLOOR`, `MB_CRACKED_FLOOR_HOLE`), y aquí no hay piso de abajo. Se quitaron todas (también estaban en la versión de antes, el recorte de la cima). `alc.py` no mira los agujeros: se miró aparte que no quede ninguna pieza 0x236/0x237.
+- **GUARIDA TORCIDA:** laberinto de árboles en anillos con nieve (antes repetía la CUEVA HELADA).
+- **ISLA CRECIENTE:** isla con forma de luna creciente.
+- La CUEVA FABULOSA (con la cascada de la CATARATA METEORO) y la CAVERNA ANÓNIMA (dos lagos en uno) se quedan como antes: Miguel las prefería así.
+- Se probó a pintar cuevas con piezas aprendidas, como `autotile.py`, pero las paredes no salían bien y se dejó.
+
 ## Cómo se comprobó
 
 - `comprobar_zonas.py` (132 zonas de 144), `sin_salida.py`, `alcance.py` y `variantes.py`: 0.
 - Foto de la isla: `fotos_zonas/28`, enviada a Miguel.
 - Fase 2: `comprobar_zonas.py` (967 mapas, 0 fallos), `sin_salida.py`, `alcance.py`, `variantes.py`: 0. Fotos 29-31.
+- Lugares rehechos: `comprobar_zonas.py`, `sin_salida.py`, `alcance.py`, `variantes.py` y `graficos.py`: 0; recorridos con `alc.py`.
 - Fase 3: `comprobar_zonas.py` (974 mapas, 0 fallos), `sin_salida.py`, `alcance.py`, `variantes.py` y `graficos.py`: 0. Fotos 32-38. Recorridos de los once lugares, con `alc.py`.
 - **Sin compilar** (aquí no hay compilador): lo hará el CI o Jorge. Hay código C nuevo:
   - `dualocke_ultravuelo.c`;
