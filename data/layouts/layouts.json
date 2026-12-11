@@ -9713,6 +9713,71 @@
       "secondary_tileset": "gTileset_Rustboro",
       "border_filepath": "data/layouts/IslaCreciente/border.bin",
       "blockdata_filepath": "data/layouts/IslaCreciente/map.bin"
+    },
+    {
+      "id": "LAYOUT_ISLA_DOJO",
+      "name": "IslaDojo_Layout",
+      "width": 32,
+      "height": 24,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_SeviiIslands123",
+      "border_filepath": "data/layouts/IslaDojo/border.bin",
+      "blockdata_filepath": "data/layouts/IslaDojo/map.bin",
+      "layout_version": "frlg_dualocke"
+    },
+    {
+      "id": "LAYOUT_ISLA_DOJO_DOJO",
+      "name": "IslaDojo_Dojo_Layout",
+      "width": 17,
+      "height": 19,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_PewterGym",
+      "border_filepath": "data/layouts/IslaDojo_Dojo/border.bin",
+      "blockdata_filepath": "data/layouts/IslaDojo_Dojo/map.bin",
+      "layout_version": "frlg_dualocke"
+    },
+    {
+      "id": "LAYOUT_CENTRAL_TORMENTA",
+      "name": "CentralTormenta_Layout",
+      "width": 31,
+      "height": 24,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_PowerPlant",
+      "border_filepath": "data/layouts/CentralTormenta/border.bin",
+      "blockdata_filepath": "data/layouts/CentralTormenta/map.bin",
+      "layout_version": "frlg_dualocke"
+    },
+    {
+      "id": "LAYOUT_SELVA_ARBORADA",
+      "name": "SelvaArborada_Layout",
+      "width": 36,
+      "height": 30,
+      "border_width": 3,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_ViridianForest",
+      "border_filepath": "data/layouts/SelvaArborada/border.bin",
+      "blockdata_filepath": "data/layouts/SelvaArborada/map.bin",
+      "layout_version": "frlg_dualocke"
+    },
+    {
+      "id": "LAYOUT_SANTUARIO_ASTRAL",
+      "name": "SantuarioAstral_Layout",
+      "width": 25,
+      "height": 24,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_TanobyRuins",
+      "border_filepath": "data/layouts/SantuarioAstral/border.bin",
+      "blockdata_filepath": "data/layouts/SantuarioAstral/map.bin",
+      "layout_version": "frlg_dualocke"
     }
   ]
 }

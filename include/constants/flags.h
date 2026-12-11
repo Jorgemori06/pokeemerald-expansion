@@ -1707,6 +1707,21 @@
 #define FLAG_DUALOCKE_UV_OBJ_1021                0x1021 // IslaEspejismo: objeto
 #define FLAG_DUALOCKE_UV_OBJ_1020                0x1020 // IslaEspejismo: objeto
 
+// Dualocke: biomas con baldosas de Rojo Fuego (tools/dualocke/crear_biomas_rojo_fuego.py). Guardián
+// vencido o capturado y objetos (FLAG_DUALOCKE_RF_OBJ_<número>). Bloque 0x1100-0x111F.
+#define FLAG_DUALOCKE_GUARDIAN_ISLA_DOJO         0x1100 // IslaDojo_Dojo: guardián
+#define FLAG_DUALOCKE_GUARDIAN_CENTRAL           0x1101 // CentralTormenta: guardián
+#define FLAG_DUALOCKE_GUARDIAN_SELVA             0x1102 // SelvaArborada: guardián
+#define FLAG_DUALOCKE_GUARDIAN_SANTUARIO         0x1103 // SantuarioAstral: guardián
+#define FLAG_DUALOCKE_RF_OBJ_1108                0x1108 // IslaDojo: objeto
+#define FLAG_DUALOCKE_RF_OBJ_1109                0x1109 // IslaDojo: objeto
+#define FLAG_DUALOCKE_RF_OBJ_110A                0x110A // CentralTormenta: objeto
+#define FLAG_DUALOCKE_RF_OBJ_110B                0x110B // CentralTormenta: objeto
+#define FLAG_DUALOCKE_RF_OBJ_110C                0x110C // SelvaArborada: objeto
+#define FLAG_DUALOCKE_RF_OBJ_110D                0x110D // SelvaArborada: objeto
+#define FLAG_DUALOCKE_RF_OBJ_110E                0x110E // SantuarioAstral: objeto
+#define FLAG_DUALOCKE_RF_OBJ_110F                0x110F // SantuarioAstral: objeto
+
 // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
 #define SPECIAL_FLAGS_START                     0x4000
 #define FLAG_HIDE_MAP_NAME_POPUP                (SPECIAL_FLAGS_START + 0x0)

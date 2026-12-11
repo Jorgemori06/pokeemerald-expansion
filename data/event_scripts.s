@@ -515,6 +515,11 @@ gStdScripts_End::
 	.include "data/maps/CavernaAnonima/scripts.inc" @ Dualocke: Ultravuelo
 	.include "data/maps/LlanuraIgnota/scripts.inc" @ Dualocke: Ultravuelo
 	.include "data/maps/IslaCreciente/scripts.inc" @ Dualocke: Ultravuelo
+	.include "data/maps/IslaDojo/scripts.inc" @ Dualocke: baldosas de Rojo Fuego
+	.include "data/maps/IslaDojo_Dojo/scripts.inc" @ Dualocke: baldosas de Rojo Fuego
+	.include "data/maps/CentralTormenta/scripts.inc" @ Dualocke: baldosas de Rojo Fuego
+	.include "data/maps/SelvaArborada/scripts.inc" @ Dualocke: baldosas de Rojo Fuego
+	.include "data/maps/SantuarioAstral/scripts.inc" @ Dualocke: baldosas de Rojo Fuego
 	.include "data/scripts/shared_secret_base.inc"
 	.include "data/maps/BattleColosseum_2P/scripts.inc"
 	.include "data/maps/TradeCenter/scripts.inc"
