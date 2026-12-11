@@ -57,7 +57,9 @@ TRAMOS = {
         "DEWFORD_TOWN_GYM",
         "MARISMA_AZULIZA",  # al oeste de AZULIZA (crear_marisma_azuliza.py; Miguel, 17/11/2026)
         # al norte del BOSQUE PETALIA, con CORTE (crear_bosque_frondoso.py; Miguel, 17/11/2026)
-        "BOSQUE_FRONDOSO", "MANSION_OLVIDADA", "MANSION_OLVIDADA_DESVAN"],
+        "BOSQUE_FRONDOSO", "MANSION_OLVIDADA", "MANSION_OLVIDADA_DESVAN",
+        # Biomas con baldosas de Rojo Fuego (crear_biomas_rojo_fuego.py; Miguel, 11/12/2026): ISLA DOJO, en barca desde AZULIZA
+        "ISLA_DOJO", "ISLA_DOJO_DOJO"],
     3: ["ROUTE109", "ROUTE109_SEASHORE_HOUSE", "SLATEPORT_CITY",
         "SLATEPORT_CITY_OCEANIC_MUSEUM_*", "ROUTE110", "MAUVILLE_CITY", "ROUTE117",
         "MAUVILLE_CITY_GYM", "ROUTE110_TRICK_HOUSE_PUZZLE1",
@@ -80,7 +82,9 @@ TRAMOS = {
         # PRADO DE HADAS, al oeste del INSTITUTO METEOROLÓGICO (crear_prado_hadas.py; Miguel, 21/11/2026)
         "PRADO_HADAS", "ROUTE120", "FORTREE_CITY_GYM", "ROUTE110_TRICK_HOUSE_PUZZLE4",
         # BOSQUE SINIESTRO, al sur de la RUTA 123 (crear_bosque_siniestro.py; Miguel, 17/11/2026)
-        "BOSQUE_SINIESTRO"],
+        "BOSQUE_SINIESTRO",
+        # Biomas con baldosas de Rojo Fuego (crear_biomas_rojo_fuego.py; Miguel, 11/12/2026): CENTRAL TORMENTA (RUTA 118) y SELVA ARBORADA
+        "CENTRAL_TORMENTA", "SELVA_ARBORADA"],
     7: ["ROUTE121", "SAFARI_ZONE_*", "LILYCOVE_CITY", "MT_PYRE_*", "ROUTE122",
         "MAGMA_HIDEOUT_*", "AQUA_HIDEOUT_*", "ROUTE124", "ROUTE125", "SHOAL_CAVE_*",
         "ROUTE126", "ROUTE127", "MOSSDEEP_CITY", "MOSSDEEP_CITY_GYM", "ROUTE110_TRICK_HOUSE_PUZZLE5",
@@ -89,7 +93,9 @@ TRAMOS = {
         # ISLA NEVADA, al norte de la RUTA 124 (crear_isla_nevada.py)
         "ISLA_NEVADA", "ISLA_NEVADA_CUEVA",
         # PLAYA VOLCÁNICA, al oeste de la RUTA 122 (crear_playa_volcanica.py; Miguel, 17/11/2026)
-        "PLAYA_VOLCANICA"],
+        "PLAYA_VOLCANICA",
+        # Biomas con baldosas de Rojo Fuego (crear_biomas_rojo_fuego.py; Miguel, 11/12/2026): SANTUARIO ASTRAL (RUTA 125), con la 6.ª medalla
+        "SANTUARIO_ASTRAL"],
     8: ["MOSSDEEP_CITY_SPACE_CENTER_*", "UNDERWATER_*", "ROUTE128", "SEAFLOOR_CAVERN_*",
         "SOOTOPOLIS_CITY", "CAVE_OF_ORIGIN_*", "SKY_PILLAR_*", "ROUTE129", "ROUTE130",
         "ROUTE131", "PACIFIDLOG_TOWN", "ROUTE132", "ROUTE133", "ROUTE134",
@@ -467,6 +473,11 @@ ESTATICOS = [
     ("data/maps/CavernaAnonima/scripts.inc", "MAP_CAVERNA_ANONIMA", "tope"),
     ("data/maps/LlanuraIgnota/scripts.inc", "MAP_LLANURA_IGNOTA", "tope"),
     ("data/maps/IslaCreciente/scripts.inc", "MAP_ISLA_CRECIENTE", "tope"),
+    # Biomas con baldosas de Rojo Fuego (crear_biomas_rojo_fuego.py; Miguel, 11/12/2026)
+    ("data/maps/IslaDojo_Dojo/scripts.inc", "MAP_ISLA_DOJO_DOJO", "tope"),
+    ("data/maps/CentralTormenta/scripts.inc", "MAP_CENTRAL_TORMENTA", "tope"),
+    ("data/maps/SelvaArborada/scripts.inc", "MAP_SELVA_ARBORADA", "tope"),
+    ("data/maps/SantuarioAstral/scripts.inc", "MAP_SANTUARIO_ASTRAL", "tope"),
     # Dondozo y Tatsugiri de la MARISMA AZULIZA: la cala solo se alcanza con SURF (tramo 6)
     ("data/maps/MarismaAzuliza/scripts.inc", None, ("tope", 6)),
 ]

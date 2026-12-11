@@ -89,6 +89,11 @@ def dibujar(carpeta_mapa, salida, escala=1, rejilla=False, eventos=False):
     carpetas = carpetas_tilesets()
     paletas = carpetas_paletas()
     prim, sec = (Tileset(carpetas[l[k]], paletas.get(l[k])) for k in ('primary_tileset', 'secondary_tileset'))
+    # Los mapas de Rojo Fuego reparten distinto: 640 tiles y metatiles y 7 paletas en el primario.
+    frlg = l.get('layout_version') in ('frlg', 'frlg_dualocke')
+    TILES_PRIMARIO = 640 if frlg else 512
+    METATILES_PRIMARIO = 640 if frlg else 512
+    PALETAS_PRIMARIO = 7 if frlg else 6
 
     def paleta(n):
         ts = prim if n < PALETAS_PRIMARIO else sec

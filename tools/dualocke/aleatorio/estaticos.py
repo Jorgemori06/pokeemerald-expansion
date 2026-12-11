@@ -36,7 +36,9 @@ MAPAS_ISLAS = ("SouthernIsland_Interior", "FarawayIsland_Interior", "BirthIsland
                "CienagaToxica", "Cantera", "PradoHadas", "IslaDragon_Valle",
                # Ultravuelo (crear_ultravuelo.py): los dominantes
                "IslaEspejismo", "BosqueEspejismo", "CuevaEspejismo", "MonteEspejismo",
-               "CieloTormentoso", "BosqueSinSenda", "CuevaFabulosa", "GuaridaTorcida", "CavernaAnonima", "LlanuraIgnota", "IslaCreciente")
+               "CieloTormentoso", "BosqueSinSenda", "CuevaFabulosa", "GuaridaTorcida", "CavernaAnonima", "LlanuraIgnota", "IslaCreciente",
+               # Biomas con baldosas de Rojo Fuego (crear_biomas_rojo_fuego.py): los guardianes
+               "IslaDojo_Dojo", "CentralTormenta", "SelvaArborada", "SantuarioAstral")
 
 
 def _nivel_errantes():
