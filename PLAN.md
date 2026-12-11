@@ -31,7 +31,7 @@ Miguel probó la versión 8.5 (#114). **Las partidas de prueba siguen; el locke 
 
 Lo que eligió Miguel de lo investigado el 1/12/2026, cada cosa en su rama:
 1. **El Pokémon que te sigue:** siempre, sin opción para quitarlo. **Hecho** (rama `miguel/seguidor`; sin probar en el emulador).
-2. **Fondos de combate por bioma:** nieve, hielo, volcán, ciénaga… recoloreando los que hay.
+2. **Fondos de combate por bioma:** 12 biomas en 31 mapas, con los fondos del juego recoloreados. **Hecho** (rama `miguel/fondos-combate`; sin probar en el emulador).
 3. **Baldosas de Rojo Fuego** en algunas zonas nuevas, para que no parezcan de Esmeralda.
 
 Después, **los biomas que faltan** (A, E, G y H de la sección 3: Isla Dojo, Central de la tormenta, Selva de ARBORADA y Santuario astral).
