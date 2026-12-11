@@ -27,6 +27,16 @@ Miguel probó la versión 8.5 (#114). **Las partidas de prueba siguen; el locke 
 5. **Los amigos de los Centros Pokémon** (`IDEAS.md`, idea 12): ir añadiéndolos, cada uno con su regalo (nivel 1, al azar). Falta la lista de amigos y en qué ciudad va cada uno.
 6. **Los entrenadores de las zonas nuevas** (para el locke de verdad): Miguel dirá en qué zonas y con qué equipos.
 
+#### Mejoras gráficas (Miguel, 11/12/2026; lo antes posible, aparte del Ultravuelo)
+
+Lo que eligió Miguel de lo investigado el 1/12/2026, cada cosa en su rama:
+1. **El Pokémon que te sigue:** siempre, sin opción para quitarlo. **Hecho** (rama `miguel/seguidor`; sin probar en el emulador).
+2. **Fondos de combate por bioma:** nieve, hielo, volcán, ciénaga… recoloreando los que hay.
+3. **Baldosas de Rojo Fuego** en algunas zonas nuevas, para que no parezcan de Esmeralda.
+
+Después, **los biomas que faltan** (A, E, G y H de la sección 3: Isla Dojo, Central de la tormenta, Selva de ARBORADA y Santuario astral).
+El recuadro con el nombre de quien habla, no.
+
 ### Lo que dejó Jorge el 22/11/2026 (bot, #118-#121)
 
 - **Fallos de las zonas nuevas que vio el bot (5): arreglados el 22/11/2026.** Tres en la #116 (barquero de PORTUAL, puerta de la TORRE, vuelta del norte del DESIERTO PROFUNDO) y dos en la #117 (entrada del PRADO, esquina de la ISLA DEL DRAGÓN). `comprobar_zonas.py` avisa ahora de esos tipos de fallo. Ver `registro/2026-11-22-miguel-arreglos-bot.md`.

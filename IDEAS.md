@@ -136,7 +136,7 @@ Una sección por idea, con:
     - **Con el locke:** si el primero del equipo se debilita y se va a la caja de muertos, el que te sigue pasa a ser el siguiente. Hay que comprobar que ese cambio no se lía.
     - **Memoria de vídeo:** con muchos Pokémon en pantalla a la vez puede faltar memoria de vídeo. Con uno solo no debería haber problema.
   - **Dificultad:** baja para activarlo y probarlo. La traducción y la revisión de las escenas llevan más tiempo.
-- **Estado:** Pendiente.
+- **Estado:** Hecho (Miguel, 11/12/2026): siempre encendido y con las frases en español. Ver `DUALOCKE.md`, "El Pokémon que te sigue". Falta compilarlo y probarlo.
 
 ### 7. NPC nuevos que sean colegas nuestros
 

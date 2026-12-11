@@ -1,3 +1,4 @@
+#include "dualocke_es.h"
 extern const u8 EventScript_FollowerIsShivering[];
 extern const u8 EventScript_FollowerNostalgia[];
 extern const u8 EventScript_FollowerHopping[];
@@ -19,40 +20,40 @@ extern const u8 EventScript_FollowerDance[];
 extern const u8 EventScript_FollowerLookUp[];
 
 // 'Generic', unconditional happy messages
-static const u8 sHappyMsg00[] = _("{STR_VAR_1} began poking you in the\nstomach.");
-static const u8 sHappyMsg01[] = _("{STR_VAR_1} is happy but shy.");
-static const u8 sHappyMsg02[] = _("{STR_VAR_1} is coming along happily.");
-static const u8 sHappyMsg03[] = _("{STR_VAR_1} is composed.");
-static const u8 sHappyMsg04[] = _("{STR_VAR_1} seems to be feeling\ngreat about walking with you!");
-static const u8 sHappyMsg05[] = _("{STR_VAR_1} is glowing with health.");
-static const u8 sHappyMsg06[] = _("{STR_VAR_1} looks very happy.");
-static const u8 sHappyMsg07[] = _("{STR_VAR_1} put in extra effort.");
-static const u8 sHappyMsg08[] = _("{STR_VAR_1} is smelling the scents\nof the surrounding air.");
-static const u8 sHappyMsg09[] = _("{STR_VAR_1} is jumping for joy!");
-static const u8 sHappyMsg10[] = _("{STR_VAR_1} is still feeling great!");
-static const u8 sHappyMsg11[] = _("Your POKéMON has caught the scent of\nsmoke.");
-static const u8 sHappyMsg12[] = _("{STR_VAR_1} is poking at your belly.");
-static const u8 sHappyMsg13[] = _("Your POKéMON stretched out its body\nand is relaxing.");
-static const u8 sHappyMsg14[] = _("{STR_VAR_1} looks like it wants to\nlead!");
-static const u8 sHappyMsg15[] = _("{STR_VAR_1} is doing its best to\nkeep up with you.");
-static const u8 sHappyMsg16[] = _("{STR_VAR_1} is happily cuddling up\nto you!");
-static const u8 sHappyMsg17[] = _("{STR_VAR_1} is full of life!");
-static const u8 sHappyMsg18[] = _("{STR_VAR_1} seems to be very happy!");
-static const u8 sHappyMsg19[] = _("{STR_VAR_1} is so happy that it\ncan't stand still!");
-static const u8 sHappyMsg20[] = _("{STR_VAR_1} nodded slowly.");
-static const u8 sHappyMsg21[] = _("{STR_VAR_1} is very eager!");
-static const u8 sHappyMsg22[] = _("{STR_VAR_1} is wandering around and\nlistening to the different sounds.");
-static const u8 sHappyMsg23[] = _("{STR_VAR_1} looks very interested.");
-static const u8 sHappyMsg24[] = _("{STR_VAR_1} is somehow forcing\nitself to keep going.");
-static const u8 sHappyMsg25[] = _("{STR_VAR_1} gave you a sunny look!");
-static const u8 sHappyMsg26[] = _("{STR_VAR_1} gives you a happy look\nand a smile.");
-static const u8 sHappyMsg27[] = _("Your POKéMON is smelling the scent\nof flowers.");
-static const u8 sHappyMsg28[] = _("{STR_VAR_1} seems very happy to see\nyou!");
-static const u8 sHappyMsg29[] = _("{STR_VAR_1} faced this way and\ngrinned.");
-static const u8 sHappyMsg30[] = _("{STR_VAR_1} happily cuddled up to\nyou!");
+static const u8 sHappyMsg00[] = ES(_("{STR_VAR_1} began poking you in the\nstomach."), _("{STR_VAR_1} te da golpecitos en la\nbarriga."));
+static const u8 sHappyMsg01[] = ES(_("{STR_VAR_1} is happy but shy."), _("{STR_VAR_1} se alegra, pero le da\nvergüenza."));
+static const u8 sHappyMsg02[] = ES(_("{STR_VAR_1} is coming along happily."), _("{STR_VAR_1} te sigue con alegría."));
+static const u8 sHappyMsg03[] = ES(_("{STR_VAR_1} is composed."), _("{STR_VAR_1} anda con mucha calma."));
+static const u8 sHappyMsg04[] = ES(_("{STR_VAR_1} seems to be feeling\ngreat about walking with you!"), _("¡A {STR_VAR_1} le encanta pasear\ncontigo!"));
+static const u8 sHappyMsg05[] = ES(_("{STR_VAR_1} is glowing with health."), _("{STR_VAR_1} rebosa salud."));
+static const u8 sHappyMsg06[] = ES(_("{STR_VAR_1} looks very happy."), _("{STR_VAR_1} parece muy feliz."));
+static const u8 sHappyMsg07[] = ES(_("{STR_VAR_1} put in extra effort."), _("{STR_VAR_1} se esfuerza más que nunca."));
+static const u8 sHappyMsg08[] = ES(_("{STR_VAR_1} is smelling the scents\nof the surrounding air."), _("{STR_VAR_1} olfatea el aire de\nalrededor."));
+static const u8 sHappyMsg09[] = ES(_("{STR_VAR_1} is jumping for joy!"), _("¡{STR_VAR_1} da saltos de alegría!"));
+static const u8 sHappyMsg10[] = ES(_("{STR_VAR_1} is still feeling great!"), _("¡{STR_VAR_1} sigue con muchas ganas!"));
+static const u8 sHappyMsg11[] = ES(_("Your POKéMON has caught the scent of\nsmoke."), _("Tu POKéMON ha notado olor a humo."));
+static const u8 sHappyMsg12[] = ES(_("{STR_VAR_1} is poking at your belly."), _("{STR_VAR_1} te pincha en la barriga."));
+static const u8 sHappyMsg13[] = ES(_("Your POKéMON stretched out its body\nand is relaxing."), _("Tu POKéMON se estira y se relaja."));
+static const u8 sHappyMsg14[] = ES(_("{STR_VAR_1} looks like it wants to\nlead!"), _("¡Parece que {STR_VAR_1} quiere ir\ndelante!"));
+static const u8 sHappyMsg15[] = ES(_("{STR_VAR_1} is doing its best to\nkeep up with you."), _("{STR_VAR_1} hace lo posible por\nseguirte el ritmo."));
+static const u8 sHappyMsg16[] = ES(_("{STR_VAR_1} is happily cuddling up\nto you!"), _("¡{STR_VAR_1} se acurruca contra ti!"));
+static const u8 sHappyMsg17[] = ES(_("{STR_VAR_1} is full of life!"), _("¡{STR_VAR_1} está llenito de energía!"));
+static const u8 sHappyMsg18[] = ES(_("{STR_VAR_1} seems to be very happy!"), _("¡{STR_VAR_1} parece feliz de verdad!"));
+static const u8 sHappyMsg19[] = ES(_("{STR_VAR_1} is so happy that it\ncan't stand still!"), _("¡{STR_VAR_1} es tan feliz que no puede\nestarse quieto!"));
+static const u8 sHappyMsg20[] = ES(_("{STR_VAR_1} nodded slowly."), _("{STR_VAR_1} asiente despacio."));
+static const u8 sHappyMsg21[] = ES(_("{STR_VAR_1} is very eager!"), _("¡{STR_VAR_1} tiene muchas ganas de\nseguir!"));
+static const u8 sHappyMsg22[] = ES(_("{STR_VAR_1} is wandering around and\nlistening to the different sounds."), _("{STR_VAR_1} da vueltas escuchando los\nsonidos de alrededor."));
+static const u8 sHappyMsg23[] = ES(_("{STR_VAR_1} looks very interested."), _("{STR_VAR_1} mira todo con mucho\ninterés."));
+static const u8 sHappyMsg24[] = ES(_("{STR_VAR_1} is somehow forcing\nitself to keep going."), _("{STR_VAR_1} saca fuerzas de donde no\nlas tiene para seguir."));
+static const u8 sHappyMsg25[] = ES(_("{STR_VAR_1} gave you a sunny look!"), _("¡{STR_VAR_1} te mira con una cara\nradiante!"));
+static const u8 sHappyMsg26[] = ES(_("{STR_VAR_1} gives you a happy look\nand a smile."), _("{STR_VAR_1} te mira y te sonríe."));
+static const u8 sHappyMsg27[] = ES(_("Your POKéMON is smelling the scent\nof flowers."), _("Tu POKéMON huele las flores."));
+static const u8 sHappyMsg28[] = ES(_("{STR_VAR_1} seems very happy to see\nyou!"), _("¡A {STR_VAR_1} le alegra mucho verte!"));
+static const u8 sHappyMsg29[] = ES(_("{STR_VAR_1} faced this way and\ngrinned."), _("{STR_VAR_1} se vuelve hacia ti y sonríe\nde oreja a oreja."));
+static const u8 sHappyMsg30[] = ES(_("{STR_VAR_1} happily cuddled up to\nyou!"), _("¡{STR_VAR_1} se acurruca contra ti con\nalegría!"));
 // Conditional messages begin here, index 31
-static const u8 sHappyMsg31[] = _("Your POKéMON seems happy about the\ngreat weather.");
-static const u8 sHappyMsg32[] = _("{STR_VAR_1} is very composed and\nsure of itself!");
+static const u8 sHappyMsg31[] = ES(_("Your POKéMON seems happy about the\ngreat weather."), _("A tu POKéMON le gusta el buen tiempo\nque hace."));
+static const u8 sHappyMsg32[] = ES(_("{STR_VAR_1} is very composed and\nsure of itself!"), _("¡{STR_VAR_1} anda con mucha calma y\nconfianza!"));
 
 const struct FollowerMsgInfo gFollowerHappyMessages[] = {
     {sHappyMsg00, EventScript_FollowerPokingPlayer},
@@ -72,20 +73,20 @@ const struct FollowerMsgInfo gFollowerHappyMessages[] = {
 };
 
 // Unconditional neutral messages
-static const u8 sNeutralMsg00[] = _("{STR_VAR_1} is steadily poking at\nthe ground.");
-static const u8 sNeutralMsg01[] = _("{STR_VAR_1} is standing guard.");
-static const u8 sNeutralMsg02[] = _("{STR_VAR_1} is staring patiently at\nnothing at all.");
-static const u8 sNeutralMsg03[] = _("{STR_VAR_1} is wandering around.");
-static const u8 sNeutralMsg04[] = _("Your POKéMON yawned loudly!");
-static const u8 sNeutralMsg05[] = _("Your POKéMON is looking around\nrestlessly.");
-static const u8 sNeutralMsg06[] = _("{STR_VAR_1} is looking this way and\nsmiling.");
-static const u8 sNeutralMsg07[] = _("{STR_VAR_1} is gazing around\nrestlessly.");
-static const u8 sNeutralMsg08[] = _("{STR_VAR_1} let out a battle cry.");
-static const u8 sNeutralMsg09[] = _("{STR_VAR_1} danced a wonderful\ndance!");
-static const u8 sNeutralMsg10[] = _("{STR_VAR_1} is very eager.");
-static const u8 sNeutralMsg11[] = _("{STR_VAR_1} is staring intently into\nthe distance.");
-static const u8 sNeutralMsg12[] = _("{STR_VAR_1} is on the lookout!");
-static const u8 sNeutralMsg13[] = _("{STR_VAR_1} looked off into the\ndistance and barked!");
+static const u8 sNeutralMsg00[] = ES(_("{STR_VAR_1} is steadily poking at\nthe ground."), _("{STR_VAR_1} da golpecitos en el suelo\nsin parar."));
+static const u8 sNeutralMsg01[] = ES(_("{STR_VAR_1} is standing guard."), _("{STR_VAR_1} vigila los alrededores."));
+static const u8 sNeutralMsg02[] = ES(_("{STR_VAR_1} is staring patiently at\nnothing at all."), _("{STR_VAR_1} mira a la nada con\npaciencia."));
+static const u8 sNeutralMsg03[] = ES(_("{STR_VAR_1} is wandering around."), _("{STR_VAR_1} da vueltas por ahí."));
+static const u8 sNeutralMsg04[] = ES(_("Your POKéMON yawned loudly!"), _("¡Tu POKéMON da un bostezo enorme!"));
+static const u8 sNeutralMsg05[] = ES(_("Your POKéMON is looking around\nrestlessly."), _("Tu POKéMON mira a todos lados, inquieto."));
+static const u8 sNeutralMsg06[] = ES(_("{STR_VAR_1} is looking this way and\nsmiling."), _("{STR_VAR_1} te mira y sonríe."));
+static const u8 sNeutralMsg07[] = ES(_("{STR_VAR_1} is gazing around\nrestlessly."), _("{STR_VAR_1} no deja de mirar a su\nalrededor."));
+static const u8 sNeutralMsg08[] = ES(_("{STR_VAR_1} let out a battle cry."), _("{STR_VAR_1} lanza un grito de guerra."));
+static const u8 sNeutralMsg09[] = ES(_("{STR_VAR_1} danced a wonderful\ndance!"), _("¡{STR_VAR_1} se marca un baile precioso!"));
+static const u8 sNeutralMsg10[] = ES(_("{STR_VAR_1} is very eager."), _("{STR_VAR_1} tiene muchas ganas de\nseguir."));
+static const u8 sNeutralMsg11[] = ES(_("{STR_VAR_1} is staring intently into\nthe distance."), _("{STR_VAR_1} mira fijamente a lo lejos."));
+static const u8 sNeutralMsg12[] = ES(_("{STR_VAR_1} is on the lookout!"), _("¡{STR_VAR_1} está en guardia!"));
+static const u8 sNeutralMsg13[] = ES(_("{STR_VAR_1} looked off into the\ndistance and barked!"), _("¡{STR_VAR_1} mira a lo lejos y ladra!"));
 
 const struct FollowerMsgInfo gFollowerNeutralMessages[] = {
     {sNeutralMsg00, EventScript_FollowerPokeGround},
@@ -103,15 +104,15 @@ const struct FollowerMsgInfo gFollowerNeutralMessages[] = {
 };
 
 // Unconditional sad messages
-static const u8 sSadMsg00[] = _("{STR_VAR_1} is dizzy.");
-static const u8 sSadMsg01[] = _("{STR_VAR_1} is stepping on your\nfeet!");
-static const u8 sSadMsg02[] = _("{STR_VAR_1} seems a little tired.");
+static const u8 sSadMsg00[] = ES(_("{STR_VAR_1} is dizzy."), _("{STR_VAR_1} tiene la cabeza dando\nvueltas."));
+static const u8 sSadMsg01[] = ES(_("{STR_VAR_1} is stepping on your\nfeet!"), _("¡{STR_VAR_1} te está pisando los pies!"));
+static const u8 sSadMsg02[] = ES(_("{STR_VAR_1} seems a little tired."), _("{STR_VAR_1} parece un poco cansado."));
 // Conditional messages begin, index 3
-static const u8 sSadMsg03[] = _("{STR_VAR_1} is not happy.");
-static const u8 sSadMsg04[] = _("{STR_VAR_1} is going to fall down!\n");
-static const u8 sSadMsg05[] = _("{STR_VAR_1} seems to be about to\nfall over!");
-static const u8 sSadMsg06[] = _("{STR_VAR_1} is trying very hard to\nkeep up with you…");
-static const u8 sSadMsg07[] = _("{STR_VAR_1} is nervous.");
+static const u8 sSadMsg03[] = ES(_("{STR_VAR_1} is not happy."), _("{STR_VAR_1} no está nada contento."));
+static const u8 sSadMsg04[] = ES(_("{STR_VAR_1} is going to fall down!\n"), _("¡{STR_VAR_1} se va a caer!"));
+static const u8 sSadMsg05[] = ES(_("{STR_VAR_1} seems to be about to\nfall over!"), _("¡Parece que {STR_VAR_1} está a punto de\ncaerse!"));
+static const u8 sSadMsg06[] = ES(_("{STR_VAR_1} is trying very hard to\nkeep up with you…"), _("{STR_VAR_1} se esfuerza mucho para\nseguirte…"));
+static const u8 sSadMsg07[] = ES(_("{STR_VAR_1} is nervous."), _("{STR_VAR_1} está nervioso."));
 
 const struct FollowerMsgInfo gFollowerSadMessages[] = {
     {sSadMsg00, EventScript_FollowerDizzy},
@@ -120,11 +121,11 @@ const struct FollowerMsgInfo gFollowerSadMessages[] = {
 };
 
 // Unconditional upset messages
-static const u8 sUpsetMsg00[] = _("{STR_VAR_1} seems unhappy somehow…");
-static const u8 sUpsetMsg01[] = _("{STR_VAR_1} is making an unhappy\nface.");
-static const u8 sUpsetMsg02[] = _("…Your POKéMON seems a little\ncold.");
+static const u8 sUpsetMsg00[] = ES(_("{STR_VAR_1} seems unhappy somehow…"), _("{STR_VAR_1} parece triste por algo…"));
+static const u8 sUpsetMsg01[] = ES(_("{STR_VAR_1} is making an unhappy\nface."), _("{STR_VAR_1} pone cara de pena."));
+static const u8 sUpsetMsg02[] = ES(_("…Your POKéMON seems a little\ncold."), _("…Tu POKéMON parece que tiene un poco\nde frío."));
 // Conditional messages, index 3
-static const u8 sUpsetMsg03[] = _("{STR_VAR_1} is taking shelter in the\ngrass from the rain.");
+static const u8 sUpsetMsg03[] = ES(_("{STR_VAR_1} is taking shelter in the\ngrass from the rain."), _("{STR_VAR_1} se resguarda de la lluvia en\nla hierba."));
 
 const struct FollowerMsgInfo gFollowerUpsetMessages[] = {
     {sUpsetMsg00}, {sUpsetMsg01},
@@ -133,11 +134,11 @@ const struct FollowerMsgInfo gFollowerUpsetMessages[] = {
 };
 
 // Unconditional angry messages
-static const u8 sAngryMsg00[] = _("{STR_VAR_1} let out a roar!");
-static const u8 sAngryMsg01[] = _("{STR_VAR_1} is making a face like\nit's angry!");
-static const u8 sAngryMsg02[] = _("{STR_VAR_1} seems to be angry for\nsome reason.");
-static const u8 sAngryMsg03[] = _("Your POKéMON turned to face the\nother way, showing a defiant face.");
-static const u8 sAngryMsg04[] = _("{STR_VAR_1} cried out.");
+static const u8 sAngryMsg00[] = ES(_("{STR_VAR_1} let out a roar!"), _("¡{STR_VAR_1} suelta un rugido!"));
+static const u8 sAngryMsg01[] = ES(_("{STR_VAR_1} is making a face like\nit's angry!"), _("¡{STR_VAR_1} pone cara de enfado!"));
+static const u8 sAngryMsg02[] = ES(_("{STR_VAR_1} seems to be angry for\nsome reason."), _("Parece que {STR_VAR_1} se ha enfadado\npor algo."));
+static const u8 sAngryMsg03[] = ES(_("Your POKéMON turned to face the\nother way, showing a defiant face."), _("Tu POKéMON se da la vuelta y pone cara\nde desafío."));
+static const u8 sAngryMsg04[] = ES(_("{STR_VAR_1} cried out."), _("{STR_VAR_1} lanza un grito."));
 
 const struct FollowerMsgInfo gFollowerAngryMessages[] = {
     {sAngryMsg00}, {sAngryMsg01}, {sAngryMsg02},
@@ -146,26 +147,26 @@ const struct FollowerMsgInfo gFollowerAngryMessages[] = {
 };
 
 // Unconditional pensive messages
-static const u8 sPensiveMsg00[] = _("{STR_VAR_1} is looking down\nsteadily.");
-static const u8 sPensiveMsg01[] = _("{STR_VAR_1} is surveying the area.");
-static const u8 sPensiveMsg02[] = _("{STR_VAR_1} is peering down.");
-static const u8 sPensiveMsg03[] = _("{STR_VAR_1} is somehow fighting off\nsleep…");
-static const u8 sPensiveMsg04[] = _("{STR_VAR_1} seems to be wandering\naround.");
-static const u8 sPensiveMsg05[] = _("{STR_VAR_1} is looking around\nabsentmindedly.");
-static const u8 sPensiveMsg06[] = _("{STR_VAR_1} yawned very loudly!");
-static const u8 sPensiveMsg07[] = _("{STR_VAR_1} is relaxing comfortably.");
-static const u8 sPensiveMsg08[] = _("{STR_VAR_1} is staring steadfastly\nat your face.");
-static const u8 sPensiveMsg09[] = _("{STR_VAR_1} is staring intently at\nyour face.");
-static const u8 sPensiveMsg10[] = _("{STR_VAR_1} is focusing its\nattention on you.");
-static const u8 sPensiveMsg11[] = _("{STR_VAR_1} is staring into the\ndepths.");
-static const u8 sPensiveMsg12[] = _("{STR_VAR_1} is sniffing at the\nground.");
-static const u8 sPensiveMsg13[] = _("Your POKéMON is staring intently at\nnothing.");
-static const u8 sPensiveMsg14[] = _("{STR_VAR_1} focused with a sharp\ngaze!");
-static const u8 sPensiveMsg15[] = _("{STR_VAR_1} is concentrating.");
-static const u8 sPensiveMsg16[] = _("{STR_VAR_1} faced this way and\nnodded.");
-static const u8 sPensiveMsg17[] = _("{STR_VAR_1} seems a bit nervous…");
-static const u8 sPensiveMsg18[] = _("{STR_VAR_1} is looking at your\nfootprints.");
-static const u8 sPensiveMsg19[] = _("{STR_VAR_1} is staring straight into\nyour eyes.");
+static const u8 sPensiveMsg00[] = ES(_("{STR_VAR_1} is looking down\nsteadily."), _("{STR_VAR_1} mira al suelo sin moverse."));
+static const u8 sPensiveMsg01[] = ES(_("{STR_VAR_1} is surveying the area."), _("{STR_VAR_1} examina la zona."));
+static const u8 sPensiveMsg02[] = ES(_("{STR_VAR_1} is peering down."), _("{STR_VAR_1} mira hacia abajo."));
+static const u8 sPensiveMsg03[] = ES(_("{STR_VAR_1} is somehow fighting off\nsleep…"), _("{STR_VAR_1} lucha contra el sueño…"));
+static const u8 sPensiveMsg04[] = ES(_("{STR_VAR_1} seems to be wandering\naround."), _("Parece que {STR_VAR_1} anda sin rumbo."));
+static const u8 sPensiveMsg05[] = ES(_("{STR_VAR_1} is looking around\nabsentmindedly."), _("{STR_VAR_1} mira a su alrededor, en las\nnubes."));
+static const u8 sPensiveMsg06[] = ES(_("{STR_VAR_1} yawned very loudly!"), _("¡{STR_VAR_1} da un bostezo enorme!"));
+static const u8 sPensiveMsg07[] = ES(_("{STR_VAR_1} is relaxing comfortably."), _("{STR_VAR_1} descansa a gusto."));
+static const u8 sPensiveMsg08[] = ES(_("{STR_VAR_1} is staring steadfastly\nat your face."), _("{STR_VAR_1} no te quita los ojos de\nencima."));
+static const u8 sPensiveMsg09[] = ES(_("{STR_VAR_1} is staring intently at\nyour face."), _("{STR_VAR_1} te mira a la cara fijamente."));
+static const u8 sPensiveMsg10[] = ES(_("{STR_VAR_1} is focusing its\nattention on you."), _("{STR_VAR_1} está pendiente de ti."));
+static const u8 sPensiveMsg11[] = ES(_("{STR_VAR_1} is staring into the\ndepths."), _("{STR_VAR_1} mira hacia el fondo."));
+static const u8 sPensiveMsg12[] = ES(_("{STR_VAR_1} is sniffing at the\nground."), _("{STR_VAR_1} olisquea el suelo."));
+static const u8 sPensiveMsg13[] = ES(_("Your POKéMON is staring intently at\nnothing."), _("Tu POKéMON mira fijamente a la nada."));
+static const u8 sPensiveMsg14[] = ES(_("{STR_VAR_1} focused with a sharp\ngaze!"), _("¡{STR_VAR_1} clava la mirada!"));
+static const u8 sPensiveMsg15[] = ES(_("{STR_VAR_1} is concentrating."), _("{STR_VAR_1} se concentra."));
+static const u8 sPensiveMsg16[] = ES(_("{STR_VAR_1} faced this way and\nnodded."), _("{STR_VAR_1} se vuelve hacia ti y\nasiente."));
+static const u8 sPensiveMsg17[] = ES(_("{STR_VAR_1} seems a bit nervous…"), _("{STR_VAR_1} parece algo nervioso…"));
+static const u8 sPensiveMsg18[] = ES(_("{STR_VAR_1} is looking at your\nfootprints."), _("{STR_VAR_1} mira tus huellas."));
+static const u8 sPensiveMsg19[] = ES(_("{STR_VAR_1} is staring straight into\nyour eyes."), _("{STR_VAR_1} te mira directamente a los\nojos."));
 
 const struct FollowerMsgInfo gFollowerPensiveMessages[] = {
     {sPensiveMsg00},
@@ -180,16 +181,16 @@ const struct FollowerMsgInfo gFollowerPensiveMessages[] = {
 };
 
 // All 'love' messages are unconditional
-static const u8 sLoveMsg00[] = _("{STR_VAR_1} suddenly started walking\ncloser!");
-static const u8 sLoveMsg01[] = _("{STR_VAR_1} cheeks are becoming\nrosy!");
-static const u8 sLoveMsg02[] = _("Woah! {STR_VAR_1} suddenly hugged\nyou!");
-static const u8 sLoveMsg03[] = _("Woah! {STR_VAR_1} is suddenly\nplayful!");
-static const u8 sLoveMsg04[] = _("{STR_VAR_1} is rubbing against your\nlegs!");
-static const u8 sLoveMsg05[] = _("{STR_VAR_1} blushes.");
-static const u8 sLoveMsg06[] = _("Ah! {STR_VAR_1} cuddles you!");
-static const u8 sLoveMsg07[] = _("{STR_VAR_1} is regarding you with\nadoration!");
-static const u8 sLoveMsg08[] = _("{STR_VAR_1} got closer to you.");
-static const u8 sLoveMsg09[] = _("{STR_VAR_1} is keeping close to your\nfeet.");
+static const u8 sLoveMsg00[] = ES(_("{STR_VAR_1} suddenly started walking\ncloser!"), _("¡{STR_VAR_1} se te acerca de repente!"));
+static const u8 sLoveMsg01[] = ES(_("{STR_VAR_1} cheeks are becoming\nrosy!"), _("¡A {STR_VAR_1} se le ponen las mejillas\nrojas!"));
+static const u8 sLoveMsg02[] = ES(_("Woah! {STR_VAR_1} suddenly hugged\nyou!"), _("¡Anda! ¡{STR_VAR_1} te ha dado un\nabrazo!"));
+static const u8 sLoveMsg03[] = ES(_("Woah! {STR_VAR_1} is suddenly\nplayful!"), _("¡Anda! ¡A {STR_VAR_1} le han entrado\nganas de jugar!"));
+static const u8 sLoveMsg04[] = ES(_("{STR_VAR_1} is rubbing against your\nlegs!"), _("¡{STR_VAR_1} se frota contra tus\npiernas!"));
+static const u8 sLoveMsg05[] = ES(_("{STR_VAR_1} blushes."), _("{STR_VAR_1} se pone colorado."));
+static const u8 sLoveMsg06[] = ES(_("Ah! {STR_VAR_1} cuddles you!"), _("¡Oh! ¡{STR_VAR_1} se acurruca contigo!"));
+static const u8 sLoveMsg07[] = ES(_("{STR_VAR_1} is regarding you with\nadoration!"), _("¡{STR_VAR_1} te mira con adoración!"));
+static const u8 sLoveMsg08[] = ES(_("{STR_VAR_1} got closer to you."), _("{STR_VAR_1} se pone a tu lado."));
+static const u8 sLoveMsg09[] = ES(_("{STR_VAR_1} is keeping close to your\nfeet."), _("{STR_VAR_1} no se separa de tus pies."));
 
 const struct FollowerMsgInfo gFollowerLoveMessages[] = {
     {sLoveMsg00, EventScript_FollowerGetCloser},
@@ -205,28 +206,28 @@ const struct FollowerMsgInfo gFollowerLoveMessages[] = {
 };
 
 // Unconditional surprised messages
-static const u8 sSurpriseMsg00[] = _("{STR_VAR_1} is in danger of falling\nover!");
-static const u8 sSurpriseMsg01[] = _("{STR_VAR_1} bumped into you!");
-static const u8 sSurpriseMsg02[] = _("{STR_VAR_1} doesn't seem to be used\nto its own name yet.");
-static const u8 sSurpriseMsg03[] = _("{STR_VAR_1} is peering down.");
-static const u8 sSurpriseMsg04[] = _("Your POKéMON stumbled and nearly\nfell!");
-static const u8 sSurpriseMsg05[] = _("{STR_VAR_1} feels something and is\nhowling!");
-static const u8 sSurpriseMsg06[] = _("{STR_VAR_1} seems refreshed!");
-static const u8 sSurpriseMsg07[] = _("{STR_VAR_1} suddenly turned around\nand started barking!");
-static const u8 sSurpriseMsg08[] = _("{STR_VAR_1} suddenly turned around!");
-static const u8 sSurpriseMsg09[] = _("Your POKéMON was surprised that you\nsuddenly spoke to it!");
-static const u8 sSurpriseMsg10[] = _("Sniff sniff, something smells really\ngood!");
-static const u8 sSurpriseMsg11[] = _("{STR_VAR_1} feels refreshed.");
-static const u8 sSurpriseMsg12[] = _("{STR_VAR_1} is wobbling and seems\nabout to fall over.");
-static const u8 sSurpriseMsg13[] = _("{STR_VAR_1} is in danger of falling\nover.");
-static const u8 sSurpriseMsg14[] = _("{STR_VAR_1} is walking along\ncautiously.");
-static const u8 sSurpriseMsg15[] = _("{STR_VAR_1} is getting tense with\nnervous energy.");
-static const u8 sSurpriseMsg16[] = _("{STR_VAR_1} sensed something strange\nand was surprised!");
-static const u8 sSurpriseMsg17[] = _("{STR_VAR_1} is scared and snuggled\nup to you!");
-static const u8 sSurpriseMsg18[] = _("{STR_VAR_1} is feeling an unusual\npresence…");
-static const u8 sSurpriseMsg19[] = _("{STR_VAR_1} is getting tense with\nnervous energy.");
+static const u8 sSurpriseMsg00[] = ES(_("{STR_VAR_1} is in danger of falling\nover!"), _("¡{STR_VAR_1} está a punto de caerse!"));
+static const u8 sSurpriseMsg01[] = ES(_("{STR_VAR_1} bumped into you!"), _("¡{STR_VAR_1} se ha chocado contigo!"));
+static const u8 sSurpriseMsg02[] = ES(_("{STR_VAR_1} doesn't seem to be used\nto its own name yet."), _("Parece que {STR_VAR_1} aún no se ha\nacostumbrado a su nombre."));
+static const u8 sSurpriseMsg03[] = ES(_("{STR_VAR_1} is peering down."), _("{STR_VAR_1} mira hacia abajo."));
+static const u8 sSurpriseMsg04[] = ES(_("Your POKéMON stumbled and nearly\nfell!"), _("¡Tu POKéMON ha tropezado y casi se cae!"));
+static const u8 sSurpriseMsg05[] = ES(_("{STR_VAR_1} feels something and is\nhowling!"), _("¡{STR_VAR_1} nota algo y se pone a\naullar!"));
+static const u8 sSurpriseMsg06[] = ES(_("{STR_VAR_1} seems refreshed!"), _("¡{STR_VAR_1} parece como nuevo!"));
+static const u8 sSurpriseMsg07[] = ES(_("{STR_VAR_1} suddenly turned around\nand started barking!"), _("¡{STR_VAR_1} se da la vuelta de golpe y\nladra!"));
+static const u8 sSurpriseMsg08[] = ES(_("{STR_VAR_1} suddenly turned around!"), _("¡{STR_VAR_1} se da la vuelta de golpe!"));
+static const u8 sSurpriseMsg09[] = ES(_("Your POKéMON was surprised that you\nsuddenly spoke to it!"), _("¡Tu POKéMON se ha llevado un susto al\noírte hablar!"));
+static const u8 sSurpriseMsg10[] = ES(_("Sniff sniff, something smells really\ngood!"), _("Snif, snif… ¡Aquí huele muy bien!"));
+static const u8 sSurpriseMsg11[] = ES(_("{STR_VAR_1} feels refreshed."), _("{STR_VAR_1} se siente como nuevo."));
+static const u8 sSurpriseMsg12[] = ES(_("{STR_VAR_1} is wobbling and seems\nabout to fall over."), _("{STR_VAR_1} se tambalea y parece que se\nva a caer."));
+static const u8 sSurpriseMsg13[] = ES(_("{STR_VAR_1} is in danger of falling\nover."), _("{STR_VAR_1} está a punto de caerse."));
+static const u8 sSurpriseMsg14[] = ES(_("{STR_VAR_1} is walking along\ncautiously."), _("{STR_VAR_1} anda con cuidado."));
+static const u8 sSurpriseMsg15[] = ES(_("{STR_VAR_1} is getting tense with\nnervous energy."), _("{STR_VAR_1} está tenso y no para\nquieto."));
+static const u8 sSurpriseMsg16[] = ES(_("{STR_VAR_1} sensed something strange\nand was surprised!"), _("¡{STR_VAR_1} ha notado algo raro y se ha\nasustado!"));
+static const u8 sSurpriseMsg17[] = ES(_("{STR_VAR_1} is scared and snuggled\nup to you!"), _("¡{STR_VAR_1} tiene miedo y se acurruca\ncontra ti!"));
+static const u8 sSurpriseMsg18[] = ES(_("{STR_VAR_1} is feeling an unusual\npresence…"), _("{STR_VAR_1} nota una presencia\nextraña…"));
+static const u8 sSurpriseMsg19[] = ES(_("{STR_VAR_1} is getting tense with\nnervous energy."), _("{STR_VAR_1} está tenso y no para\nquieto."));
 // Conditional messages, index 20
-static const u8 sSurpriseMsg20[] = _("{STR_VAR_1} seems to be very\nsurprised that it is raining!");
+static const u8 sSurpriseMsg20[] = ES(_("{STR_VAR_1} seems to be very\nsurprised that it is raining!"), _("¡A {STR_VAR_1} le sorprende mucho que\nllueva!"));
 
 const struct FollowerMsgInfo gFollowerSurpriseMessages[] = {
     {sSurpriseMsg00},
@@ -244,13 +245,13 @@ const struct FollowerMsgInfo gFollowerSurpriseMessages[] = {
 };
 
 // Unconditional curious messages
-static const u8 sCuriousMsg00[] = _("Your POKéMON is looking around\nrestlessly for something.");
-static const u8 sCuriousMsg01[] = _("Your POKéMON wasn't watching where\nit was going and ran into you!");
-static const u8 sCuriousMsg02[] = _("Sniff, sniff! Is there something\nnearby?");
-static const u8 sCuriousMsg03[] = _("{STR_VAR_1} is rolling a pebble\naround playfully.");
-static const u8 sCuriousMsg04[] = _("{STR_VAR_1} is wandering around and\nsearching for something.");
-static const u8 sCuriousMsg05[] = _("{STR_VAR_1} is sniffing at you.");
-static const u8 sCuriousMsg06[] = _("{STR_VAR_1} seems to be a little\nhesitant…");
+static const u8 sCuriousMsg00[] = ES(_("Your POKéMON is looking around\nrestlessly for something."), _("Tu POKéMON busca algo mirando a todos\nlados."));
+static const u8 sCuriousMsg01[] = ES(_("Your POKéMON wasn't watching where\nit was going and ran into you!"), _("¡Tu POKéMON no miraba por dónde iba y se\nha chocado contigo!"));
+static const u8 sCuriousMsg02[] = ES(_("Sniff, sniff! Is there something\nnearby?"), _("¡Snif, snif! ¿Habrá algo por aquí?"));
+static const u8 sCuriousMsg03[] = ES(_("{STR_VAR_1} is rolling a pebble\naround playfully."), _("{STR_VAR_1} juega a hacer rodar una\npiedrecita."));
+static const u8 sCuriousMsg04[] = ES(_("{STR_VAR_1} is wandering around and\nsearching for something."), _("{STR_VAR_1} da vueltas buscando algo."));
+static const u8 sCuriousMsg05[] = ES(_("{STR_VAR_1} is sniffing at you."), _("{STR_VAR_1} te olisquea."));
+static const u8 sCuriousMsg06[] = ES(_("{STR_VAR_1} seems to be a little\nhesitant…"), _("{STR_VAR_1} parece que no se decide…"));
 
 const struct FollowerMsgInfo gFollowerCuriousMessages[] = {
     {sCuriousMsg00, EventScript_FollowerLookAround},
@@ -261,22 +262,22 @@ const struct FollowerMsgInfo gFollowerCuriousMessages[] = {
 };
 
 // Unconditional music messages
-static const u8 sMusicMsg00[] = _("{STR_VAR_1} is showing off its\nagility!");
-static const u8 sMusicMsg01[] = _("{STR_VAR_1} is moving around\nhappily!");
-static const u8 sMusicMsg02[] = _("Woah! {STR_VAR_1} suddenly started\ndancing in happiness!");
-static const u8 sMusicMsg03[] = _("{STR_VAR_1} is steadily keeping up\nwith you!");
-static const u8 sMusicMsg04[] = _("{STR_VAR_1} seems to want to play\nwith you.");
-static const u8 sMusicMsg05[] = _("{STR_VAR_1} is happy skipping about.");
-static const u8 sMusicMsg06[] = _("{STR_VAR_1} is singing and humming.");
-static const u8 sMusicMsg07[] = _("{STR_VAR_1} is nipping at your feet!");
-static const u8 sMusicMsg08[] = _("{STR_VAR_1} turns around and looks\nat you.");
-static const u8 sMusicMsg09[] = _("{STR_VAR_1} is working hard to show\noff its mighty power!");
-static const u8 sMusicMsg10[] = _("Whoa! {STR_VAR_1} suddenly danced in\nhappiness!");
-static const u8 sMusicMsg11[] = _("{STR_VAR_1} is cheerful!");
-static const u8 sMusicMsg12[] = _("{STR_VAR_1} is jumping around in a\ncarefree way!");
-static const u8 sMusicMsg13[] = _("Your POKéMON seems to be smelling a\nnostalgically familiar scent…");
+static const u8 sMusicMsg00[] = ES(_("{STR_VAR_1} is showing off its\nagility!"), _("¡{STR_VAR_1} presume de lo ágil que es!"));
+static const u8 sMusicMsg01[] = ES(_("{STR_VAR_1} is moving around\nhappily!"), _("¡{STR_VAR_1} se mueve con alegría!"));
+static const u8 sMusicMsg02[] = ES(_("Woah! {STR_VAR_1} suddenly started\ndancing in happiness!"), _("¡Anda! ¡{STR_VAR_1} se ha puesto a\nbailar de alegría!"));
+static const u8 sMusicMsg03[] = ES(_("{STR_VAR_1} is steadily keeping up\nwith you!"), _("¡{STR_VAR_1} te sigue el paso sin\nproblemas!"));
+static const u8 sMusicMsg04[] = ES(_("{STR_VAR_1} seems to want to play\nwith you."), _("Parece que {STR_VAR_1} quiere jugar\ncontigo."));
+static const u8 sMusicMsg05[] = ES(_("{STR_VAR_1} is happy skipping about."), _("{STR_VAR_1} va dando saltitos de\nalegría."));
+static const u8 sMusicMsg06[] = ES(_("{STR_VAR_1} is singing and humming."), _("{STR_VAR_1} canturrea una canción."));
+static const u8 sMusicMsg07[] = ES(_("{STR_VAR_1} is nipping at your feet!"), _("¡{STR_VAR_1} te mordisquea los pies!"));
+static const u8 sMusicMsg08[] = ES(_("{STR_VAR_1} turns around and looks\nat you."), _("{STR_VAR_1} se da la vuelta y te mira."));
+static const u8 sMusicMsg09[] = ES(_("{STR_VAR_1} is working hard to show\noff its mighty power!"), _("¡{STR_VAR_1} quiere demostrar toda su\nfuerza!"));
+static const u8 sMusicMsg10[] = ES(_("Whoa! {STR_VAR_1} suddenly danced in\nhappiness!"), _("¡Hala! ¡{STR_VAR_1} se pone a bailar de\nalegría!"));
+static const u8 sMusicMsg11[] = ES(_("{STR_VAR_1} is cheerful!"), _("¡{STR_VAR_1} está de muy buen humor!"));
+static const u8 sMusicMsg12[] = ES(_("{STR_VAR_1} is jumping around in a\ncarefree way!"), _("¡{STR_VAR_1} salta por ahí sin\npreocupaciones!"));
+static const u8 sMusicMsg13[] = ES(_("Your POKéMON seems to be smelling a\nnostalgically familiar scent…"), _("Parece que tu POKéMON reconoce un olor\nde otros tiempos…"));
 // Conditional music messages, index 14
-static const u8 sMusicMsg14[] = _("{STR_VAR_1} is very happy about the\nrain.");
+static const u8 sMusicMsg14[] = ES(_("{STR_VAR_1} is very happy about the\nrain."), _("A {STR_VAR_1} le encanta la lluvia."));
 
 const struct FollowerMsgInfo gFollowerMusicMessages[] = {
     {sMusicMsg00, EventScript_FollowerLookAround},
@@ -294,7 +295,7 @@ const struct FollowerMsgInfo gFollowerMusicMessages[] = {
 };
 
 
-static const u8 sPoisonedMsg00[] = _("{STR_VAR_1} is shivering with the\neffects of being poisoned.");
+static const u8 sPoisonedMsg00[] = ES(_("{STR_VAR_1} is shivering with the\neffects of being poisoned."), _("{STR_VAR_1} tiembla por culpa del\nveneno."));
 
 const struct FollowerMsgInfo gFollowerPoisonedMessages[] = {
     {sPoisonedMsg00, EventScript_FollowerIsShivering},

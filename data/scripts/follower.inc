@@ -3,7 +3,7 @@ gText_FollowerLovesYou::
 	.string "adoración!$"
 
 gText_FollowerLostInThought::
-	.string "{STR_VAR_1} seems lost in thought.$"
+	.string "{STR_VAR_1} está en su mundo.$"
 
 gText_FollowerDefault::
 	.string "ERROR 404: Script not found.$"
