@@ -1,0 +1,66 @@
+{
+  "id": "MAP_ISLA_CRECIENTE",
+  "name": "IslaCreciente",
+  "layout": "LAYOUT_ISLA_CRECIENTE",
+  "music": "MUS_ROUTE118",
+  "region_map_section": "MAPSEC_ISLA_CRECIENTE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_OCEAN_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "region": "REGION_HOENN",
+  "object_events": [
+    {
+      "local_id": "LOCALID_ISLA_CRECIENTE_DOMINANTE",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
+      "x": 14,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "IslaCreciente_EventScript_Dominante",
+      "flag": "FLAG_DUALOCKE_DOMINANTE_CRECIENTE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 25,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_MOON_STONE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_DUALOCKE_UV_OBJ_103F"
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 22,
+      "y": 8,
+      "elevation": 3,
+      "item": "ITEM_STARDUST",
+      "flag": "FLAG_DUALOCKE_UV_OBJ_1040"
+    },
+    {
+      "type": "hidden_item",
+      "x": 17,
+      "y": 9,
+      "elevation": 3,
+      "item": "ITEM_COMET_SHARD",
+      "flag": "FLAG_DUALOCKE_UV_OBJ_1041"
+    }
+  ]
+}

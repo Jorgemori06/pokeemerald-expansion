@@ -1,8 +1,10 @@
 #include "global.h"
 #include "event_data.h"
+#include "item.h"
 #include "dualocke_ultravuelo.h"
 #include "constants/flags.h"
 #include "constants/heal_locations.h"
+#include "constants/items.h"
 #include "constants/region_map_sections.h"
 
 // Dualocke: el Ultravuelo (Miguel, 11/12/2026), como en Rubí Omega y Zafiro Alfa. Con la Flauta Eón y los
@@ -34,7 +36,10 @@ bool32 Dualocke_LugarUltravueloAbierto(u32 mapsec)
 {
     const struct DualockeLugarUltravuelo *lugar = Buscar(mapsec);
 
-    return lugar != NULL && FlagGet(lugar->flag);
+    if (lugar == NULL)
+        return FALSE;
+    // Abierto con su flag, o con su objeto clave en la mochila (los objetos clave no se pueden tirar)
+    return FlagGet(lugar->flag) || (lugar->item != ITEM_NONE && CheckBagHasItem(lugar->item, lugar->count));
 }
 
 u32 Dualocke_LugarUltravueloCuracion(u32 mapsec)

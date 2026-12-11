@@ -508,6 +508,13 @@ gStdScripts_End::
 	.include "data/maps/BosqueEspejismo/scripts.inc" @ Dualocke: Ultravuelo
 	.include "data/maps/CuevaEspejismo/scripts.inc" @ Dualocke: Ultravuelo
 	.include "data/maps/MonteEspejismo/scripts.inc" @ Dualocke: Ultravuelo
+	.include "data/maps/CieloTormentoso/scripts.inc" @ Dualocke: Ultravuelo
+	.include "data/maps/BosqueSinSenda/scripts.inc" @ Dualocke: Ultravuelo
+	.include "data/maps/CuevaFabulosa/scripts.inc" @ Dualocke: Ultravuelo
+	.include "data/maps/GuaridaTorcida/scripts.inc" @ Dualocke: Ultravuelo
+	.include "data/maps/CavernaAnonima/scripts.inc" @ Dualocke: Ultravuelo
+	.include "data/maps/LlanuraIgnota/scripts.inc" @ Dualocke: Ultravuelo
+	.include "data/maps/IslaCreciente/scripts.inc" @ Dualocke: Ultravuelo
 	.include "data/scripts/shared_secret_base.inc"
 	.include "data/maps/BattleColosseum_2P/scripts.inc"
 	.include "data/maps/TradeCenter/scripts.inc"

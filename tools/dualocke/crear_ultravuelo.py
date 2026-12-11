@@ -14,7 +14,8 @@ Uso (desde la raíz del repo; se puede volver a lanzar):
   enganches de src/region_map.c.
 - **Sin legendarios:** en cada lugar hay un Pokémon dominante, fuerte, con aura (settotemboost, como en Alola), que
   se puede capturar y deja premio. Con semilla sale otro fuerte, sin repetir (estaticos.py, islas()).
-- **Diseño:** el de cada lugar en Rubí Omega y Zafiro Alfa, con las baldosas de Esmeralda. Por ahora:
+- **Desbloqueos:** cada lugar se abre al tener su objeto clave en la mochila (LLAVES), además de su flag.
+- **Diseño:** el de cada lugar en Rubí Omega y Zafiro Alfa, con las baldosas de Esmeralda (ver cada sección). P. ej.:
   - ISLA ESPEJISMO: la isla espejismo de verdad de Esmeralda (la variante de la RUTA 130, la del Wynaut): meseta
     con árboles y hierba alta, acantilados con escalera, prado, playa y bajío. Solo la isla, con mar alrededor.
 - **Flags:** los de SaveBlock3 (DUALOCKE_FLAGS_START, include/constants/flags.h), porque los otros se acabaron.
@@ -41,13 +42,13 @@ LUGARES = [
     ("BOSQUE", "BosqueEspejismo", "BOSQUE ESPEJISMO", (19, 2), "al norte de CALAGUA", True),
     ("CUEVA", "CuevaEspejismo", "CUEVA ESPEJISMO", (17, 11), "al sur de PACIFIDLOG", True),
     ("MONTE", "MonteEspejismo", "MONTE ESPEJISMO", (26, 5), "al este de ALGARIA", True),
-    ("TORMENTA", "CieloTormentoso", "CIELO TORMENTOSO", (12, 1), "sobre ARBORADA", False),
-    ("SENDA", "BosqueSinSenda", "BOSQUE SIN SENDA", (2, 7), "al este del BOSQUE PETALIA", False),
-    ("FABULOSA", "CuevaFabulosa", "CUEVA FABULOSA", (10, 9), "al norte de la RUTA 134", False),
-    ("TORCIDA", "GuaridaTorcida", "GUARIDA TORCIDA", (5, 1), "al norte del MONTE CENIZO", False),
-    ("ANONIMA", "CavernaAnonima", "CAVERNA ANÓNIMA", (19, 7), "junto a ARRECÍPOLIS", False),
-    ("LLANURA", "LlanuraIgnota", "LLANURA IGNOTA", (19, 11), "al sur de la RUTA 131", False),
-    ("CRECIENTE", "IslaCreciente", "ISLA CRECIENTE", (26, 12), "al sureste de la RUTA 129", False),
+    ("TORMENTA", "CieloTormentoso", "CIELO TORMENTOSO", (12, 1), "sobre ARBORADA", True),
+    ("SENDA", "BosqueSinSenda", "BOSQUE SIN SENDA", (2, 7), "al este del BOSQUE PETALIA", True),
+    ("FABULOSA", "CuevaFabulosa", "CUEVA FABULOSA", (10, 9), "al norte de la RUTA 134", True),
+    ("TORCIDA", "GuaridaTorcida", "GUARIDA TORCIDA", (5, 1), "al norte del MONTE CENIZO", True),
+    ("ANONIMA", "CavernaAnonima", "CAVERNA ANÓNIMA", (19, 7), "junto a ARRECÍPOLIS", True),
+    ("LLANURA", "LlanuraIgnota", "LLANURA IGNOTA", (19, 11), "al sur de la RUTA 131", True),
+    ("CRECIENTE", "IslaCreciente", "ISLA CRECIENTE", (26, 12), "al sureste de la RUTA 129", True),
 ]
 ESPEJISMO = ("ISLA", "BOSQUE", "CUEVA", "MONTE")   # los que abre la flauta
 FLAG_ABIERTO = {clave: 0x1000 + k for k, (clave, *_) in enumerate(LUGARES)}
@@ -145,7 +146,15 @@ def guardar_layout(carpeta, ancho, alto, celdas, base):
         g.write(f.read())
     ident = "LAYOUT_" + mapa(carpeta)[4:]
     texto = leer("data/layouts/layouts.json")
-    if f'"{ident}"' not in texto:
+    if f'"{ident}"' in texto:
+        # si ha cambiado de tamaño, se cambia en su entrada
+        i = texto.index(f'"{ident}"')
+        j = texto.index("}", i)
+        trozo = re.sub(r'"width": \d+', f'"width": {ancho}', texto[i:j])
+        trozo = re.sub(r'"height": \d+', f'"height": {alto}', trozo)
+        texto = texto[:i] + trozo + texto[j:]
+        escribir("data/layouts/layouts.json", texto)
+    else:
         texto = co.insertar_en_lista(texto, "layouts", {
             "id": ident, "name": f"{carpeta}_Layout", "width": ancho, "height": alto,
             "primary_tileset": base["primary_tileset"], "secondary_tileset": base["secondary_tileset"],
@@ -164,8 +173,10 @@ def altura(layout, x, y):
     return c[y * l["width"] + x] >> 12
 
 
-def scripts_dominante(carpeta, clave, datos):
+def scripts_dominante(carpeta, clave, datos, llave=None):
     _, _, especie, nivel, premio = datos
+    # el objeto clave que deja (abre otro lugar), después del premio
+    dar_llave = f"\n\tsetvar VAR_TEMP_9, {llave}\n\tcall Dualocke_EventScript_LlaveDominante" if llave else ""
     return f"""{carpeta}_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, {carpeta}_OnTransition
 	.byte 0
@@ -190,7 +201,7 @@ def scripts_dominante(carpeta, clave, datos):
 	call Dualocke_EventScript_ResultadoIsla
 	goto_if_eq VAR_RESULT, FALSE, {carpeta}_EventScript_DominanteSigue
 	setflag FLAG_DUALOCKE_DOMINANTE_{clave}
-	call Dualocke_EventScript_PremioIsla
+	call Dualocke_EventScript_PremioIsla{dar_llave}
 	release
 	end
 
@@ -240,7 +251,7 @@ def crear_mapa(carpeta, clave, d, layout, tipo, extras=()):
              "bg_events": ocultos}
     os.makedirs(f"data/maps/{carpeta}", exist_ok=True)
     escribir(f"data/maps/{carpeta}/map.json", json.dumps(datos, indent=2, ensure_ascii=False) + LF)
-    texto = scripts_dominante(carpeta, clave, d["dominante"])
+    texto = scripts_dominante(carpeta, clave, d["dominante"], d.get("llave"))
     ruta = f"data/maps/{carpeta}/scripts.inc"
     escribir(ruta, con_nivel_actual(ruta, texto))
 
@@ -284,6 +295,7 @@ BOSQUE_TERRENO = {".": "suelo", "*": "suelo", ",": "hierba_alta", ";": "hierba_l
 BOSQUE = {
     "llegada": (18, 24),             # en el claro de abajo (el punto de VUELO)
     "dominante": (22, 3, "SPECIES_HERACROSS", 70, "ITEM_SILVER_POWDER"),   # en el claro de arriba a la derecha
+    "llave": "ITEM_ANCIENT_LEAF",    # al vencerlo o capturarlo: abre el BOSQUE SIN SENDA
     "objetos": [
         (0x1023, "bola", "ITEM_BIG_MUSHROOM", 6, 4),
         (0x1024, "oculta", "ITEM_TINY_MUSHROOM", 23, 24),
@@ -422,6 +434,230 @@ def crear_monte():
     return guardar_layout("MonteEspejismo", w, h, c, base)
 
 
+# --- Los siete lugares especiales (fase 3) ---
+# Se abren con su objeto clave en la mochila (LLAVES; src/dualocke_ultravuelo.c lo mira al abrir el mapa de VUELO):
+# - CIELO TORMENTOSO: el Talismán Clima, del Castform dominante del INSTITUTO METEOROLÓGICO
+#   (data/scripts/dualocke_ultravuelo.inc, Dualocke_EventScript_RetoCastform).
+# - BOSQUE SIN SENDA: la Hoja Antigua, que deja el dominante del BOSQUE ESPEJISMO ("llave").
+# - CUEVA FABULOSA: la Escama Fabulosa, escondida en la ISLA ESPEJISMO.
+# - GUARIDA TORCIDA: la Raíz Retorcida, tras la roca de GOLPE ROCA de la CUEVA ESPEJISMO.
+# - CAVERNA ANÓNIMA: tres Gemas del Lago, una en el BOSQUE SIN SENDA, otra en la CUEVA FABULOSA y otra en la
+#   GUARIDA TORCIDA.
+# - LLANURA IGNOTA: el Emblema Llanura, del observador de la ISLA ESPEJISMO de PACIFIDLOG (casa 5) cuando se ha
+#   vencido o capturado a los dominantes del BOSQUE SIN SENDA, la CUEVA FABULOSA y la GUARIDA TORCIDA.
+# - ISLA CRECIENTE: la Pluma Lunar, al fondo de la CAVERNA ANÓNIMA.
+LLAVES = {"ISLA": ("ITEM_EON_FLUTE", 1), "BOSQUE": ("ITEM_EON_FLUTE", 1), "CUEVA": ("ITEM_EON_FLUTE", 1),
+          "MONTE": ("ITEM_EON_FLUTE", 1), "TORMENTA": ("ITEM_WEATHER_CHARM", 1), "SENDA": ("ITEM_ANCIENT_LEAF", 1),
+          "FABULOSA": ("ITEM_FABLED_SCALE", 1), "TORCIDA": ("ITEM_GNARLED_ROOT", 1), "ANONIMA": ("ITEM_LAKE_GEM", 3),
+          "LLANURA": ("ITEM_PLAIN_EMBLEM", 1), "CRECIENTE": ("ITEM_LUNAR_PLUME", 1)}
+
+# Los que salen de un mapa del juego: "base" (carpeta), "caja" (x, y, ancho, alto del recorte), "retoques"
+# ((x, y) <- (x, y): se copia la pieza, ya en coordenadas del recorte) y "tipo" de mapa. Todos de tipo ruta (o ruta
+# de mar), para poder irse con VUELO.
+
+# CIELO TORMENTOSO: la cima del PILAR CELESTE, con tormenta. En Rubí Omega y Zafiro Alfa las nubes de tormenta se
+# cruzan volando; aquí es un lugar sobre las nubes. La puerta de bajada y su marco se tapan con la pared.
+TORMENTA = {
+    "base": "SkyPillar_Top", "caja": (0, 0, 27, 19), "tipo": "MAP_TYPE_ROUTE",
+    "retoques": [((x, y), (x + 4, y)) for x in (15, 16, 17) for y in (13, 14)],   # la puerta y su marco
+    "llegada": (11, 16),             # abajo, donde se sube por la escalera
+    "dominante": (14, 7, "SPECIES_PIDGEOT", 70, "ITEM_DAMP_ROCK"),   # donde estaba Rayquaza
+    "objetos": [
+        (0x102D, "bola", "ITEM_THUNDER_STONE", 14, 5),        # detrás del dominante
+        (0x102E, "oculta", "ITEM_ELECTIRIZER", 11, 11),
+        (0x102F, "oculta", "ITEM_ZAP_PLATE", 17, 10),
+    ],
+    "musica": "MUS_ABNORMAL_WEATHER",
+    "tiempo": "WEATHER_RAIN_THUNDERSTORM",
+}
+
+# BOSQUE SIN SENDA: como el de ORAS, sin camino: árboles cerrados y sendas de hierba muy alta que se retuercen
+# entre claros, con niebla. Pintado con el autotile, como el BOSQUE ESPEJISMO.
+SENDA_PLANO = """
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTT.......TTTT
+TTTT;;;;TTTTTTTTTTTTTT....*....TTT
+TTT;;...;TTTTTTTTTTTTT.....*...TTT
+TTT;..*..;TTTTTTTTTTTT;;......TTTT
+TTTT;....;;TTTTT;;;;;;;;;;..TTTTTT
+TTTTT;;;;;;;TTT;;;;TTTTT;;TTTTTTTT
+TTTTTTT;;;;;;;;;;TTTTTTTT;;TTTTTTT
+TTTTTTTT;;TTTTTTTTTTTTTTT;;;TTTTTT
+TTTTTTTT;;TTT........TTTTT;;;TTTTT
+TTTTTTT;;;TT..........TTT;;;TTTTTT
+TTTTTT;;;TT....~~~~....T;;TTTTTTTT
+TTTTT;;;TT....~~~~~~....;;TTTTTTTT
+TTTTT;;TTT....~~~~~~....;TTTTTTTTT
+TTTTT;;TTTT....~~~~..*..;;TTTTTTTT
+TTTTT;;;TTTT..........TTT;;TTTTTTT
+TTTTTT;;;TTTTT......TTTTTT;;;TTTTT
+TTTTTTT;;;;TTTTTTTTTTTTTTT;;;TTTTT
+TTTTTTTTT;;;;;TTTTTTTTTTT;;;;TTTTT
+TTTTTTTTTTTT;;;;;;;;;;;;;;;TTTTTTT
+TTTTTTTTTTTTTT;;;TTTTTT;;TTTTTTTTT
+TTTTTTT...TTTT;;TTTTTTTT;;;TTTTTTT
+TTTTTT.....TT;;TTTTTTTTTT;;;TTTTTT
+TTTTT...*..;;;TTTTTTTTTTTT,,,TTTTT
+TTTTTT.....;TTTTTTTTTTTTT,,,,,TTTT
+TTTTTTT...TTTTTTTTTTTTTTT,,*,,TTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+"""
+SENDA = {
+    "plano": SENDA_PLANO, "base_graficos": "Route119", "tipo": "MAP_TYPE_ROUTE",
+    "llegada": (8, 23),              # en el claro de abajo a la izquierda
+    "dominante": (28, 3, "SPECIES_LUCARIO", 70, "ITEM_BLACK_BELT"),   # en el claro de arriba a la derecha
+    "objetos": [
+        (0x1030, "bola", "ITEM_LAKE_GEM", 6, 4),              # en el claro de arriba a la izquierda
+        (0x1031, "oculta", "ITEM_MIRACLE_SEED", 28, 25),
+        (0x1032, "oculta", "ITEM_LEAF_STONE", 14, 10),
+    ],
+    "musica": "MUS_ROUTE120",
+    "tiempo": "WEATHER_FOG_HORIZONTAL",
+}
+
+# CUEVA FABULOSA: la sala de los dragones de las CATARATAS METEORO (1F, la segunda), entera. La parte de arriba
+# queda de paisaje (en el juego se llega desde otra sala). Los agujeros de las salidas se tapan con suelo.
+FABULOSA = {
+    "base": "MeteorFalls_1F_2R", "caja": (0, 0, 30, 31), "tipo": "MAP_TYPE_ROUTE",
+    "retoques": [((4, 14), (5, 14)), ((7, 20), (6, 20)), ((21, 23), (20, 23)), ((10, 29), (11, 29)),
+                 ((10, 30), (11, 30))],
+    "llegada": (11, 28),             # abajo, donde estaba la salida
+    "dominante": (24, 15, "SPECIES_KOMMO_O", 70, "ITEM_DRAGON_FANG"),   # en el saliente de arriba a la derecha
+    "objetos": [
+        (0x1033, "bola", "ITEM_LAKE_GEM", 13, 19),
+        (0x1034, "oculta", "ITEM_DRAGON_SCALE", 25, 20),
+        (0x1035, "oculta", "ITEM_MAX_REVIVE", 17, 27),
+    ],
+    "musica": "MUS_CAVE_OF_ORIGIN",
+    "tiempo": "WEATHER_NONE",
+}
+
+# GUARIDA TORCIDA: la sala de hielo de la CUEVA CORAL (marea baja), entera: se resbala por el hielo.
+TORCIDA = {
+    "base": "ShoalCave_LowTideIceRoom", "caja": (0, 0, 20, 30), "tipo": "MAP_TYPE_ROUTE",
+    "retoques": [],
+    "llegada": (16, 11),             # junto a la escalera (de adorno)
+    "dominante": (12, 7, "SPECIES_ABOMASNOW", 70, "ITEM_NEVER_MELT_ICE"),   # en un hueco bajo el hielo de arriba
+    "objetos": [                     # (la parte alta del centro queda de paisaje: en el juego no se llega)
+        (0x1036, "bola", "ITEM_LAKE_GEM", 8, 22),
+        (0x1037, "oculta", "ITEM_ICY_ROCK", 2, 15),
+        (0x1038, "bola", "ITEM_ICE_STONE", 5, 26),
+    ],
+    "musica": "MUS_SEALED_CHAMBER",
+    "tiempo": "WEATHER_NONE",
+}
+
+# CAVERNA ANÓNIMA: la parte de abajo de la sala de Kyogre de la CAVERNA ABISAL (sala 9): un pasillo que baja hasta
+# un lago. La Pluma Lunar está al fondo, pasado el lago.
+ANONIMA = {
+    "base": "SeafloorCavern_Room9", "caja": (0, 22, 27, 24), "tipo": "MAP_TYPE_ROUTE",
+    "retoques": [],
+    "llegada": (12, 1),              # arriba, al final del pasillo
+    "dominante": (12, 18, "SPECIES_SLOWBRO", 70, "ITEM_KINGS_ROCK"),   # en la orilla del lago
+    "objetos": [
+        (0x1039, "bola", "ITEM_LUNAR_PLUME", 23, 19),         # al fondo, a la derecha del lago
+        (0x103A, "oculta", "ITEM_BIG_PEARL", 5, 11),
+        (0x103B, "oculta", "ITEM_PEARL_STRING", 17, 22),
+    ],
+    "musica": "MUS_RG_SEVII_CAVE",
+    "tiempo": "WEATHER_NONE",
+}
+
+# LLANURA IGNOTA: como la de ORAS, una llanura abierta: prado, campos de hierba alta, una charca y algunos árboles.
+LLANURA_PLANO = """
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTT..........,,,,,,.........*....TTT
+TT....*....,,,,,,,,,,..........,,,TT
+TT........,,,,,,,,,,,,......,,,,,,TT
+TT...T.....,,,,,,,,,,......,,,,,,,TT
+TT..TTT......,,,,,,.......,,,,,,,,TT
+TT...T...*.................,,,,,,.TT
+TT..................*.............TT
+TT,,,,.......TT...............*...TT
+TT,,,,,,....TTTT......~~~~~.......TT
+TT,,,,,,,....TT......~~~~~~~......TT
+TT,,,,,,,...........~~~~~~~~......TT
+TT.,,,,,......*.....~~~~~~~.......TT
+TT...............,...~~~~~...,,...TT
+TT.....*........,,,,.........,,,,.TT
+TT.............,,,,,,,......,,,,,,TT
+TT....TT......,,,,,,,,,.....,,,,,,TT
+TT...TTTT.....,,,,,,,,,......,,,,.TT
+TT....TT.......,,,,,,,...*.....,..TT
+TT..............,,,,,.............TT
+TT..*......................TT.....TT
+TT.....,,,,,..............TTTT....TT
+TT....,,,,,,,.......*......TT.....TT
+TTT....,,,,,...................*.TTT
+TTTTT.........................TTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+"""
+LLANURA = {
+    "plano": LLANURA_PLANO, "base_graficos": "Route119", "tipo": "MAP_TYPE_ROUTE",
+    "llegada": (17, 24),             # abajo, en el centro
+    "dominante": (24, 3, "SPECIES_GALLADE", 70, "ITEM_EXPERT_BELT"),   # arriba, junto a los árboles
+    "objetos": [
+        (0x103C, "bola", "ITEM_SHINY_STONE", 3, 6),
+        (0x103D, "oculta", "ITEM_DAWN_STONE", 30, 22),
+        (0x103E, "oculta", "ITEM_RARE_CANDY", 29, 10),
+    ],
+    "musica": "MUS_ROUTE110",
+    "tiempo": "WEATHER_SUNNY",
+}
+
+# ISLA CRECIENTE: la ISLA SUR por fuera (bosque, acantilados, playa y muelle), sin barco, cartel ni PNJ. La entrada
+# al bosque de dentro se cierra con árboles (copiados de los de al lado, con la misma paridad).
+CRECIENTE = {
+    "base": "SouthernIsland_Exterior", "caja": (0, 0, 33, 28), "tipo": "MAP_TYPE_OCEAN_ROUTE",
+    "retoques": [((x, y), (x - 2, y)) for x in (14, 15) for y in (4, 5, 6)] + [((16, 7), (15, 7))],
+    "llegada": (14, 22),             # en el muelle
+    "dominante": (14, 7, "SPECIES_ALAKAZAM", 70, "ITEM_TWISTED_SPOON"),   # donde estaba la entrada al bosque
+    "objetos": [
+        (0x103F, "bola", "ITEM_MOON_STONE", 25, 10),
+        (0x1040, "oculta", "ITEM_STARDUST", 22, 8),
+        (0x1041, "oculta", "ITEM_COMET_SHARD", 17, 9),
+    ],
+    "musica": "MUS_ROUTE118",
+    "tiempo": "WEATHER_NONE",
+}
+ESPECIALES = [("TORMENTA", "CieloTormentoso"), ("SENDA", "BosqueSinSenda"), ("FABULOSA", "CuevaFabulosa"),
+              ("TORCIDA", "GuaridaTorcida"), ("ANONIMA", "CavernaAnonima"), ("LLANURA", "LlanuraIgnota"),
+              ("CRECIENTE", "IslaCreciente")]
+
+
+def crear_recorte(carpeta, d):
+    m = json.loads(leer(f"data/maps/{d['base']}/map.json"))
+    base = LAYOUTS[m["layout"]]
+    W = base["width"]
+    todo = struct.unpack(f"<{W * base['height']}H", open(base["blockdata_filepath"], "rb").read())
+    x0, y0, w, h = d["caja"]
+    c = [todo[(y0 + y) * W + x0 + x] for y in range(h) for x in range(w)]
+    for (x, y), (fx, fy) in d["retoques"]:
+        c[y * w + x] = c[fy * w + fx]
+    for (x, y) in [d["llegada"], d["dominante"][:2]] + [o[3:5] for o in d["objetos"] if o[1] == "bola"]:
+        assert not (c[y * w + x] >> 10) & 3, ("sitio con colisión", carpeta, x, y)
+    return guardar_layout(carpeta, w, h, c, base)
+
+
+def crear_pintado(carpeta, d):
+    base = json.loads(leer(f"data/maps/{d['base_graficos']}/map.json"))["layout"]
+    filas, ancho, alto, c = pintar_plano(d["plano"], BOSQUE_TERRENO, base)
+    for (x, y) in [d["llegada"], d["dominante"][:2]] + [o[3:5] for o in d["objetos"]]:
+        assert filas[y][x] in ".,;*" and not (c[y * ancho + x] >> 10) & 3, ("sitio fuera del suelo", carpeta, x, y)
+    return guardar_layout(carpeta, ancho, alto, c, LAYOUTS[base])
+
+
+def crear_especiales():
+    for clave, carpeta in ESPECIALES:
+        d = globals()[clave]
+        layout = crear_pintado(carpeta, d) if "plano" in d else crear_recorte(carpeta, d)
+        crear_mapa(carpeta, clave, d, layout, d["tipo"])
+
+
 # --- Registro: MAPSEC, mapa de la región, carteles, flags, grupos de mapas, scripts, puntos de VUELO ---
 def registrar():
     hechos = [l for l in LUGARES if l[5]]
@@ -535,10 +771,12 @@ def registrar():
     escribir(ruta, texto)
     # La tabla del juego (src/dualocke_ultravuelo.c)
     lineas = ["// Generado por tools/dualocke/crear_ultravuelo.py: no editar a mano.",
-              "// Lugares del Ultravuelo con mapa: su MAPSEC, el flag que lo abre y su punto de VUELO.", "",
+              "// Lugares del Ultravuelo con mapa: su MAPSEC, su flag de abierto, su punto de VUELO y el objeto clave",
+              "// que lo abre al tenerlo en la mochila (y cuántos hacen falta).", "",
               "static const struct DualockeLugarUltravuelo sLugaresUltravuelo[] =", "{"]
     for clave, carpeta, *_ in hechos:
-        lineas.append(f"    {{{mapsec(carpeta)}, FLAG_DUALOCKE_UV_{clave}, {heal(carpeta)}}},")
+        objeto, cuantos = LLAVES[clave]
+        lineas.append(f"    {{{mapsec(carpeta)}, FLAG_DUALOCKE_UV_{clave}, {heal(carpeta)}, {objeto}, {cuantos}}},")
     lineas += ["};", ""]
     with open("src/data/dualocke_ultravuelo.h", "w", encoding="utf-8", newline=LF) as f:
         f.write(LF.join(lineas))
@@ -550,6 +788,7 @@ def main():
     crear_mapa("BosqueEspejismo", "BOSQUE", BOSQUE, crear_bosque(), "MAP_TYPE_ROUTE")
     crear_mapa("CuevaEspejismo", "CUEVA", CUEVA, crear_cueva(), "MAP_TYPE_ROUTE", rocas_cueva())
     crear_mapa("MonteEspejismo", "MONTE", MONTE, crear_monte(), "MAP_TYPE_ROUTE")
+    crear_especiales()
     print("Dualocke: Ultravuelo. Con mapa:", ", ".join(l[2] for l in LUGARES if l[5]))
 
 

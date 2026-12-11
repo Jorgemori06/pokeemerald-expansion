@@ -151,7 +151,14 @@
     "IslaEspejismo",
     "BosqueEspejismo",
     "CuevaEspejismo",
-    "MonteEspejismo"
+    "MonteEspejismo",
+    "CieloTormentoso",
+    "BosqueSinSenda",
+    "CuevaFabulosa",
+    "GuaridaTorcida",
+    "CavernaAnonima",
+    "LlanuraIgnota",
+    "IslaCreciente"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",

@@ -78,10 +78,10 @@ Todo lo grande ya está en `master`: reglas del locke, randomizer, equilibrio y 
 - [ ] **Cartel** "PRADO DE HADAS" y zona de captura propia. Salvajes de Hada; SURF y caña en las charcas. La florista habla.
 - [ ] **Guardián** del claro del norte (Gardevoir sin semilla): da la Tabla Duende y no vuelve a salir.
 
-### ULTRAVUELO (desde el 11/12/2026; fases 1 y 2: la flauta y los cuatro lugares espejismo)
+### ULTRAVUELO (desde el 11/12/2026; las tres fases)
 
 - [ ] **Flauta Eón:** en ARRECÍPOLIS, PLUBIO te la da justo después de CASCADA. Con una partida en la que ya tenías CASCADA, te la da al hablarle.
-- [ ] **Mapa de VUELO:** sin la flauta no sale nada nuevo. Con ella, hay cuatro iconos: al oeste de AZULIZA (ISLA), al norte de CALAGUA (BOSQUE), al sur de PACIFIDLOG (CUEVA) y al este de ALGARIA (MONTE), y se puede volar a los cuatro. Los lugares especiales todavía no salen.
+- [ ] **Mapa de VUELO:** sin la flauta no sale nada nuevo. Con ella, hay cuatro iconos: al oeste de AZULIZA (ISLA), al norte de CALAGUA (BOSQUE), al sur de PACIFIDLOG (CUEVA) y al este de ALGARIA (MONTE), y se puede volar a los cuatro. Los especiales solo salen al tener su objeto clave (abajo).
 - [ ] **ISLA ESPEJISMO:** VUELO te deja en la playa de abajo. Que la isla se vea bien (meseta, acantilados, escalera, prado, playa y bajío), sin piezas raras en los bordes.
   - El dominante, arriba: sale el mensaje del aura y empieza el combate con las estadísticas subidas. Se puede capturar y, si se vence o se captura, deja premio y no vuelve.
   - Salvajes en la hierba alta de la meseta, surfeando y pescando. Es una zona de captura propia (cartel "ISLA ESPEJISMO").
@@ -99,6 +99,17 @@ Todo lo grande ya está en `master`: reglas del locke, randomizer, equilibrio y 
   - El dominante, en la explanada del medio.
   - Salvajes en la hierba. Cartel "MONTE ESPEJISMO".
   - Objetos: Fragmento Verde, y escondidos un Fragmento Amarillo y una Escama Marina (abajo a la izquierda; de ahí se sale con VUELO).
+- [ ] **Hoja Antigua:** al vencer o capturar al dominante del BOSQUE ESPEJISMO, después del premio, te da la Hoja Antigua. Sale el BOSQUE SIN SENDA en el mapa de VUELO (al este del BOSQUE PETALIA).
+- [ ] **Escama Fabulosa** (ISLA ESPEJISMO) y **Raíz Retorcida** (CUEVA ESPEJISMO): al cogerlas, salen la CUEVA FABULOSA (al norte de la RUTA 134) y la GUARIDA TORCIDA (al norte del MONTE CENIZO).
+- [ ] **Talismán Clima:** con la flauta, el científico del INSTITUTO METEOROLÓGICO (2F, el que da Castform) te reta. Se puede decir que no. En el combate, el Castform tiene aura y **no se puede capturar** (la Ball no deja). Si pierdes o huyes, se puede repetir. Si ganas, te da el talismán y sale el CIELO TORMENTOSO (sobre ARBORADA). Después, el científico habla como siempre.
+- [ ] **CIELO TORMENTOSO:** tormenta con rayos, sin la puerta de bajada. El dominante tapa la Piedra Trueno: al irse el dominante, se coge.
+- [ ] **BOSQUE SIN SENDA:** niebla; sendas de hierba muy alta. Gema del Lago arriba a la izquierda; dominante arriba a la derecha.
+- [ ] **CUEVA FABULOSA:** la sala de dragones; sin agujeros de salida. Gema del Lago en el centro; dominante arriba a la derecha.
+- [ ] **GUARIDA TORCIDA:** el hielo resbala. Se llega al dominante (arriba, en un hueco), a la Gema del Lago (abajo a la izquierda) y a la Piedra Hielo. De algunos huecos solo se sale con VUELO.
+- [ ] **CAVERNA ANÓNIMA:** sale con las tres Gemas del Lago (junto a ARRECÍPOLIS). Pluma Lunar al fondo, a la derecha del lago. Con ella sale la ISLA CRECIENTE (al sureste de la RUTA 129).
+- [ ] **Emblema Llanura:** el anciano de la casa 5 de PACIFIDLOG. Con la flauta y sin los tres dominantes (SIN SENDA, FABULOSA, TORCIDA), te dice dónde están. Con los tres, te da el emblema y sale la LLANURA IGNOTA (al sur de la RUTA 131). Sin la flauta, o ya con el emblema, habla como siempre de la ISLA ESPEJISMO.
+- [ ] **LLANURA IGNOTA** e **ISLA CRECIENTE:** llegada (centro de abajo / muelle), dominante, objetos y salvajes.
+- [ ] **Cada lugar:** su cartel, su zona de captura propia y su dominante (aura, captura, premio, no vuelve).
 - [ ] **Partida de antes:** carga bien, y los flags nuevos salen a 0.
 
 ### ISLA DEL DRAGÓN (desde el 21/11/2026)

@@ -77,11 +77,26 @@ Miguel: "Me vas pasando foto… y sigues trabajando". Fotos enviadas: `fotos_zon
 - **Fallo arreglado:** al hacer `crear_mapa` para todos los lugares, la variable del tipo de mapa se pisaba con la del tipo de objeto, y los cuatro mapas salían con `map_type: "oculta"`. Se vio en el diff de la ISLA ESPEJISMO y se arregló.
 - **Registrados** en `reescalar_niveles.py` (tramo 8 y tope), `zonas_nuevas.py` (salvajes de ORAS), `estaticos.py`, `aleatorio/zonas.py` y `guia.py`. Los dominantes salen a nivel 81.
 
+## Fase 3: los siete lugares especiales
+
+Miguel: "Sí, sigue". Fotos enviadas: `fotos_zonas/32` a `38`.
+
+- **Desbloqueo por objeto:** cada lugar se abre con su flag o con su objeto clave en la mochila (`LLAVES`). Así no hace falta un script al coger un objeto escondido (la Escama y la Raíz), y las tres Gemas del Lago se cuentan solas (`CheckBagHasItem(..., 3)`).
+- **Castform del INSTITUTO:** en `dualocke_ultravuelo.inc`, enganchado al científico. No se captura: se usó `WE_FLAG_NO_CATCHING` de la expansión, con un flag nuevo de SaveBlock3. El combate va en el `.inc` (no en el mapa) para que el randomizer no lo toque.
+- **Anciano de PACIFIDLOG:** el observador de la ISLA ESPEJISMO (casa 5), que pega con el tema.
+- **Mapas:** cinco recortes de mapas del juego (PILAR CELESTE, CATARATAS METEORO, CUEVA CORAL, CAVERNA ABISAL, ISLA SUR) y dos pintados con el autotile (BOSQUE SIN SENDA y LLANURA IGNOTA).
+- **Comprobador de recorridos** con saltos, hielo, SURF y objetos (fuera del repo, `alc.py`). Arreglos que salieron:
+  - en el BOSQUE SIN SENDA, el claro de abajo a la derecha solo se tocaba en diagonal: se abrió una casilla;
+  - en la GUARIDA TORCIDA, la parte alta del centro no se alcanza (en el juego se llega desde otra sala): los objetos se movieron a donde se llega resbalando;
+  - en la CUEVA FABULOSA pasa lo mismo con la parte de arriba: se quedó de paisaje.
+- **Retoques vistos en las fotos:** la puerta del PILAR CELESTE y su marco, los agujeros de salida de las CATARATAS METEORO, la entrada al bosque y el cartel de la ISLA SUR, y la Roca Helada, que caía en una escalera.
+
 ## Cómo se comprobó
 
 - `comprobar_zonas.py` (132 zonas de 144), `sin_salida.py`, `alcance.py` y `variantes.py`: 0.
 - Foto de la isla: `fotos_zonas/28`, enviada a Miguel.
 - Fase 2: `comprobar_zonas.py` (967 mapas, 0 fallos), `sin_salida.py`, `alcance.py`, `variantes.py`: 0. Fotos 29-31.
+- Fase 3: `comprobar_zonas.py` (974 mapas, 0 fallos), `sin_salida.py`, `alcance.py`, `variantes.py` y `graficos.py`: 0. Fotos 32-38. Recorridos de los once lugares, con `alc.py`.
 - **Sin compilar** (aquí no hay compilador): lo hará el CI o Jorge. Hay código C nuevo:
   - `dualocke_ultravuelo.c`;
   - enganches en `region_map.c` y `event_data.c`;
@@ -90,5 +105,5 @@ Miguel: "Me vas pasando foto… y sigues trabajando". Fotos enviadas: `fotos_zon
 
 ## Pendiente
 
-- **Fase 3:** los siete lugares especiales, con sus desbloqueos (el Castform del INSTITUTO, la Hoja Antigua, la Raíz Retorcida, las Gemas del Lago, el anciano de PACIFIDLOG y la Pluma Lunar) y sus dominantes.
-- **Jorge:** compilarlo y probar en el emulador la flauta, el mapa de VUELO y los cuatro lugares espejismo.
+- **Jorge:** compilarlo y probarlo en el emulador (`PRUEBAS.md`, "ULTRAVUELO"): la flauta, el mapa de VUELO, los once lugares y los desbloqueos.
+- **Sin mirar en el juego:** que la Ball no deje capturar al Castform, que el texto de los nuevos diálogos quepa bien y que la niebla y la tormenta se vean bien.

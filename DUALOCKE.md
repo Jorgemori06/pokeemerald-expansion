@@ -602,7 +602,7 @@ El bioma del tipo Hada (`PLAN.md`, propuesta C). Miguel lo quería "en la ruta d
 - **Salvajes** (tramo 6): Clefable, Wigglytuff, Granbull, Azumarill, Togetic, Kirlia, Floette, Aromatisse, Slurpuff, Dedenne y, raros, Comfey y Mimikyu. En las charcas (SURF y caña): Marill, Azumarill, Luvdisc, Goldeen, Surskit y Seaking.
 - **Objetos:** Piedra Día y Saquito Fragante (0x8F4-0x8F5), Pluma Feérica oculta (0x8FD) y un Ticket-Recuerdo (0x8FE).
 
-### ULTRAVUELO (en curso, Miguel, 11/12/2026; fases 1 y 2 de 3, falta probarlo)
+### ULTRAVUELO (hecho, Miguel, 11/12/2026; las tres fases, falta probarlo)
 
 Como el Ultravuelo de Rubí Omega y Zafiro Alfa: con la **Flauta Eón**, el mapa de VUELO enseña lugares nuevos en el mar y alrededor de Hoenn, y se vuela directo a ellos. Herramienta: `tools/dualocke/crear_ultravuelo.py`; en el juego, `src/dualocke_ultravuelo.c` y `data/scripts/dualocke_ultravuelo.inc`.
 
@@ -612,7 +612,7 @@ Como el Ultravuelo de Rubí Omega y Zafiro Alfa: con la **Flauta Eón**, el mapa
   - el diseño, el de Rubí Omega y Zafiro Alfa con nuestras baldosas;
   - sin legendarios: un **Pokémon dominante** en cada lugar;
   - los lugares especiales se abren **haciendo algo** (un combate, encontrar un objeto…), nunca según los Pokémon que lleves, porque con equipos al azar no todos podrían.
-- **La Flauta Eón** (`ITEM_EON_FLUTE`, objeto clave): la da PLUBIO en ARRECÍPOLIS justo después de CASCADA. Si ya tenías CASCADA, te la da la próxima vez que le hables. Abre los cuatro lugares espejismo (fase 2: los cuatro ya tienen mapa).
+- **La Flauta Eón** (`ITEM_EON_FLUTE`, objeto clave): la da PLUBIO en ARRECÍPOLIS justo después de CASCADA. Si ya tenías CASCADA, te la da la próxima vez que le hables. Abre los cuatro lugares espejismo.
 - **Los 11 lugares** (cada uno con su sección del mapa de la región, su casilla de mar, su cartel y su zona de captura):
 
   | Lugar | Dónde | Cómo se abre | Dominante (antes del randomizer) | Estado |
@@ -621,13 +621,13 @@ Como el Ultravuelo de Rubí Omega y Zafiro Alfa: con la **Flauta Eón**, el mapa
   | BOSQUE ESPEJISMO | al norte de CALAGUA | Flauta Eón | Heracross | **Hecho** |
   | CUEVA ESPEJISMO | al sur de PACIFIDLOG | Flauta Eón | Tyranitar | **Hecho** |
   | MONTE ESPEJISMO | al este de ALGARIA | Flauta Eón | Aerodactyl | **Hecho** |
-  | CIELO TORMENTOSO | sobre ARBORADA | Combate contra el Castform dominante del INSTITUTO METEOROLÓGICO (no se captura): Talismán Clima | Pidgeot | Fase 3 |
-  | BOSQUE SIN SENDA | al este del BOSQUE PETALIA | El dominante del BOSQUE ESPEJISMO deja una Hoja Antigua | Lucario | Fase 3 |
-  | CUEVA FABULOSA | al norte de la RUTA 134 | La Escama Fabulosa, escondida en la ISLA ESPEJISMO | Kommo-o | Fase 3 |
-  | GUARIDA TORCIDA | al norte del MONTE CENIZO | La Raíz Retorcida, detrás de las rocas de GOLPE ROCA de la CUEVA ESPEJISMO | Abomasnow | Fase 3 |
-  | CAVERNA ANÓNIMA | junto a ARRECÍPOLIS | Tres Gemas del Lago: BOSQUE SIN SENDA, CUEVA FABULOSA y GUARIDA TORCIDA | Slowbro | Fase 3 |
-  | LLANURA IGNOTA | al sur de la RUTA 131 | Vencer a los dominantes del BOSQUE SIN SENDA, la CUEVA FABULOSA y la GUARIDA TORCIDA: un anciano de PACIFIDLOG da el Emblema Llanura | Gallade | Fase 3 |
-  | ISLA CRECIENTE | al sureste de la RUTA 129 | La Pluma Lunar, al fondo de la CAVERNA ANÓNIMA | Alakazam | Fase 3 |
+  | CIELO TORMENTOSO | sobre ARBORADA | Combate contra el Castform dominante del INSTITUTO METEOROLÓGICO (no se captura): Talismán Clima | Pidgeot | **Hecho** |
+  | BOSQUE SIN SENDA | al este del BOSQUE PETALIA | El dominante del BOSQUE ESPEJISMO deja una Hoja Antigua | Lucario | **Hecho** |
+  | CUEVA FABULOSA | al norte de la RUTA 134 | La Escama Fabulosa, escondida en la ISLA ESPEJISMO | Kommo-o | **Hecho** |
+  | GUARIDA TORCIDA | al norte del MONTE CENIZO | La Raíz Retorcida, detrás de las rocas de GOLPE ROCA de la CUEVA ESPEJISMO | Abomasnow | **Hecho** |
+  | CAVERNA ANÓNIMA | junto a ARRECÍPOLIS | Tres Gemas del Lago: BOSQUE SIN SENDA, CUEVA FABULOSA y GUARIDA TORCIDA | Slowbro | **Hecho** |
+  | LLANURA IGNOTA | al sur de la RUTA 131 | Vencer a los dominantes del BOSQUE SIN SENDA, la CUEVA FABULOSA y la GUARIDA TORCIDA: un anciano de PACIFIDLOG da el Emblema Llanura | Gallade | **Hecho** |
+  | ISLA CRECIENTE | al sureste de la RUTA 129 | La Pluma Lunar, al fondo de la CAVERNA ANÓNIMA | Alakazam | **Hecho** |
 
 - **Los dominantes:**
   - un Pokémon fuerte con **aura**, como los Pokémon dominantes de Alola (`settotemboost`: +1 en Ataque, Defensa, Velocidad, Ataque Especial y Defensa Especial al empezar);
@@ -658,14 +658,30 @@ Como el Ultravuelo de Rubí Omega y Zafiro Alfa: con la **Flauta Eón**, el mapa
   - **Dominante:** en la explanada del medio, donde estaba la puerta.
   - **Salvajes:** los de los montes espejismo de ORAS evolucionados (Donphan, Stantler, Farigiraf, Mandibuzz, Electivire, Magmortar, Crustle, Braviary…).
   - **Objetos:** Fragmento Verde, y escondidos un Fragmento Amarillo y una Escama Marina.
+- **Cómo se abren los especiales** (fase 3): con su **objeto clave en la mochila** (`LLAVES` en `crear_ultravuelo.py`; `Dualocke_LugarUltravueloAbierto` mira el flag o el objeto). Los objetos clave no se pueden tirar ni se sortean.
+  - **Talismán Clima:** el científico del INSTITUTO METEOROLÓGICO que da Castform (2F), si llevas la Flauta Eón, reta con el **Castform dominante** del INSTITUTO (nivel 81, con aura). No se captura (`FLAG_DUALOCKE_SIN_CAPTURA`, que ahora es `WE_FLAG_NO_CATCHING` en `include/config/wild_encounter.h`). Si le vences, da el talismán; si no, se puede repetir.
+  - **Hoja Antigua:** la deja el dominante del BOSQUE ESPEJISMO, después del premio, al vencerlo o capturarlo.
+  - **Gemas del Lago:** una en una Ball en cada uno: BOSQUE SIN SENDA, CUEVA FABULOSA y GUARIDA TORCIDA. Con las tres se abre la CAVERNA ANÓNIMA.
+  - **Emblema Llanura:** el observador de la ISLA ESPEJISMO de PACIFIDLOG (casa 5). Si llevas la flauta, te dice dónde están los tres dominantes. Cuando has vencido o capturado a los tres (SIN SENDA, FABULOSA y TORCIDA), te da el emblema.
+  - **Pluma Lunar:** en una Ball al fondo de la CAVERNA ANÓNIMA, pasado el lago.
+- **Los siete lugares especiales** (todos de tipo ruta, para irse con VUELO; tramo 8; dominantes a nivel 81):
+  - **CIELO TORMENTOSO** (27 × 19): la cima del PILAR CELESTE, con tormenta eléctrica y sin la puerta de bajada. En ORAS las nubes de tormenta se cruzan volando: aquí es un lugar sobre las nubes. Dominante donde estaba Rayquaza, con una Piedra Trueno detrás; escondidos, un Electrizador y una Tabla Trueno. Salvajes voladores y eléctricos.
+  - **BOSQUE SIN SENDA** (34 × 29): sin camino; sendas de hierba muy alta que se retuercen entre claros, una charca y niebla. Pintado con el autotile. Gema del Lago en el claro de arriba a la izquierda; escondidas, una Semilla Milagro y una Piedra Hoja. Salvajes de lucha y bicho.
+  - **CUEVA FABULOSA** (30 × 31): la sala de los dragones de las CATARATAS METEORO (1F, la segunda). La parte de arriba queda de paisaje: en el juego se llega desde otra sala. Dominante en el saliente de arriba a la derecha; Gema del Lago; escondidos, una Escama Dragón y un Revivir Máximo. Salvajes dragones.
+  - **GUARIDA TORCIDA** (20 × 30): la sala de hielo de la CUEVA CORAL, con el suelo que resbala. La parte alta del centro queda de paisaje. Gema del Lago y Piedra Hielo en Balls; escondida, una Roca Helada. Salvajes de hielo.
+  - **CAVERNA ANÓNIMA** (27 × 24): la parte de abajo de la sala de Kyogre de la CAVERNA ABISAL, un pasillo que baja hasta un lago. Dominante en la orilla; la Pluma Lunar al fondo; escondidas, una Perla Grande y un Collar de Perlas. Salvajes psíquicos y de agua.
+  - **LLANURA IGNOTA** (36 × 28): llanura abierta con campos de hierba alta, una charca y algunos árboles. Pintada con el autotile. Piedra Día en una Ball; escondidos, una Piedra Alba y un Caramelo Raro. Salvajes de pradera.
+  - **ISLA CRECIENTE** (33 × 28): la ISLA SUR por fuera, sin barco, cartel ni PNJ, y con la entrada al bosque tapada con árboles. Se llega al muelle. Dominante donde estaba la entrada; Piedra Lunar; escondidos, Polvo Estelar y un Trozo de Cometa. Salvajes de la luna y psíquicos.
+  - **Sitios de ida:** en el MONTE ESPEJISMO (los salientes) y en la GUARIDA TORCIDA (el hielo) hay sitios desde los que no se vuelve andando a la llegada. No te quedas atrapado: se sale con VUELO, y como las MO las aprende cualquier Pokémon, se puede enseñar desde la mochila si el que volaba ha caído.
 - **Por dentro:**
   - **Flags nuevos en SaveBlock3** (`dualockeFlags`, `DUALOCKE_FLAGS_START` 0x1000, 512 flags; `GetFlagPointer` en `src/event_data.c`), porque los de SaveBlock1 se acabaron. En una partida de antes salen a 0.
     - Lugar abierto: `FLAG_DUALOCKE_UV_*` (0x1000-0x100A).
     - Dominante: `FLAG_DUALOCKE_DOMINANTE_*` (0x1010-0x101A).
     - Objetos: `FLAG_DUALOCKE_UV_OBJ_<número>` (desde 0x1020).
+    - Combate sin captura: `FLAG_DUALOCKE_SIN_CAPTURA` (0x100F), que es `WE_FLAG_NO_CATCHING`.
   - **Zonas de captura:** una variable más (`VAR_DUALOCKE_ZONES_8`, 0x40A8): caben 144 y hay 132.
   - **Mapa de VUELO** (`src/region_map.c`):
-    - `GetMapsecType`: un lugar abierto se puede elegir como una ciudad; uno cerrado no sale;
+    - `GetMapsecType`: un lugar abierto (su flag, o su objeto clave en la mochila) se puede elegir como una ciudad; uno cerrado no sale;
     - `FilterFlyDestination`: te deja en su punto de llegada (`heal_locations.json`);
     - `CreateFlyDestIcons`: su icono, solo si está abierto.
   - **Objetos clave nuevos** (900-907): Flauta Eón, Talismán Clima, Hoja Antigua, Escama Fabulosa, Raíz Retorcida, Gema del Lago, Emblema Llanura y Pluma Lunar, con iconos que ya había. Los objetos clave no se sortean.

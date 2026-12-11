@@ -209,6 +209,41 @@ SALVAJES = {
         "land_mons": ["DONPHAN", "SKARMORY", "GLISCOR", "STANTLER", "FARIGIRAF", "MANDIBUZZ",
                       "ELECTIVIRE", "MAGMORTAR", "CRUSTLE", "BRAVIARY", "SANDSLASH", "ARCANINE"],
     },
+    # Los siete lugares especiales del Ultravuelo (sin legendarios: Pokémon fuertes del tipo de cada sitio).
+    # CIELO TORMENTOSO: voladores y eléctricos.
+    "MAP_CIELO_TORMENTOSO": {"land_mons": ["STARAPTOR", "SWELLOW", "TALONFLAME", "EMOLGA", "ELECTRODE", "MAGNEZONE", "ROTOM", "CASTFORM", "AMPHAROS", "TOGEKISS", "CORVIKNIGHT", "ORICORIO"]},
+    # BOSQUE SIN SENDA: lucha y bicho del bosque; en la charca, de agua dulce.
+    "MAP_BOSQUE_SIN_SENDA": {
+        "land_mons": ["BRELOOM", "SCIZOR", "PINSIR", "LEAVANNY", "SAWK", "THROH", "HAWLUCHA", "PASSIMIAN", "VIVILLON", "SHIFTRY", "ZOROARK", "GALVANTULA"],
+        "water_mons": ["ARAQUANID", "MASQUERAIN", "POLITOED", "SWANNA", "LUDICOLO"],
+        "fishing_mons": ["MAGIKARP", "GOLDEEN", "POLIWAG", "BARBOACH", "POLIWHIRL", "SEAKING", "WHISCASH", "POLITOED", "GYARADOS", "SEAKING"],
+    },
+    # CUEVA FABULOSA: dragones (distintos de los de la ISLA DEL DRAGÓN donde se puede).
+    "MAP_CUEVA_FABULOSA": {
+        "land_mons": ["ALTARIA", "FLYGON", "NOIVERN", "DRAMPA", "TURTONATOR", "DURALUDON", "GOODRA", "HAXORUS", "GARCHOMP", "DRAGONITE", "SALAMENCE", "DRUDDIGON"],
+        "water_mons": ["DRAGONAIR", "KINGDRA", "DRAGALGE", "GYARADOS", "SEADRA"],
+        "fishing_mons": ["MAGIKARP", "HORSEA", "DRATINI", "SKRELP", "SEADRA", "DRAGONAIR", "DRAGALGE", "KINGDRA", "GYARADOS", "DRAGONAIR"],
+    },
+    # GUARIDA TORCIDA: hielo.
+    "MAP_GUARIDA_TORCIDA": {"land_mons": ["WEAVILE", "MAMOSWINE", "FROSLASS", "GLALIE", "WALREIN", "CRYOGONAL", "BEARTIC", "AVALUGG", "VANILLUXE", "FROSMOTH", "BAXCALIBUR", "DELIBIRD"]},
+    # CAVERNA ANÓNIMA: psíquicos y de agua.
+    "MAP_CAVERNA_ANONIMA": {
+        "land_mons": ["SLOWKING", "GOLDUCK", "CLAYDOL", "MEDICHAM", "GRUMPIG", "HYPNO", "MALAMAR", "REUNICLUS", "GOTHITELLE", "BRONZONG", "CHIMECHO", "BRUXISH"],
+        "water_mons": ["SLOWKING", "LAPRAS", "STARMIE", "BRUXISH", "LANTURN"],
+        "fishing_mons": ["MAGIKARP", "STARYU", "SHELLDER", "CHINCHOU", "SLOWPOKE", "STARMIE", "CLOYSTER", "LANTURN", "GYARADOS", "LAPRAS"],
+    },
+    # LLANURA IGNOTA: de pradera; en la charca, de agua dulce.
+    "MAP_LLANURA_IGNOTA": {
+        "land_mons": ["TAUROS", "MILTANK", "BOUFFALANT", "GOGOAT", "SAWSBUCK", "ZEBSTRIKA", "DODRIO", "KANGASKHAN", "LOPUNNY", "DUBWOOL", "MUDSDALE", "GARDEVOIR"],
+        "water_mons": ["AZUMARILL", "LUDICOLO", "POLITOED", "MASQUERAIN", "SWANNA"],
+        "fishing_mons": ["MAGIKARP", "GOLDEEN", "POLIWAG", "BARBOACH", "POLIWHIRL", "SEAKING", "WHISCASH", "POLITOED", "GYARADOS", "SEAKING"],
+    },
+    # ISLA CRECIENTE: de la luna y psíquicos; en el mar, los de la ISLA ESPEJISMO.
+    "MAP_ISLA_CRECIENTE": {
+        "land_mons": ["CLEFABLE", "WIGGLYTUFF", "LUNATONE", "SOLROCK", "SIGILYPH", "BEHEEYEM", "DELCATTY", "ESPEON", "UMBREON", "NOCTOWL", "HATTERENE", "MUSHARNA"],
+        "water_mons": ["WAILORD", "PELIPPER", "TENTACRUEL", "STARMIE", "LANTURN"],
+        "fishing_mons": ["MAGIKARP", "LUVDISC", "CORSOLA", "CLAMPERL", "WAILMER", "STARMIE", "GOREBYSS", "LANTURN", "GYARADOS", "WAILORD"],
+    },
     "MAP_ISLA_NEVADA_CUEVA": {
         "land_mons": ["SNORUNT", "SWINUB", "SNOVER", "CUBCHOO", "VANILLITE", "SNOM",
                       "BERGMITE", "SNEASEL", "CETODDLE", "CRYOGONAL", "EISCUE", "FRIGIBAX"],

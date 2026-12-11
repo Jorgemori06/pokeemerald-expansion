@@ -23,6 +23,8 @@ BosqueEspejismo_EventScript_Dominante::
 	goto_if_eq VAR_RESULT, FALSE, BosqueEspejismo_EventScript_DominanteSigue
 	setflag FLAG_DUALOCKE_DOMINANTE_BOSQUE
 	call Dualocke_EventScript_PremioIsla
+	setvar VAR_TEMP_9, ITEM_ANCIENT_LEAF
+	call Dualocke_EventScript_LlaveDominante
 	release
 	end
 

@@ -1,0 +1,66 @@
+{
+  "id": "MAP_LLANURA_IGNOTA",
+  "name": "LlanuraIgnota",
+  "layout": "LAYOUT_LLANURA_IGNOTA",
+  "music": "MUS_ROUTE110",
+  "region_map_section": "MAPSEC_LLANURA_IGNOTA",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "region": "REGION_HOENN",
+  "object_events": [
+    {
+      "local_id": "LOCALID_LLANURA_IGNOTA_DOMINANTE",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
+      "x": 24,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LlanuraIgnota_EventScript_Dominante",
+      "flag": "FLAG_DUALOCKE_DOMINANTE_LLANURA"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 3,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_SHINY_STONE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_DUALOCKE_UV_OBJ_103C"
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 30,
+      "y": 22,
+      "elevation": 3,
+      "item": "ITEM_DAWN_STONE",
+      "flag": "FLAG_DUALOCKE_UV_OBJ_103D"
+    },
+    {
+      "type": "hidden_item",
+      "x": 29,
+      "y": 10,
+      "elevation": 3,
+      "item": "ITEM_RARE_CANDY",
+      "flag": "FLAG_DUALOCKE_UV_OBJ_103E"
+    }
+  ]
+}

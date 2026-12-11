@@ -100,7 +100,8 @@ TRAMOS = {
         # ISLA DEL DRAGÓN, al sur de la RUTA 130 (crear_isla_dragon.py; Miguel, 21/11/2026)
         "ISLA_DRAGON", "ISLA_DRAGON_VALLE",
         # Ultravuelo: lugares a los que se vuela con la Flauta Eón (crear_ultravuelo.py; Miguel, 11/12/2026)
-        "ISLA_ESPEJISMO", "BOSQUE_ESPEJISMO", "CUEVA_ESPEJISMO", "MONTE_ESPEJISMO"],
+        "ISLA_ESPEJISMO", "BOSQUE_ESPEJISMO", "CUEVA_ESPEJISMO", "MONTE_ESPEJISMO",
+        "CIELO_TORMENTOSO", "BOSQUE_SIN_SENDA", "CUEVA_FABULOSA", "GUARIDA_TORCIDA", "CAVERNA_ANONIMA", "LLANURA_IGNOTA", "ISLA_CRECIENTE"],
     9: ["EVER_GRANDE_CITY", "VICTORY_ROAD_*", "METEOR_FALLS_1F_2R", "METEOR_FALLS_B1F_*",
         "EVER_GRANDE_CITY_*S_ROOM", "ROUTE110_TRICK_HOUSE_PUZZLE7", "ROUTE110_TRICK_HOUSE_PUZZLE8",
         # (los nombres exactos: NAVEL_ROCK_* también cogería los mapas de Rojo Fuego, _FRLG)
@@ -459,6 +460,13 @@ ESTATICOS = [
     ("data/maps/BosqueEspejismo/scripts.inc", "MAP_BOSQUE_ESPEJISMO", "tope"),
     ("data/maps/CuevaEspejismo/scripts.inc", "MAP_CUEVA_ESPEJISMO", "tope"),
     ("data/maps/MonteEspejismo/scripts.inc", "MAP_MONTE_ESPEJISMO", "tope"),
+    ("data/maps/CieloTormentoso/scripts.inc", "MAP_CIELO_TORMENTOSO", "tope"),
+    ("data/maps/BosqueSinSenda/scripts.inc", "MAP_BOSQUE_SIN_SENDA", "tope"),
+    ("data/maps/CuevaFabulosa/scripts.inc", "MAP_CUEVA_FABULOSA", "tope"),
+    ("data/maps/GuaridaTorcida/scripts.inc", "MAP_GUARIDA_TORCIDA", "tope"),
+    ("data/maps/CavernaAnonima/scripts.inc", "MAP_CAVERNA_ANONIMA", "tope"),
+    ("data/maps/LlanuraIgnota/scripts.inc", "MAP_LLANURA_IGNOTA", "tope"),
+    ("data/maps/IslaCreciente/scripts.inc", "MAP_ISLA_CRECIENTE", "tope"),
     # Dondozo y Tatsugiri de la MARISMA AZULIZA: la cala solo se alcanza con SURF (tramo 6)
     ("data/maps/MarismaAzuliza/scripts.inc", None, ("tope", 6)),
 ]
