@@ -1,0 +1,186 @@
+sHappyMsg00	{STR_VAR_1} te da golpecitos en la barriga.
+sHappyMsg01	{STR_VAR_1} se alegra, pero le da vergüenza.
+sHappyMsg02	{STR_VAR_1} te sigue con alegría.
+sHappyMsg03	{STR_VAR_1} anda con mucha calma.
+sHappyMsg04	¡A {STR_VAR_1} le encanta pasear contigo!
+sHappyMsg05	{STR_VAR_1} rebosa salud.
+sHappyMsg06	{STR_VAR_1} parece muy feliz.
+sHappyMsg07	{STR_VAR_1} se esfuerza más que nunca.
+sHappyMsg08	{STR_VAR_1} olfatea el aire de alrededor.
+sHappyMsg09	¡{STR_VAR_1} da saltos de alegría!
+sHappyMsg10	¡{STR_VAR_1} sigue con muchas ganas!
+sHappyMsg11	Tu POKéMON ha notado olor a humo.
+sHappyMsg12	{STR_VAR_1} te pincha en la barriga.
+sHappyMsg13	Tu POKéMON se estira y se relaja.
+sHappyMsg14	¡Parece que {STR_VAR_1} quiere ir delante!
+sHappyMsg15	{STR_VAR_1} hace lo posible por seguirte el ritmo.
+sHappyMsg16	¡{STR_VAR_1} se acurruca contra ti!
+sHappyMsg17	¡{STR_VAR_1} está llenito de energía!
+sHappyMsg18	¡{STR_VAR_1} parece feliz de verdad!
+sHappyMsg19	¡{STR_VAR_1} es tan feliz que no puede estarse quieto!
+sHappyMsg20	{STR_VAR_1} asiente despacio.
+sHappyMsg21	¡{STR_VAR_1} tiene muchas ganas de seguir!
+sHappyMsg22	{STR_VAR_1} da vueltas escuchando los sonidos de alrededor.
+sHappyMsg23	{STR_VAR_1} mira todo con mucho interés.
+sHappyMsg24	{STR_VAR_1} saca fuerzas de donde no las tiene para seguir.
+sHappyMsg25	¡{STR_VAR_1} te mira con una cara radiante!
+sHappyMsg26	{STR_VAR_1} te mira y te sonríe.
+sHappyMsg27	Tu POKéMON huele las flores.
+sHappyMsg28	¡A {STR_VAR_1} le alegra mucho verte!
+sHappyMsg29	{STR_VAR_1} se vuelve hacia ti y sonríe de oreja a oreja.
+sHappyMsg30	¡{STR_VAR_1} se acurruca contra ti con alegría!
+sHappyMsg31	A tu POKéMON le gusta el buen tiempo que hace.
+sHappyMsg32	¡{STR_VAR_1} anda con mucha calma y confianza!
+sNeutralMsg00	{STR_VAR_1} da golpecitos en el suelo sin parar.
+sNeutralMsg01	{STR_VAR_1} vigila los alrededores.
+sNeutralMsg02	{STR_VAR_1} mira a la nada con paciencia.
+sNeutralMsg03	{STR_VAR_1} da vueltas por ahí.
+sNeutralMsg04	¡Tu POKéMON da un bostezo enorme!
+sNeutralMsg05	Tu POKéMON mira a todos lados, inquieto.
+sNeutralMsg06	{STR_VAR_1} te mira y sonríe.
+sNeutralMsg07	{STR_VAR_1} no deja de mirar a su alrededor.
+sNeutralMsg08	{STR_VAR_1} lanza un grito de guerra.
+sNeutralMsg09	¡{STR_VAR_1} se marca un baile precioso!
+sNeutralMsg10	{STR_VAR_1} tiene muchas ganas de seguir.
+sNeutralMsg11	{STR_VAR_1} mira fijamente a lo lejos.
+sNeutralMsg12	¡{STR_VAR_1} está en guardia!
+sNeutralMsg13	¡{STR_VAR_1} mira a lo lejos y ladra!
+sSadMsg00	{STR_VAR_1} tiene la cabeza dando vueltas.
+sSadMsg01	¡{STR_VAR_1} te está pisando los pies!
+sSadMsg02	{STR_VAR_1} parece un poco cansado.
+sSadMsg03	{STR_VAR_1} no está nada contento.
+sSadMsg04	¡{STR_VAR_1} se va a caer!
+sSadMsg05	¡Parece que {STR_VAR_1} está a punto de caerse!
+sSadMsg06	{STR_VAR_1} se esfuerza mucho para seguirte…
+sSadMsg07	{STR_VAR_1} está nervioso.
+sUpsetMsg00	{STR_VAR_1} parece triste por algo…
+sUpsetMsg01	{STR_VAR_1} pone cara de pena.
+sUpsetMsg02	…Tu POKéMON parece que tiene un poco de frío.
+sUpsetMsg03	{STR_VAR_1} se resguarda de la lluvia en la hierba.
+sAngryMsg00	¡{STR_VAR_1} suelta un rugido!
+sAngryMsg01	¡{STR_VAR_1} pone cara de enfado!
+sAngryMsg02	Parece que {STR_VAR_1} se ha enfadado por algo.
+sAngryMsg03	Tu POKéMON se da la vuelta y pone cara de desafío.
+sAngryMsg04	{STR_VAR_1} lanza un grito.
+sPensiveMsg00	{STR_VAR_1} mira al suelo sin moverse.
+sPensiveMsg01	{STR_VAR_1} examina la zona.
+sPensiveMsg02	{STR_VAR_1} mira hacia abajo.
+sPensiveMsg03	{STR_VAR_1} lucha contra el sueño…
+sPensiveMsg04	Parece que {STR_VAR_1} anda sin rumbo.
+sPensiveMsg05	{STR_VAR_1} mira a su alrededor, en las nubes.
+sPensiveMsg06	¡{STR_VAR_1} da un bostezo enorme!
+sPensiveMsg07	{STR_VAR_1} descansa a gusto.
+sPensiveMsg08	{STR_VAR_1} no te quita los ojos de encima.
+sPensiveMsg09	{STR_VAR_1} te mira a la cara fijamente.
+sPensiveMsg10	{STR_VAR_1} está pendiente de ti.
+sPensiveMsg11	{STR_VAR_1} mira hacia el fondo.
+sPensiveMsg12	{STR_VAR_1} olisquea el suelo.
+sPensiveMsg13	Tu POKéMON mira fijamente a la nada.
+sPensiveMsg14	¡{STR_VAR_1} clava la mirada!
+sPensiveMsg15	{STR_VAR_1} se concentra.
+sPensiveMsg16	{STR_VAR_1} se vuelve hacia ti y asiente.
+sPensiveMsg17	{STR_VAR_1} parece algo nervioso…
+sPensiveMsg18	{STR_VAR_1} mira tus huellas.
+sPensiveMsg19	{STR_VAR_1} te mira directamente a los ojos.
+sLoveMsg00	¡{STR_VAR_1} se te acerca de repente!
+sLoveMsg01	¡A {STR_VAR_1} se le ponen las mejillas rojas!
+sLoveMsg02	¡Anda! ¡{STR_VAR_1} te ha dado un abrazo!
+sLoveMsg03	¡Anda! ¡A {STR_VAR_1} le han entrado ganas de jugar!
+sLoveMsg04	¡{STR_VAR_1} se frota contra tus piernas!
+sLoveMsg05	{STR_VAR_1} se pone colorado.
+sLoveMsg06	¡Oh! ¡{STR_VAR_1} se acurruca contigo!
+sLoveMsg07	¡{STR_VAR_1} te mira con adoración!
+sLoveMsg08	{STR_VAR_1} se pone a tu lado.
+sLoveMsg09	{STR_VAR_1} no se separa de tus pies.
+sSurpriseMsg00	¡{STR_VAR_1} está a punto de caerse!
+sSurpriseMsg01	¡{STR_VAR_1} se ha chocado contigo!
+sSurpriseMsg02	Parece que {STR_VAR_1} aún no se ha acostumbrado a su nombre.
+sSurpriseMsg03	{STR_VAR_1} mira hacia abajo.
+sSurpriseMsg04	¡Tu POKéMON ha tropezado y casi se cae!
+sSurpriseMsg05	¡{STR_VAR_1} nota algo y se pone a aullar!
+sSurpriseMsg06	¡{STR_VAR_1} parece como nuevo!
+sSurpriseMsg07	¡{STR_VAR_1} se da la vuelta de golpe y ladra!
+sSurpriseMsg08	¡{STR_VAR_1} se da la vuelta de golpe!
+sSurpriseMsg09	¡Tu POKéMON se ha llevado un susto al oírte hablar!
+sSurpriseMsg10	Snif, snif… ¡Aquí huele muy bien!
+sSurpriseMsg11	{STR_VAR_1} se siente como nuevo.
+sSurpriseMsg12	{STR_VAR_1} se tambalea y parece que se va a caer.
+sSurpriseMsg13	{STR_VAR_1} está a punto de caerse.
+sSurpriseMsg14	{STR_VAR_1} anda con cuidado.
+sSurpriseMsg15	{STR_VAR_1} está tenso y no para quieto.
+sSurpriseMsg16	¡{STR_VAR_1} ha notado algo raro y se ha asustado!
+sSurpriseMsg17	¡{STR_VAR_1} tiene miedo y se acurruca contra ti!
+sSurpriseMsg18	{STR_VAR_1} nota una presencia extraña…
+sSurpriseMsg19	{STR_VAR_1} está tenso y no para quieto.
+sSurpriseMsg20	¡A {STR_VAR_1} le sorprende mucho que llueva!
+sCuriousMsg00	Tu POKéMON busca algo mirando a todos lados.
+sCuriousMsg01	¡Tu POKéMON no miraba por dónde iba y se ha chocado contigo!
+sCuriousMsg02	¡Snif, snif! ¿Habrá algo por aquí?
+sCuriousMsg03	{STR_VAR_1} juega a hacer rodar una piedrecita.
+sCuriousMsg04	{STR_VAR_1} da vueltas buscando algo.
+sCuriousMsg05	{STR_VAR_1} te olisquea.
+sCuriousMsg06	{STR_VAR_1} parece que no se decide…
+sMusicMsg00	¡{STR_VAR_1} presume de lo ágil que es!
+sMusicMsg01	¡{STR_VAR_1} se mueve con alegría!
+sMusicMsg02	¡Anda! ¡{STR_VAR_1} se ha puesto a bailar de alegría!
+sMusicMsg03	¡{STR_VAR_1} te sigue el paso sin problemas!
+sMusicMsg04	Parece que {STR_VAR_1} quiere jugar contigo.
+sMusicMsg05	{STR_VAR_1} va dando saltitos de alegría.
+sMusicMsg06	{STR_VAR_1} canturrea una canción.
+sMusicMsg07	¡{STR_VAR_1} te mordisquea los pies!
+sMusicMsg08	{STR_VAR_1} se da la vuelta y te mira.
+sMusicMsg09	¡{STR_VAR_1} quiere demostrar toda su fuerza!
+sMusicMsg10	¡Hala! ¡{STR_VAR_1} se pone a bailar de alegría!
+sMusicMsg11	¡{STR_VAR_1} está de muy buen humor!
+sMusicMsg12	¡{STR_VAR_1} salta por ahí sin preocupaciones!
+sMusicMsg13	Parece que tu POKéMON reconoce un olor de otros tiempos…
+sMusicMsg14	A {STR_VAR_1} le encanta la lluvia.
+sPoisonedMsg00	{STR_VAR_1} tiembla por culpa del veneno.
+sCondMsg00	{STR_VAR_1} baila con alegría.
+sCondMsg01	{STR_VAR_1} baila con mucha gracia.
+sCondMsg02	{STR_VAR_1} echa fuego y lanza un grito.
+sCondMsg03	¡{STR_VAR_1} echa fuego con muchas ganas!
+sCondMsg04	¡{STR_VAR_1} escupe fuego!
+sCondMsg05	¡{STR_VAR_1} resopla llamas con fuerza!
+sCondMsg06	{STR_VAR_1} mira fijamente la LIGA POKéMON.
+sCondMsg07	Tu POKéMON mira fijamente la cima de la montaña.
+sCondMsg08	Snif, snif… ¡Qué bien huele!
+sCondMsg09	Tu POKéMON no para de mirar las estanterías.
+sCondMsg10	{STR_VAR_1} mira las estanterías con atención.
+sCondMsg11	¡{STR_VAR_1} clava la mirada!
+sCondMsg12	A {STR_VAR_1} le interesan mucho las bicicletas.
+sCondMsg13	¡Parece que {STR_VAR_1} quiere tocar las máquinas!
+sCondMsg14	¡{STR_VAR_1} se balancea con el barco!
+sCondMsg15	{STR_VAR_1} baila al ritmo del vaivén del barco.
+sCondMsg16	¡{STR_VAR_1} no quiere bajarse del barco todavía!
+sCondMsg17	{STR_VAR_1} escucha el ruido de las máquinas.
+sCondMsg18	¡Uy! ¡Tu POKéMON te ha salpicado de agua!
+sCondMsg19	¡Tu POKéMON levanta arena por los aires!
+sCondMsg20	{STR_VAR_1} juega arrancando briznas de hierba.
+sCondMsg21	¡A tu POKéMON le hace gracia mirar tus huellas!
+sCondMsg22	{STR_VAR_1} está nervioso: aquí se siente encerrado.
+sCondMsg23	¡{STR_VAR_1} anda con cuidado en este sitio tan estrecho!
+sCondMsg24	¡De pronto sopla un viento helado!
+sCondMsg25	¡Tu POKéMON casi resbala y se cae!
+sCondMsg26	A tu POKéMON le sorprende tocar el hielo.
+sCondMsg27	¡Tu POKéMON tiene un pétalo en la cara!
+sCondMsg28	{STR_VAR_1} gruñe bajito.
+sCondMsg29	{STR_VAR_1} tiembla de miedo.
+sCondMsg30	{STR_VAR_1} parece triste por algo…
+sCondMsg31	{STR_VAR_1} se resguarda de la lluvia en la hierba.
+sCondMsg32	{STR_VAR_1} parece que tiene mucho frío.
+sCondMsg33	{STR_VAR_1} mira el mar.
+sCondMsg34	¡Tu POKéMON mira el mar fijamente!
+sCondMsg35	{STR_VAR_1} mira las olas del mar.
+sCondMsg36	{STR_VAR_1} escucha el ruido de la cascada.
+sCondMsg37	¡A {STR_VAR_1} le encanta la lluvia!
+sCondMsg38	{STR_VAR_1} mira su reflejo en el agua.
+sCondMsg39	{STR_VAR_1} se relaja con el susurro de las hojas…
+sCondMsg40	{STR_VAR_1} mordisquea el hielo.
+sCondMsg41	{STR_VAR_1} toca el hielo.
+sCondMsg42	¡Esa quemadura de {STR_VAR_1} tiene que doler!
+sCondMsg43	¡A {STR_VAR_1} le gusta ver lo que hay fuera!
+sCondMsg44	{STR_VAR_1} mira al cielo.
+sCondMsg45	¡Tu POKéMON mira embobado el cielo nocturno!
+sCondMsg46	¡Tu POKéMON contempla feliz el cielo lleno de estrellas!
+sCondMsg50	¡A {STR_VAR_1} le inquieta este tiempo tan raro!

@@ -435,7 +435,18 @@ Miguel: "interfaces más chulas, actualizadas". Son cosas que la expansion ya tr
 - **Carteles de zona estilo Blanco/Negro** (`OW_POPUP_GENERATION` = `GEN_5`), negros, con la hora en 24 h. Ocupan todo el ancho, así que caben todos los nombres en español.
 - **Combates más rápidos:** pausas de texto a la mitad (`B_WAIT_TIME_MULTIPLIER` 16 → 8) y sin la entrada deslizante (`B_FAST_INTRO_NO_SLIDE`).
 - **No se puede huir de un entrenador** (`B_RUN_TRAINER_BATTLE` = `FALSE`). Estaba activado, y huir cuenta como perder el combate (`B_OUTCOME_FORFEITED`), o sea, perder el locke. Así no pasa por error.
-- **Siguen apagados:** el Pokémon que te sigue (idea 6) y el DexNav, que piden más trabajo.
+- **Sigue apagado:** el DexNav, que pide más trabajo.
+
+### El Pokémon que te sigue (hecho, Miguel, 11/12/2026; falta probarlo)
+
+Miguel lo eligió de las mejoras gráficas: "siempre, sin opción". Es la idea 6 de `IDEAS.md`.
+
+- **Encendido** con `OW_FOLLOWERS_ENABLED` (`include/config/overworld.h`). Sale siempre; no hay opción en el menú para quitarlo.
+- **Quién te sigue:** el primer Pokémon vivo del equipo (`GetFirstLiveMon`). Los muertos del locke se van a la caja bloqueada, así que nunca te sigue uno muerto. Los huevos tampoco.
+- **Cuándo se esconde, solo:** al hacer SURF, en las casillas que te arrastran (hielo, corrientes) y en los interiores si el Pokémon es grande (más de 32 × 32). Al usar VUELO, CORTE, GOLPE ROCA… se mete en su Ball.
+- **En las escenas:** si un personaje choca con él, se mete en su Ball (`OW_FOLLOWERS_SCRIPT_MOVEMENT`). Por eso no hace falta tocar los scripts de la historia ni los de las zonas nuevas.
+- **Al hablarle:** dice una frase según su humor, el sitio, el tiempo o la hora. Las 186 frases están en español en `traduccion/seguidor.tsv`, escritas por nosotros. `tools/dualocke/seguidor.py` las pone en el código con `ES()` (en los tests sigue el inglés) y las parte en líneas que caben en el recuadro. Cuenta el mote como si tuviera 12 letras; con `--comprobar` avisa si el código no está al día.
+- **No cambia la partida guardada:** el seguidor es un personaje más del mapa. Una partida empezada sin él lo tiene al cargarla.
 
 ### Mochila más grande (hecho, Jorge, 20/11/2026; lo pidió Miguel). **Rompe las partidas guardadas**
 

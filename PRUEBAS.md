@@ -201,6 +201,13 @@ Todo lo grande ya está en `master`: reglas del locke, randomizer, equilibrio y 
 - [ ] **Combate:** los iconos de tipo del rival junto a su barra; los textos más rápidos se pueden leer; sin la entrada deslizante.
 - [ ] **No se puede huir de un entrenador:** en un combate de entrenador, HUIR da el mensaje de que no se puede.
 - [ ] **Objetos:** al recoger uno sale arriba su imagen y su descripción, y se quita al cerrar el mensaje.
+- [ ] **El Pokémon que te sigue (desde el 11/12/2026):**
+  - Que vaya detrás al andar, correr y en bici, y que al cambiar el orden del equipo cambie también el que te sigue.
+  - Que desaparezca al hacer SURF y en el hielo o las arenas movedizas, y que vuelva al salir.
+  - Hablarle varias veces: las frases, en español y sin cortarse (mejor con un mote largo).
+  - Al morir el primero del equipo, que te siga el siguiente vivo, nunca uno muerto.
+  - Escenas en las que alguien viene hacia ti (el rival, Máximo, el Equipo Magma/Aqua): que no se quede nada atascado.
+  - Las zonas nuevas y el barquero de PORTUAL: que no se quede atascado en las entradas ni en las escaleras.
 - [ ] **Carteles de zona:** banda negra arriba con el nombre y la hora. Mirar los nombres largos (CIUDAD ARRECÍPOLIS, CALLE VICTORIA…).
 
 ### Recuerdamovimientos y Ticket-Recuerdo
