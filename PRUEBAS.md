@@ -203,6 +203,12 @@ Todo lo grande ya está en `master`: reglas del locke, randomizer, equilibrio y 
 - [ ] **Objetos:** al recoger uno sale arriba su imagen y su descripción, y se quita al cerrar el mensaje.
 - [ ] **Carteles de zona:** banda negra arriba con el nombre y la hora. Mirar los nombres largos (CIUDAD ARRECÍPOLIS, CALLE VICTORIA…).
 
+### Fondos de combate por bioma (desde el 11/12/2026)
+
+- [ ] En cada bioma de la tabla de `DUALOCKE.md` ("Fondos de combate por bioma"), un combate en hierba alta y otro en el suelo, en cueva o en el agua según el mapa. Que el fondo salga con los colores del bioma y las elipses se distingan bien.
+- [ ] Usar un movimiento que cambie el fondo y vuelva (por ejemplo, Campo Eléctrico) y ver que al acabar vuelve el color del bioma.
+- [ ] Un combate fuera de esos mapas y uno contra un líder: con su fondo de siempre.
+
 ### Recuerdamovimientos y Ticket-Recuerdo
 
 - [ ] En un Centro Pokémon, la señora a la derecha del PC: sin ticket te lo dice; con ticket enseña un movimiento de nivel y gasta el ticket solo si lo aprende.

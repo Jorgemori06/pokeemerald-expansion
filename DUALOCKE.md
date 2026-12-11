@@ -891,6 +891,37 @@ Lo pidió Miguel: poder recuperar los movimientos que un Pokémon ha podido apre
   - **El randomizer no los toca** (`FIJOS` en `tools/dualocke/aleatorio/objetos.py`), como las megapiedras.
 - **Se ha quitado el recordador gratis de la pantalla de datos** (`P_SUMMARY_SCREEN_MOVE_RELEARNER` a `FALSE` en `include/config/summary_screen.h`): si no, los tickets no servirían de nada.
 
+### Fondos de combate por bioma (hecho, Miguel, 11/12/2026; falta probarlo)
+
+Miguel eligió los 12 de la propuesta ("Sí, ponlos todos"). No hay dibujos nuevos: cada bioma usa los fondos del juego (hierba alta, suelo, cueva, agua…) con otros colores.
+
+| Bioma | Mapas |
+| --- | --- |
+| Nieve | ISLA NEVADA |
+| Hielo | cueva de ISLA NEVADA, sala de hielo de la CUEVA CARDUMEN |
+| Volcán | GRUTA ÍGNEA (y su cámara), ISLA VOLCÁNICA (y el cráter), SENDERO ÍGNEO, MONTE CENIZO, GUARIDA MAGMA (todas las plantas) |
+| Ceniza | PLAYA VOLCÁNICA, RUTA 113 |
+| Veneno | CIÉNAGA TÓXICA |
+| Siniestro | BOSQUE SINIESTRO, MANSIÓN OLVIDADA (y el desván) |
+| Hadas | PRADO DE HADAS |
+| Acero | CANTERA |
+| Dragón | ISLA DEL DRAGÓN, VALLE DEL DRAGÓN |
+| Meteoro | CUMBRE METEORO (y la ladera) |
+| Frondoso | BOSQUE FRONDOSO |
+| Marisma | MARISMA AZULIZA |
+
+- **Cómo se hacen los colores:** `tools/dualocke/fondos_combate.py`.
+  - Separa los colores de las elipses donde están los Pokémon ("suelo") de los del resto ("cielo"), mirando qué colores salen en cada parte del dibujo.
+  - Pasa cada color a la rampa del bioma según lo claro que es: dos tonos para el cielo y tres para el suelo. Así se mantienen las sombras y los brillos.
+  - Genera las paletas en `graphics/battle_environment/dualocke/<bioma>/` y la lista de mapas en `src/data/dualocke_fondos_combate.h`.
+  - Con `--comprobar` avisa si algo no está al día; con `--ver DIR` guarda una imagen por bioma.
+- **En el juego:** `Dualocke_PaletaFondoCombate` (`src/dualocke_fondos_combate.c`) da la paleta del bioma según el mapa y el fondo que haya elegido el juego. `src/battle_bg.c` la usa en los dos sitios donde se carga la paleta del fondo.
+- **Lo que no cambia:**
+  - Los combates contra líderes, el campeón, la Frontera y Groudon, Kyogre y Rayquaza tienen su propio fondo.
+  - Los efectos que dependen del terreno (Naturaleza, Camuflaje, Daño Secreto) siguen igual: solo cambian los colores.
+  - En los tests se queda el fondo original.
+- **Para añadir un mapa o un bioma:** se cambian `MAPAS` o `TEMAS` en la herramienta y se vuelve a lanzar. Los lugares del Ultravuelo (#133) se añadirán cuando se fusione.
+
 ## 7. Randomizer (hecho, falta probarlo jugando)
 
 ### Diseño
