@@ -23,6 +23,8 @@ Miguel probó la versión 8.5 (#114). **Las partidas de prueba siguen; el locke 
    - **CANTERA** (Acero, propuesta B): por una cueva nueva en (67, 10) de la RUTA 116, junto a la salida este del TÚNEL FERVERGAL; tramo 3. Guardián Aggron.
    - **PRADO DE HADAS** (Hada, propuesta C): junto al INSTITUTO METEOROLÓGICO, por el oeste de la RUTA 119; tramo 6. Guardián Gardevoir.
    - **ISLA DEL DRAGÓN** (Dragón, propuesta I): al sur de la RUTA 130, con el VALLE DEL DRAGÓN (la gran cascada de COLOSALIA); tramo 8. Guardián Haxorus.
+   - **Hechos el 11/12/2026, con baldosas de Rojo Fuego** (rama `miguel/baldosas-rojo-fuego`, encima de la del Ultravuelo; sin probar en el emulador): **ISLA DOJO** (A, Lucha; barca desde AZULIZA; tramo 2), **CENTRAL TORMENTA** (E, Eléctrico; islote de la RUTA 118; tramo 6), **SELVA ARBORADA** (G, Planta; bajo los árboles de ARBORADA; tramo 6) y **SANTUARIO ASTRAL** (H, Psíquico; islote de la RUTA 125, desde la 6.ª medalla; tramo 7). Con estos, ya están hechas todas las propuestas de la tabla.
+   - **Lo siguiente con las baldosas (Miguel, "las dos cosas"):** rehacer con ellas zonas que ya hay. Miguel dirá cuáles.
 4. **Comprobar** que las habilidades (#110), el Parche Habilidad (#109) y la mochila (#115) van bien jugando.
 5. **Los amigos de los Centros Pokémon** (`IDEAS.md`, idea 12): ir añadiéndolos, cada uno con su regalo (nivel 1, al azar). Falta la lista de amigos y en qué ciudad va cada uno.
 6. **Los entrenadores de las zonas nuevas** (para el locke de verdad): Miguel dirá en qué zonas y con qué equipos.
@@ -168,12 +170,12 @@ Salen del mapa de propuestas (letras A-I). Antes de empezar cualquiera, hay que 
 
 | | Bioma | Tipo | Dónde | Tramo | Cómo se entra / ojo con |
 | --- | --- | --- | --- | --- | --- |
-| A | Isla Dojo | Lucha (y Roca) | Al sur de PUEBLO AZULIZA | 2 | El borde sur de AZULIZA tiene 12 casillas de arena pisables (x 3-19). Gráficos de AZULIZA: arena, rocas y árboles de playa. Tema: el gimnasio de Lucha de MARCIAL. |
+| A | **Isla Dojo** (**hecho, 11/12/2026**, con baldosas de Rojo Fuego) | Lucha (y Roca) | **En barca desde el muelle de AZULIZA** (el borde sur no hacía falta) | 2 | Isla de las Islas Sete con un dojo dentro del risco. Guardián Hariyama. Ver `DUALOCKE.md`, "BIOMAS CON BALDOSAS DE ROJO FUEGO". |
 | B | **Cantera** (idea de Miguel, 18/11/2026) | Acero (y Tierra, Roca) | **RUTA 116, por la salida del TÚNEL FERVERGAL** (sus dos bocas están en (47, 8) y (65, 10)) | 2 | Miguel la propuso jugando. Se entraría por una cueva o un paso nuevo junto a la salida del túnel, como la CUMBRE METEORO; ojo con las alturas de la puerta (ver "Arreglos del 18/11/2026"). Rocas de GOLPE ROCA, vagonetas o raíles si hay gráficos. Sustituye a la "mina al oeste de FÉRRICA", que necesitaba SURF. |
 | C | Prado de las Hadas | Hada (y Planta, Bicho) | **Cambio (Miguel, 21/11/2026): en la RUTA 119, antes del INSTITUTO METEOROLÓGICO, junto a la zona de vallas y jardín.** Antes: al norte de la RUTA 117 | 6 | Borde norte de la 117, pisable en x 38-59. Flores y hierba, gráficos de Malvalona. Va junto a la CIÉNAGA (que está al sur de la misma ruta). |
-| E | Central de la tormenta | Eléctrico (y Acero) | Al sur de la RUTA 118 | 6 | Borde sur, agua en x 0-12: con SURF, que en el tramo 6 ya se tiene. Clima de tormenta (`WEATHER_RAIN_THUNDERSTORM`). Por dentro, una central abandonada: interior de NUEVA MALVALONA. |
-| G | Selva de ARBORADA | Planta (y Bicho) | Al sur de CIUDAD ARBORADA | 6 | Borde sur de ARBORADA, 7 casillas pisables (x 9-36). Gráficos de ARBORADA: tienen la hierba muy alta con su borde, que en Malvalona no existe. |
-| H | Santuario astral | Psíquico (y Hada) | Al este de la RUTA 125, junto a ARRECÍPOLIS | 7 | Borde este, agua. **Mirarlo con `alcance.py`** antes: puede estar fuera de las rocas. Isla con ruinas y niebla. |
+| E | **Central de la tormenta** (**hecho, 11/12/2026**: CENTRAL TORMENTA) | Eléctrico (y Acero) | **Islote nuevo en la bahía de la RUTA 118**, con SURF | 6 | **El borde sur de la RUTA 118 no se alcanza en ningún tramo** (`alcance.py`): las filas 18-19 están cerradas. Por dentro, piezas de la Central de Kanto. Guardián Rotom. |
+| G | **Selva de ARBORADA** (**hecho, 11/12/2026**: SELVA ARBORADA) | Planta (y Bicho) | Fila de abajo de ARBORADA, bajo los árboles (x 9-12), con una pieza de flecha nueva | 6 | Gráficos del Bosque Verde. Guardián Rillaboom. |
+| H | **Santuario astral** (**hecho, 11/12/2026**: SANTUARIO ASTRAL) | Psíquico (y Hada) | **El islote libre del este de la RUTA 125**, rehecho con una cueva; **tapada hasta la 6.ª medalla** | 7 | Comprobado con `alcance.py`: el islote está dentro de las rocas. Piezas de las Ruinas Sete. Guardián Hatterene. |
 | I | Abismo del dragón | Dragón | **Miguel (21/11/2026): una o más islas con cascadas y montañas, con aire épico, para la última parte del juego.** Una idea: al sur de la RUTA 129 | 8 | **Mirarlo con `alcance.py`**: el borde sur de la 129 parece abierto, pero hay que comprobarlo. |
 
 Recomendación de Miguel: seguir por **E (Eléctrico)** o **A (Lucha)**, que son los tipos con menos zonas.

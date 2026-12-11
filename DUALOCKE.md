@@ -489,6 +489,7 @@ ISLA SUR, ISLA LEJANA, ISLA ORIGEN y ROCA OMBLIGO ya existían, pero solo con un
   - Dondozo y Tatsugiri, en la cala de la MARISMA AZULIZA (con SURF).
   - Hydreigon, en el BOSQUE SINIESTRO, y Dragalge, en la CIÉNAGA TÓXICA.
   - Aggron, en la CANTERA; Gardevoir, en el PRADO DE HADAS, y Haxorus, en el VALLE DEL DRAGÓN (21/11/2026).
+  - Hariyama, en la ISLA DOJO; Rotom, en la CENTRAL TORMENTA; Rillaboom, en la SELVA ARBORADA, y Hatterene, en el SANTUARIO ASTRAL (11/12/2026).
   - Con semilla salen otros, como siempre (`islas()` de `estaticos.py`): ahí se sortean por especie, así que dos guardianes de la misma especie sin semilla tendrían el mismo con semilla.
 
 - **Sin legendarios (Miguel):** "sustituirlos por Pokémon fuertes (pseudos, Pokémon con mega o Gigamax) capturables y que den recompensa".
@@ -601,6 +602,42 @@ El bioma del tipo Hada (`PLAN.md`, propuesta C). Miguel lo quería "en la ruta d
 - **Zona de captura propia:** `MAPSEC_PRADO_HADAS` (120 de 128).
 - **Salvajes** (tramo 6): Clefable, Wigglytuff, Granbull, Azumarill, Togetic, Kirlia, Floette, Aromatisse, Slurpuff, Dedenne y, raros, Comfey y Mimikyu. En las charcas (SURF y caña): Marill, Azumarill, Luvdisc, Goldeen, Surskit y Seaking.
 - **Objetos:** Piedra Día y Saquito Fragante (0x8F4-0x8F5), Pluma Feérica oculta (0x8FD) y un Ticket-Recuerdo (0x8FE).
+
+### BIOMAS CON BALDOSAS DE ROJO FUEGO (hecho, Miguel, 11/12/2026; falta probarlo)
+
+Miguel eligió tres mejoras gráficas: el Pokémon que te sigue (#134), fondos de combate por bioma (#135) y baldosas de Rojo Fuego. Con las baldosas, "las dos cosas": primero los cuatro biomas que faltaban (`PLAN.md`, propuestas A, E, G y H) y después rehacer zonas que ya hay. Vio los planos y las entradas en imagen antes de hacerlos ("Sí, mételo"). Pidió que el SANTUARIO ASTRAL no se viera vacío y que todo fuera accesible "al 100 %" sin romper nada. Todo lo hace `tools/dualocke/crear_biomas_rojo_fuego.py`.
+
+- **Las baldosas de Rojo Fuego en Esmeralda:**
+  - El motor ya sabe pintar un mapa de Rojo Fuego en Esmeralda: cada layout lleva `isFrlg` (640 metatiles en el primario, atributos de 4 bytes, borde de cualquier tamaño; `src/fieldmap.c`).
+  - Faltaba compilar los tilesets: estaban en el `#else` de `#if !IS_FRLG`. `tools/dualocke/tilesets_rojo_fuego.py` **mueve** los siete que se usan (General_Frlg, BuildingFrlg, SeviiIslands123, PewterGym, PowerPlant, ViridianForest y TanobyRuins) fuera del `#if` en `graphics.h`, `metatiles.h` y `headers.h`. Siguen definidos una sola vez: en Rojo Fuego no cambia nada.
+  - Los mapas nuevos llevan `"layout_version": "frlg_dualocke"` en `layouts.json`: `mapjson` los mete en las dos versiones con el formato de Rojo Fuego.
+  - Solo se pasa a ellos por warps: no se pueden pegar con conexiones a mapas de Esmeralda.
+  - Las herramientas que leen atributos (`colocar_objetos.py`, `comprobar_zonas.py`, `alcance.py`, `guia.py`, `ver_mapa.py`) ya entienden los 640 y los 4 bytes (`co.division()`).
+  - **Ojo, con más tilesets de Rojo Fuego sube el tamaño de la ROM.** Estos siete caben de sobra.
+- **ISLA DOJO** (Lucha y Roca, **tramo 2**). En el muelle de AZULIZA, un marinero con su barca lleva a la isla, y vuelve.
+  - Por fuera, gráficos de las Islas Sete: playa, un prado con hierba alta, peñas, escollos y un risco con una cueva.
+  - Por dentro, el dojo (piezas del Dojo de Azafrán): tatami, columnas, estatuas y un cinturón negro que habla.
+  - **Guardián:** Hariyama, en el tatami. Premio, Cinturón Negro.
+- **CENTRAL TORMENTA** (Eléctrico y Acero, **tramo 6**). Un islote nuevo en la bahía de la RUTA 118, con SURF, con el montículo de los islotes de la RUTA 125 y una boca de cueva de verdad (la de la CUEVA CARDUMEN).
+  - Por dentro, piezas de la Central de Kanto: máquinas, paredes, piedras y el generador en el centro.
+  - Una científica cuenta la historia. **Guardián:** Rotom, delante del generador. Premio, Imán.
+  - El borde sur de la RUTA 118, que proponía `PLAN.md`, no se alcanza nunca (`alcance.py`): por eso va en la bahía.
+- **SELVA ARBORADA** (Planta y Bicho, **tramo 6**). En la fila de abajo de CIUDAD ARBORADA, bajo los árboles (x 9-12), hay una pieza nueva: el mismo suelo con flecha hacia abajo (`gTileset_Fortree`, metatile 0x318). Bajando, se pasa a la selva; la boca del bosque, arriba, devuelve a la ciudad.
+  - Gráficos del Bosque Verde: árboles cerrados, claros, hierba alta y flores.
+  - Un cazabichos. **Guardián:** Rillaboom, en el claro de las flores del fondo. Premio, Semilla Milagro.
+- **SANTUARIO ASTRAL** (Psíquico y Hada, **tramo 7**). El islote libre del este de la RUTA 125 se rehace con el mismo montículo y su cueva.
+  - **Hasta la 6.ª medalla la boca está tapada con roca** (`Route125_EventScript_TaparSantuario`, al cargar el mapa): así es del tramo 7, como la ruta. `alcance.py` lo sabe (`PUERTAS_TAPADAS`).
+  - Por dentro, piezas de las Ruinas Sete: el altar arriba, siete estelas en forma de constelación (tres tienen inscripción), bancos junto a la entrada y una vidente.
+  - **Guardián:** Hatterene, delante del altar. Premio, Cuchara Torcida.
+- **Flags:** en SaveBlock3, el bloque 0x1100-0x111F (el Ultravuelo usa 0x1000-0x10FF): los cuatro guardianes (0x1100-0x1103) y ocho objetos (`FLAG_DUALOCKE_RF_OBJ_<número>`, 0x1108-0x110F). **Esta rama va encima de la del Ultravuelo (#133),** que es la que crea esos flags.
+- **Zonas de captura:** cuatro más (la del dojo es la de la isla): 136 de 144.
+- **Salvajes** (`zonas_nuevas.py`):
+  - ISLA DOJO, sin evolucionar: Machop, Makuhita, Mankey, Meditite, Geodude, Timburr, Roggenrola, Crabrawler, Mienfoo, Tyrogue y, raros, Hawlucha y Riolu. Al mar se pesca con la CAÑA VIEJA de AZULIZA.
+  - CENTRAL: Magneton, Electrode, Klang, Electabuzz, Manectric, Galvantula, Heliolisk, Togedemaru, Emolga, Bronzong y, raros, Eelektrik y Pawmo.
+  - SELVA: Leavanny, Breloom, Gloom, Weepinbell, Amoonguss, Tangela, Lurantis, Tropius, Gogoat, Vespiquen y, raros, Thwackey y Scyther.
+  - SANTUARIO: Claydol, Bronzong, Beheeyem, Gothorita, Duosion, Sigilyph, Chimecho, Meowstic, Lunatone, Solrock y, raros, Hattrem y Gardevoir.
+- **Objetos** (fijos; no se sortean con semilla): Cinta Focus y Proteína oculta (ISLA DOJO), Electrizador y Pila oculta (CENTRAL), Raíz Grande y Seta Aroma oculta (SELVA), Piedra Alba y Incienso Raro oculto (SANTUARIO).
+- **Comprobado sin compilar:** el script recorre cada mapa desde la llegada y se llega a todas las casillas pisables, a los guardianes, a las personas, a los objetos y a las inscripciones. `alcance.py`: ISLA DOJO en el tramo 2, CENTRAL y SELVA en el 6 y el SANTUARIO en el 7. `comprobar_zonas.py`, 0 fallos.
 
 ### ULTRAVUELO (hecho, Miguel, 11/12/2026; las tres fases, falta probarlo)
 
@@ -1448,6 +1485,7 @@ Quién hace cada cosa y cómo se sube: sección 13.
 | Randomizer (semilla, salvajes, entrenadores, datos de las especies) | `tools/dualocke/randomizer.py`, `tools/dualocke/aleatorio/`; integración en el `Makefile` (bloque "Dualocke: randomizer con semilla") |
 | Randomizer en el juego (tablas generadas: estáticos, regalos, objetos, intercambios, habilidades, MT, tutores) | `src/dualocke_aleatorio.c`, `include/dualocke_aleatorio.h`, `src/data/dualocke_aleatorio.h` (generado); qué enseña cada MT en `include/item.h` |
 | Reescalado de niveles por tramos (tabla de mapas y reglas) | `tools/dualocke/reescalar_niveles.py` |
+| Baldosas de Rojo Fuego en Esmeralda (tilesets, layouts `frlg_dualocke`) y los cuatro biomas hechos con ellas | `tools/dualocke/tilesets_rojo_fuego.py`, `tools/mapjson/mapjson.cpp` (`layout_in_version`), `tools/dualocke/crear_biomas_rojo_fuego.py` |
 | Desde qué tramo se llega a cada entrenador (y si va por encima) | `tools/dualocke/alcance.py` (en el CI) |
 | Ningún POKéMON de entrenador por encima del cap | `src/dualocke.c` (`Dualocke_CapTrainerMon`), llamado desde `src/battle_setup.c` (`CreateNPCTrainerPartyFromTrainer`) |
 | Equipos de los jefes (+1/+2, megas) | `tools/dualocke/equipos_jefes.py` |
