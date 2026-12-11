@@ -32,7 +32,7 @@ Miguel probó la versión 8.5 (#114). **Las partidas de prueba siguen; el locke 
 
 Lugares nuevos a los que se vuela con la Flauta Eón, como en Rubí Omega y Zafiro Alfa (`DUALOCKE.md`, "ULTRAVUELO"). Rama `miguel/ultravuelo`, por fases:
 1. **Hecha:** lo de dentro (flags en SaveBlock3, una variable de zonas más, objetos clave, mapa de VUELO), la Flauta Eón y la ISLA ESPEJISMO.
-2. BOSQUE, CUEVA y MONTE ESPEJISMO.
+2. **Hecha:** BOSQUE, CUEVA y MONTE ESPEJISMO.
 3. Los siete lugares especiales, con sus desbloqueos y dominantes.
 
 ### Lo que dejó Jorge el 22/11/2026 (bot, #118-#121)

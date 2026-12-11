@@ -1,0 +1,66 @@
+{
+  "id": "MAP_BOSQUE_ESPEJISMO",
+  "name": "BosqueEspejismo",
+  "layout": "LAYOUT_BOSQUE_ESPEJISMO",
+  "music": "MUS_ROUTE119",
+  "region_map_section": "MAPSEC_BOSQUE_ESPEJISMO",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "region": "REGION_HOENN",
+  "object_events": [
+    {
+      "local_id": "LOCALID_BOSQUE_ESPEJISMO_DOMINANTE",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
+      "x": 22,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "BosqueEspejismo_EventScript_Dominante",
+      "flag": "FLAG_DUALOCKE_DOMINANTE_BOSQUE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 6,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_BIG_MUSHROOM",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_DUALOCKE_UV_OBJ_1023"
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 23,
+      "y": 24,
+      "elevation": 3,
+      "item": "ITEM_TINY_MUSHROOM",
+      "flag": "FLAG_DUALOCKE_UV_OBJ_1024"
+    },
+    {
+      "type": "hidden_item",
+      "x": 13,
+      "y": 11,
+      "elevation": 3,
+      "item": "ITEM_RAZOR_CLAW",
+      "flag": "FLAG_DUALOCKE_UV_OBJ_1025"
+    }
+  ]
+}

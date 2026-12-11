@@ -359,6 +359,36 @@
       "respawn_npc": "LOCALID_NONE",
       "respawn_x": 19,
       "respawn_y": 27
+    },
+    {
+      "id": "HEAL_LOCATION_BOSQUE_ESPEJISMO",
+      "map": "MAP_BOSQUE_ESPEJISMO",
+      "x": 9,
+      "y": 23,
+      "respawn_map": "MAP_BOSQUE_ESPEJISMO",
+      "respawn_npc": "LOCALID_NONE",
+      "respawn_x": 9,
+      "respawn_y": 23
+    },
+    {
+      "id": "HEAL_LOCATION_CUEVA_ESPEJISMO",
+      "map": "MAP_CUEVA_ESPEJISMO",
+      "x": 29,
+      "y": 4,
+      "respawn_map": "MAP_CUEVA_ESPEJISMO",
+      "respawn_npc": "LOCALID_NONE",
+      "respawn_x": 29,
+      "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_MONTE_ESPEJISMO",
+      "map": "MAP_MONTE_ESPEJISMO",
+      "x": 17,
+      "y": 8,
+      "respawn_map": "MAP_MONTE_ESPEJISMO",
+      "respawn_npc": "LOCALID_NONE",
+      "respawn_x": 17,
+      "respawn_y": 8
     }
   ]
 }

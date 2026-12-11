@@ -28,6 +28,7 @@ PREFIJOS = (
     "PradoHadas",                                                         # PRADO DE HADAS (21/11/2026)
     "IslaDragon",                                                         # ISLA DEL DRAGÓN (21/11/2026)
     "IslaEspejismo",                                                      # Ultravuelo (11/12/2026)
+    "BosqueEspejismo", "CuevaEspejismo", "MonteEspejismo",                # Ultravuelo (11/12/2026)
 )
 
 # Flags de los objetos de las zonas nuevas (GRUPOS de colocar_objetos.py)

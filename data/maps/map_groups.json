@@ -148,7 +148,10 @@
     "PradoHadas",
     "IslaDragon",
     "IslaDragon_Valle",
-    "IslaEspejismo"
+    "IslaEspejismo",
+    "BosqueEspejismo",
+    "CuevaEspejismo",
+    "MonteEspejismo"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",

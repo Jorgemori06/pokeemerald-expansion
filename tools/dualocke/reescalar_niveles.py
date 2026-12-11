@@ -100,7 +100,7 @@ TRAMOS = {
         # ISLA DEL DRAGÓN, al sur de la RUTA 130 (crear_isla_dragon.py; Miguel, 21/11/2026)
         "ISLA_DRAGON", "ISLA_DRAGON_VALLE",
         # Ultravuelo: lugares a los que se vuela con la Flauta Eón (crear_ultravuelo.py; Miguel, 11/12/2026)
-        "ISLA_ESPEJISMO"],
+        "ISLA_ESPEJISMO", "BOSQUE_ESPEJISMO", "CUEVA_ESPEJISMO", "MONTE_ESPEJISMO"],
     9: ["EVER_GRANDE_CITY", "VICTORY_ROAD_*", "METEOR_FALLS_1F_2R", "METEOR_FALLS_B1F_*",
         "EVER_GRANDE_CITY_*S_ROOM", "ROUTE110_TRICK_HOUSE_PUZZLE7", "ROUTE110_TRICK_HOUSE_PUZZLE8",
         # (los nombres exactos: NAVEL_ROCK_* también cogería los mapas de Rojo Fuego, _FRLG)
@@ -456,6 +456,9 @@ ESTATICOS = [
     ("data/maps/PradoHadas/scripts.inc", "MAP_PRADO_HADAS", "tope"),
     ("data/maps/IslaDragon_Valle/scripts.inc", "MAP_ISLA_DRAGON_VALLE", "tope"),
     ("data/maps/IslaEspejismo/scripts.inc", "MAP_ISLA_ESPEJISMO", "tope"),
+    ("data/maps/BosqueEspejismo/scripts.inc", "MAP_BOSQUE_ESPEJISMO", "tope"),
+    ("data/maps/CuevaEspejismo/scripts.inc", "MAP_CUEVA_ESPEJISMO", "tope"),
+    ("data/maps/MonteEspejismo/scripts.inc", "MAP_MONTE_ESPEJISMO", "tope"),
     # Dondozo y Tatsugiri de la MARISMA AZULIZA: la cala solo se alcanza con SURF (tramo 6)
     ("data/maps/MarismaAzuliza/scripts.inc", None, ("tope", 6)),
 ]

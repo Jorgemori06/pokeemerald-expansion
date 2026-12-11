@@ -505,6 +505,9 @@ gStdScripts_End::
 	.include "data/maps/IslaDragon/scripts.inc" @ Dualocke: zona nueva
 	.include "data/maps/IslaDragon_Valle/scripts.inc" @ Dualocke: zona nueva
 	.include "data/maps/IslaEspejismo/scripts.inc" @ Dualocke: Ultravuelo
+	.include "data/maps/BosqueEspejismo/scripts.inc" @ Dualocke: Ultravuelo
+	.include "data/maps/CuevaEspejismo/scripts.inc" @ Dualocke: Ultravuelo
+	.include "data/maps/MonteEspejismo/scripts.inc" @ Dualocke: Ultravuelo
 	.include "data/scripts/shared_secret_base.inc"
 	.include "data/maps/BattleColosseum_2P/scripts.inc"
 	.include "data/maps/TradeCenter/scripts.inc"

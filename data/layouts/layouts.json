@@ -9613,6 +9613,36 @@
       "secondary_tileset": "gTileset_Cave",
       "border_filepath": "data/layouts/IslaEspejismo/border.bin",
       "blockdata_filepath": "data/layouts/IslaEspejismo/map.bin"
+    },
+    {
+      "id": "LAYOUT_BOSQUE_ESPEJISMO",
+      "name": "BosqueEspejismo_Layout",
+      "width": 32,
+      "height": 28,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/BosqueEspejismo/border.bin",
+      "blockdata_filepath": "data/layouts/BosqueEspejismo/map.bin"
+    },
+    {
+      "id": "LAYOUT_CUEVA_ESPEJISMO",
+      "name": "CuevaEspejismo_Layout",
+      "width": 32,
+      "height": 16,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/CuevaEspejismo/border.bin",
+      "blockdata_filepath": "data/layouts/CuevaEspejismo/map.bin"
+    },
+    {
+      "id": "LAYOUT_MONTE_ESPEJISMO",
+      "name": "MonteEspejismo_Layout",
+      "width": 30,
+      "height": 31,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Lavaridge",
+      "border_filepath": "data/layouts/MonteEspejismo/border.bin",
+      "blockdata_filepath": "data/layouts/MonteEspejismo/map.bin"
     }
   ]
 }

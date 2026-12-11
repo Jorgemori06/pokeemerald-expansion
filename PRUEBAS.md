@@ -78,14 +78,27 @@ Todo lo grande ya está en `master`: reglas del locke, randomizer, equilibrio y 
 - [ ] **Cartel** "PRADO DE HADAS" y zona de captura propia. Salvajes de Hada; SURF y caña en las charcas. La florista habla.
 - [ ] **Guardián** del claro del norte (Gardevoir sin semilla): da la Tabla Duende y no vuelve a salir.
 
-### ULTRAVUELO (desde el 11/12/2026; fase 1: la flauta y la ISLA ESPEJISMO)
+### ULTRAVUELO (desde el 11/12/2026; fases 1 y 2: la flauta y los cuatro lugares espejismo)
 
 - [ ] **Flauta Eón:** en ARRECÍPOLIS, PLUBIO te la da justo después de CASCADA. Con una partida en la que ya tenías CASCADA, te la da al hablarle.
-- [ ] **Mapa de VUELO:** sin la flauta no sale nada nuevo. Con ella, hay un icono en el mar al oeste de AZULIZA (ISLA ESPEJISMO) y se puede volar ahí. Los demás lugares todavía no salen.
+- [ ] **Mapa de VUELO:** sin la flauta no sale nada nuevo. Con ella, hay cuatro iconos: al oeste de AZULIZA (ISLA), al norte de CALAGUA (BOSQUE), al sur de PACIFIDLOG (CUEVA) y al este de ALGARIA (MONTE), y se puede volar a los cuatro. Los lugares especiales todavía no salen.
 - [ ] **ISLA ESPEJISMO:** VUELO te deja en la playa de abajo. Que la isla se vea bien (meseta, acantilados, escalera, prado, playa y bajío), sin piezas raras en los bordes.
   - El dominante, arriba: sale el mensaje del aura y empieza el combate con las estadísticas subidas. Se puede capturar y, si se vence o se captura, deja premio y no vuelve.
   - Salvajes en la hierba alta de la meseta, surfeando y pescando. Es una zona de captura propia (cartel "ISLA ESPEJISMO").
   - Objetos: Perla Grande en la playa, y escondidos el Colmillo Agudo entre las flores y la Escama Fabulosa en la tierra de la baya.
+- [ ] **BOSQUE ESPEJISMO:** VUELO te deja en el claro de abajo. Que los árboles, la hierba y la charca se vean bien.
+  - El dominante, en el claro de arriba a la derecha (aura, captura, premio, no vuelve).
+  - Salvajes en la hierba, surfeando y pescando en la charca. Cartel "BOSQUE ESPEJISMO".
+  - Objetos: Seta Grande, y escondidas una Seta y una Garra Afilada.
+- [ ] **CUEVA ESPEJISMO:** VUELO te deja junto a la escalera de abajo a la derecha. Que se pueda volver a salir con VUELO (es de tipo ruta). Las escaleras no llevan a ningún sitio.
+  - El dominante, en la sala de arriba a la derecha.
+  - Salvajes por toda la cueva. Cartel "CUEVA ESPEJISMO".
+  - Objetos: Fragmento Rojo, y escondidos un Fragmento Azul y un Diente Marino.
+  - La salita de arriba en el centro solo se abre rompiendo su roca con GOLPE ROCA; dentro, escondida, la Raíz Retorcida.
+- [ ] **MONTE ESPEJISMO:** VUELO te deja en la terraza de arriba. Que no se vea la puerta de la GUARIDA MAGMA ni piezas raras donde estaba.
+  - El dominante, en la explanada del medio.
+  - Salvajes en la hierba. Cartel "MONTE ESPEJISMO".
+  - Objetos: Fragmento Verde, y escondidos un Fragmento Amarillo y una Escama Marina (abajo a la izquierda; de ahí se sale con VUELO).
 - [ ] **Partida de antes:** carga bien, y los flags nuevos salen a 0.
 
 ### ISLA DEL DRAGÓN (desde el 21/11/2026)

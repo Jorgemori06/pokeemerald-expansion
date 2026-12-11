@@ -1671,6 +1671,16 @@
 #define FLAG_DUALOCKE_DOMINANTE_ANONIMA                   0x1018 // CAVERNA ANÓNIMA: dominante
 #define FLAG_DUALOCKE_DOMINANTE_LLANURA                   0x1019 // LLANURA IGNOTA: dominante
 #define FLAG_DUALOCKE_DOMINANTE_CRECIENTE                 0x101A // ISLA CRECIENTE: dominante
+#define FLAG_DUALOCKE_UV_OBJ_102C                0x102C // MonteEspejismo: objeto
+#define FLAG_DUALOCKE_UV_OBJ_102B                0x102B // MonteEspejismo: objeto
+#define FLAG_DUALOCKE_UV_OBJ_102A                0x102A // MonteEspejismo: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1029                0x1029 // CuevaEspejismo: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1028                0x1028 // CuevaEspejismo: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1027                0x1027 // CuevaEspejismo: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1026                0x1026 // CuevaEspejismo: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1025                0x1025 // BosqueEspejismo: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1024                0x1024 // BosqueEspejismo: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1023                0x1023 // BosqueEspejismo: objeto
 #define FLAG_DUALOCKE_UV_OBJ_1022                0x1022 // IslaEspejismo: objeto
 #define FLAG_DUALOCKE_UV_OBJ_1021                0x1021 // IslaEspejismo: objeto
 #define FLAG_DUALOCKE_UV_OBJ_1020                0x1020 // IslaEspejismo: objeto

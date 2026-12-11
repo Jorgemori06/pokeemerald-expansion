@@ -39882,6 +39882,298 @@
           }
         },
         {
+          "map": "MAP_BOSQUE_ESPEJISMO",
+          "base_label": "gBosqueEspejismo",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 76,
+                "max_level": 78,
+                "species": "SPECIES_TANGROWTH"
+              },
+              {
+                "min_level": 76,
+                "max_level": 78,
+                "species": "SPECIES_SUNFLORA"
+              },
+              {
+                "min_level": 76,
+                "max_level": 78,
+                "species": "SPECIES_PURUGLY"
+              },
+              {
+                "min_level": 76,
+                "max_level": 78,
+                "species": "SPECIES_CHERRIM"
+              },
+              {
+                "min_level": 76,
+                "max_level": 78,
+                "species": "SPECIES_LILLIGANT"
+              },
+              {
+                "min_level": 76,
+                "max_level": 78,
+                "species": "SPECIES_AUDINO"
+              },
+              {
+                "min_level": 77,
+                "max_level": 79,
+                "species": "SPECIES_KRICKETUNE"
+              },
+              {
+                "min_level": 77,
+                "max_level": 79,
+                "species": "SPECIES_VOLCARONA"
+              },
+              {
+                "min_level": 77,
+                "max_level": 79,
+                "species": "SPECIES_NINETALES"
+              },
+              {
+                "min_level": 77,
+                "max_level": 79,
+                "species": "SPECIES_CINCCINO"
+              },
+              {
+                "min_level": 78,
+                "max_level": 80,
+                "species": "SPECIES_FORRETRESS"
+              },
+              {
+                "min_level": 78,
+                "max_level": 80,
+                "species": "SPECIES_BLISSEY"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 76,
+                "max_level": 78,
+                "species": "SPECIES_AZUMARILL"
+              },
+              {
+                "min_level": 76,
+                "max_level": 78,
+                "species": "SPECIES_LUDICOLO"
+              },
+              {
+                "min_level": 77,
+                "max_level": 79,
+                "species": "SPECIES_POLITOED"
+              },
+              {
+                "min_level": 78,
+                "max_level": 80,
+                "species": "SPECIES_MASQUERAIN"
+              },
+              {
+                "min_level": 78,
+                "max_level": 80,
+                "species": "SPECIES_SWANNA"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 76,
+                "max_level": 78,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 76,
+                "max_level": 78,
+                "species": "SPECIES_GOLDEEN"
+              },
+              {
+                "min_level": 76,
+                "max_level": 78,
+                "species": "SPECIES_POLIWAG"
+              },
+              {
+                "min_level": 76,
+                "max_level": 78,
+                "species": "SPECIES_BARBOACH"
+              },
+              {
+                "min_level": 76,
+                "max_level": 78,
+                "species": "SPECIES_POLIWHIRL"
+              },
+              {
+                "min_level": 77,
+                "max_level": 79,
+                "species": "SPECIES_SEAKING"
+              },
+              {
+                "min_level": 77,
+                "max_level": 79,
+                "species": "SPECIES_WHISCASH"
+              },
+              {
+                "min_level": 77,
+                "max_level": 79,
+                "species": "SPECIES_POLITOED"
+              },
+              {
+                "min_level": 78,
+                "max_level": 80,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 78,
+                "max_level": 80,
+                "species": "SPECIES_SEAKING"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_CUEVA_ESPEJISMO",
+          "base_label": "gCuevaEspejismo",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 76,
+                "max_level": 78,
+                "species": "SPECIES_EELEKTROSS"
+              },
+              {
+                "min_level": 76,
+                "max_level": 78,
+                "species": "SPECIES_KLINKLANG"
+              },
+              {
+                "min_level": 76,
+                "max_level": 78,
+                "species": "SPECIES_EXCADRILL"
+              },
+              {
+                "min_level": 76,
+                "max_level": 78,
+                "species": "SPECIES_STEELIX"
+              },
+              {
+                "min_level": 76,
+                "max_level": 78,
+                "species": "SPECIES_COFAGRIGUS"
+              },
+              {
+                "min_level": 76,
+                "max_level": 78,
+                "species": "SPECIES_SLOWBRO"
+              },
+              {
+                "min_level": 77,
+                "max_level": 79,
+                "species": "SPECIES_UNOWN"
+              },
+              {
+                "min_level": 77,
+                "max_level": 79,
+                "species": "SPECIES_GOLEM"
+              },
+              {
+                "min_level": 77,
+                "max_level": 79,
+                "species": "SPECIES_GIGALITH"
+              },
+              {
+                "min_level": 77,
+                "max_level": 79,
+                "species": "SPECIES_DITTO"
+              },
+              {
+                "min_level": 78,
+                "max_level": 80,
+                "species": "SPECIES_DURANT"
+              },
+              {
+                "min_level": 78,
+                "max_level": 80,
+                "species": "SPECIES_CARBINK"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_MONTE_ESPEJISMO",
+          "base_label": "gMonteEspejismo",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 76,
+                "max_level": 78,
+                "species": "SPECIES_DONPHAN"
+              },
+              {
+                "min_level": 76,
+                "max_level": 78,
+                "species": "SPECIES_SKARMORY"
+              },
+              {
+                "min_level": 76,
+                "max_level": 78,
+                "species": "SPECIES_GLISCOR"
+              },
+              {
+                "min_level": 76,
+                "max_level": 78,
+                "species": "SPECIES_STANTLER"
+              },
+              {
+                "min_level": 76,
+                "max_level": 78,
+                "species": "SPECIES_FARIGIRAF"
+              },
+              {
+                "min_level": 76,
+                "max_level": 78,
+                "species": "SPECIES_MANDIBUZZ"
+              },
+              {
+                "min_level": 77,
+                "max_level": 79,
+                "species": "SPECIES_ELECTIVIRE"
+              },
+              {
+                "min_level": 77,
+                "max_level": 79,
+                "species": "SPECIES_MAGMORTAR"
+              },
+              {
+                "min_level": 77,
+                "max_level": 79,
+                "species": "SPECIES_CRUSTLE"
+              },
+              {
+                "min_level": 77,
+                "max_level": 79,
+                "species": "SPECIES_BRAVIARY"
+              },
+              {
+                "min_level": 78,
+                "max_level": 80,
+                "species": "SPECIES_SANDSLASH"
+              },
+              {
+                "min_level": 78,
+                "max_level": 80,
+                "species": "SPECIES_ARCANINE"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_ISLA_NEVADA_CUEVA",
           "base_label": "gIslaNevada_Cueva",
           "land_mons": {

@@ -35,7 +35,7 @@ MAPAS_ISLAS = ("SouthernIsland_Interior", "FarawayIsland_Interior", "BirthIsland
                "PlayaVolcanica", "CumbreMeteoro", "MarismaAzuliza", "BosqueSiniestro",
                "CienagaToxica", "Cantera", "PradoHadas", "IslaDragon_Valle",
                # Ultravuelo (crear_ultravuelo.py): los dominantes
-               "IslaEspejismo")
+               "IslaEspejismo", "BosqueEspejismo", "CuevaEspejismo", "MonteEspejismo")
 
 
 def _nivel_errantes():

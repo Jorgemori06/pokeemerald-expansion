@@ -188,6 +188,27 @@ SALVAJES = {
         "fishing_mons": ["MAGIKARP", "LUVDISC", "CORSOLA", "CLAMPERL", "WAILMER",
                          "HUNTAIL", "GOREBYSS", "BARBARACLE", "GYARADOS", "WAILORD"],
     },
+    # BOSQUE ESPEJISMO: los de los bosques espejismo de ORAS (Tangela, Sunkern, Purugly, Cherrim, Petilil, Audino,
+    # Kricketune, Larvesta, Vulpix, Minccino, Forretress, Happiny), evolucionados; en la charca, de agua dulce.
+    "MAP_BOSQUE_ESPEJISMO": {
+        "land_mons": ["TANGROWTH", "SUNFLORA", "PURUGLY", "CHERRIM", "LILLIGANT", "AUDINO",
+                      "KRICKETUNE", "VOLCARONA", "NINETALES", "CINCCINO", "FORRETRESS", "BLISSEY"],
+        "water_mons": ["AZUMARILL", "LUDICOLO", "POLITOED", "MASQUERAIN", "SWANNA"],
+        "fishing_mons": ["MAGIKARP", "GOLDEEN", "POLIWAG", "BARBOACH", "POLIWHIRL",
+                         "SEAKING", "WHISCASH", "POLITOED", "GYARADOS", "SEAKING"],
+    },
+    # CUEVA ESPEJISMO: los de las cuevas espejismo de ORAS (Tynamo, Klink, Excadrill, Onix, Cofagrigus, Slowpoke,
+    # Unown, Graveler, Boldore, Ditto), evolucionados, y dos de roca y acero.
+    "MAP_CUEVA_ESPEJISMO": {
+        "land_mons": ["EELEKTROSS", "KLINKLANG", "EXCADRILL", "STEELIX", "COFAGRIGUS", "SLOWBRO",
+                      "UNOWN", "GOLEM", "GIGALITH", "DITTO", "DURANT", "CARBINK"],
+    },
+    # MONTE ESPEJISMO: los de los montes espejismo de ORAS (Donphan, Forretress, Kricketune, Stantler, Girafarig,
+    # Vullaby, Elekid, Magby, Dwebble, Rufflet), evolucionados (sin repetir los del bosque).
+    "MAP_MONTE_ESPEJISMO": {
+        "land_mons": ["DONPHAN", "SKARMORY", "GLISCOR", "STANTLER", "FARIGIRAF", "MANDIBUZZ",
+                      "ELECTIVIRE", "MAGMORTAR", "CRUSTLE", "BRAVIARY", "SANDSLASH", "ARCANINE"],
+    },
     "MAP_ISLA_NEVADA_CUEVA": {
         "land_mons": ["SNORUNT", "SWINUB", "SNOVER", "CUBCHOO", "VANILLITE", "SNOM",
                       "BERGMITE", "SNEASEL", "CETODDLE", "CRYOGONAL", "EISCUE", "FRIGIBAX"],
