@@ -504,6 +504,7 @@ gStdScripts_End::
 	.include "data/maps/PradoHadas/scripts.inc" @ Dualocke: zona nueva
 	.include "data/maps/IslaDragon/scripts.inc" @ Dualocke: zona nueva
 	.include "data/maps/IslaDragon_Valle/scripts.inc" @ Dualocke: zona nueva
+	.include "data/maps/IslaEspejismo/scripts.inc" @ Dualocke: Ultravuelo
 	.include "data/scripts/shared_secret_base.inc"
 	.include "data/maps/BattleColosseum_2P/scripts.inc"
 	.include "data/maps/TradeCenter/scripts.inc"
@@ -1365,6 +1366,7 @@ Common_EventScript_FerryDepartIsland::
 	.include "data/scripts/dualocke_islas.inc"
 	.include "data/scripts/dualocke_fosiles.inc"
 	.include "data/scripts/dualocke_liga.inc"
+	.include "data/scripts/dualocke_ultravuelo.inc"
 
 Common_EventScript_NameReceivedPartyMon::
 	fadescreen FADE_TO_BLACK

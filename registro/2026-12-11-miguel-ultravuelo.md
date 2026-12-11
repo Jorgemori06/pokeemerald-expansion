@@ -1,0 +1,84 @@
+# 11/12/2026 — Miguel: el Ultravuelo (fase 1: lo de dentro, la Flauta Eón y la ISLA ESPEJISMO)
+
+## Qué se pidió
+
+Miguel: buscar las zonas, eventos y capturas del Ultravuelo de Rubí Omega y Zafiro Alfa (volar en Latios/Latias mega a zonas nuevas) e intentar meterlas en el juego, accesibles con VUELO.
+
+**Lo que contestó antes de empezar:**
+- **La flauta:** después de lo de ARRECÍPOLIS ("está nivelado porque van a ser bastantes capturas y zonas nuevas").
+- **Los lugares espejismo:** no uno distinto cada día. "Quiero que directamente estén ahí".
+- **El diseño:** "mira cómo están hechas las zonas en Rubí Omega y Zafiro Alfa, y que las repliques con las baldosas que tenemos disponibles y que queden bien. El diseño es bastante importante".
+- **Sin legendarios:** "Pokémon dominantes que no hayamos usado".
+- **Los lugares especiales** (caverna, llanura, cueva fabulosa, guarida…): "que haya que hacer cosas… que no dependa de los Pokémon, porque si vamos a llevar equipos random, no todo el mundo va a tener acceso". Por ejemplo, un combate o encontrar un objeto.
+- **El diseño de los desbloqueos y de los dominantes:** se lo propuse y dijo "Sí, empieza". Está en `DUALOCKE.md`, "ULTRAVUELO".
+
+## Cómo es en Rubí Omega y Zafiro Alfa (de Serebii, Gamer Guides y PokémonDB)
+
+- **La Flauta Eón:** la da Máximo tras lo de Groudon o Kyogre. Vuelas libre sobre Hoenn y aterrizas donde quieras.
+- **Lugares espejismo:** cada día aparece uno distinto, de cinco clases: isla, bosque, cueva, monte e Isla Creciente. Son mapas pequeños, de una o dos pantallas, con sus Pokémon y objetos escondidos.
+  - **Isla:** playa, palmera y hierba.
+  - **Bosque:** árboles cerrados y hierba alta.
+  - **Cueva:** roca con escalera de llegada.
+  - **Monte:** meseta agrietada con peñas.
+- **Lugares de legendarios con condición:**
+  - Caverna Innominada: 3 Pokémon con la amistad al máximo.
+  - Llanura Ignota: 3 con los EVs al máximo.
+  - Cueva Fabulosa: uno a nivel 100.
+  - Guarida Retorcida: Reshiram y Zekrom.
+  - Bosque sin Senda: Lugia o Ho-Oh.
+  - Nubes de tormenta: Castform.
+  - Isla Creciente.
+- **Lo que no se puede en GBA:** volar libre en 3D, las bandadas que te atacan al volar y el StreetPass.
+
+## Qué se ha hecho (rama `miguel/ultravuelo`, sobre `master`)
+
+- **Flags nuevos:**
+  - los de SaveBlock1 se acabaron, así que hay 512 más en SaveBlock3 (`dualockeFlags`, desde 0x1000);
+  - `GetFlagPointer` los manda ahí;
+  - en una partida de antes salen a 0, y la partida crece 64 bytes (`test/save.c`).
+- **Zonas de captura:** `VAR_DUALOCKE_ZONES_8` (0x40A8, estaba libre). Ahora caben 144 y hay 132.
+- **Objetos clave nuevos** (900-907):
+  - la Flauta Eón y los seis de los desbloqueos;
+  - con iconos que ya había, en el bolsillo de objetos clave;
+  - no se sortean.
+- **Mapa de VUELO:**
+  - **`crear_ultravuelo.py`** apunta los 11 lugares: sección al final de `region_map_sections.json`, casilla de mar vacía en `region_map_layout.h` y carteles;
+  - **`src/dualocke_ultravuelo.c`** tiene la tabla de los que ya tienen mapa, que escribe el script;
+  - **en `src/region_map.c`**, un lugar abierto se elige como una ciudad, te deja en su punto de llegada y tiene su icono. Uno cerrado no sale.
+- **La Flauta Eón:**
+  - PLUBIO la da en ARRECÍPOLIS justo después de CASCADA (o al hablarle, si ya tenías CASCADA);
+  - abre los cuatro lugares espejismo;
+  - scripts en `data/scripts/dualocke_ultravuelo.inc`.
+- **Los dominantes:** el aviso del guardián (con el Pokémon de la semilla), `settotemboost` (+1 en todo salvo precisión y evasión) y el premio de las islas del ferry.
+- **ISLA ESPEJISMO:**
+  - es la isla espejismo de verdad de Esmeralda (la variante de la RUTA 130), recortada y con mar alrededor;
+  - llegada en la playa y dominante en la meseta;
+  - salvajes de las islas espejismo de Rubí Omega y Zafiro Alfa;
+  - Perla Grande, Colmillo Agudo (oculto) y Escama Fabulosa (oculta, en la tierra de la baya).
+- **Apuntada en las herramientas:**
+  - `reescalar_niveles.py`: tramo 8 y "tope";
+  - `zonas_nuevas.py`;
+  - `estaticos.py`;
+  - `aleatorio/zonas.py`: sus salvajes y objetos se sortean aparte, para no cambiar las partidas empezadas;
+  - `guia.py`.
+
+**Sitios descartados para la isla:**
+- **No hay palmeras** en las baldosas de Esmeralda (miradas la Isla Sur, el Frente Batalla y Azuliza).
+- **Una isla dibujada con el autotile** no sale bien: el risco solo va con la hierba arriba o a la izquierda.
+- La isla espejismo de Esmeralda tiene ya todo lo de la de Rubí Omega y Zafiro Alfa menos la palmera.
+
+## Cómo se comprobó
+
+- `comprobar_zonas.py` (132 zonas de 144), `sin_salida.py`, `alcance.py` y `variantes.py`: 0.
+- Foto de la isla: `fotos_zonas/28`, enviada a Miguel.
+- **Sin compilar** (aquí no hay compilador): lo hará el CI o Jorge. Hay código C nuevo:
+  - `dualocke_ultravuelo.c`;
+  - enganches en `region_map.c` y `event_data.c`;
+  - objetos nuevos;
+  - SaveBlock3.
+
+## Pendiente
+
+- **Fase 2:** BOSQUE, CUEVA y MONTE ESPEJISMO.
+- **Fase 3:** los siete lugares especiales, con sus desbloqueos (el Castform del INSTITUTO, la Hoja Antigua, la Raíz Retorcida, las Gemas del Lago, el anciano de PACIFIDLOG y la Pluma Lunar) y sus dominantes.
+- **Jorge:** compilarlo y probar en el emulador la flauta, el mapa de VUELO y la isla.

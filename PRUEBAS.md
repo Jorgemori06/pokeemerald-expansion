@@ -78,6 +78,16 @@ Todo lo grande ya está en `master`: reglas del locke, randomizer, equilibrio y 
 - [ ] **Cartel** "PRADO DE HADAS" y zona de captura propia. Salvajes de Hada; SURF y caña en las charcas. La florista habla.
 - [ ] **Guardián** del claro del norte (Gardevoir sin semilla): da la Tabla Duende y no vuelve a salir.
 
+### ULTRAVUELO (desde el 11/12/2026; fase 1: la flauta y la ISLA ESPEJISMO)
+
+- [ ] **Flauta Eón:** en ARRECÍPOLIS, PLUBIO te la da justo después de CASCADA. Con una partida en la que ya tenías CASCADA, te la da al hablarle.
+- [ ] **Mapa de VUELO:** sin la flauta no sale nada nuevo. Con ella, hay un icono en el mar al oeste de AZULIZA (ISLA ESPEJISMO) y se puede volar ahí. Los demás lugares todavía no salen.
+- [ ] **ISLA ESPEJISMO:** VUELO te deja en la playa de abajo. Que la isla se vea bien (meseta, acantilados, escalera, prado, playa y bajío), sin piezas raras en los bordes.
+  - El dominante, arriba: sale el mensaje del aura y empieza el combate con las estadísticas subidas. Se puede capturar y, si se vence o se captura, deja premio y no vuelve.
+  - Salvajes en la hierba alta de la meseta, surfeando y pescando. Es una zona de captura propia (cartel "ISLA ESPEJISMO").
+  - Objetos: Perla Grande en la playa, y escondidos el Colmillo Agudo entre las flores y la Escama Fabulosa en la tierra de la baya.
+- [ ] **Partida de antes:** carga bien, y los flags nuevos salen a 0.
+
 ### ISLA DEL DRAGÓN (desde el 21/11/2026)
 
 - [ ] **Entrada:** surfeando hacia el sur desde el borde de abajo de la RUTA 130 (de la x 33 a la 72) se llega a la isla. Que la unión se vea bien. Que también se baje después de llegar a la RUTA 130 desde la 129 (22/11/2026: antes, en la esquina de la derecha no se bajaba).

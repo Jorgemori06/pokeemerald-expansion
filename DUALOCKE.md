@@ -602,6 +602,58 @@ El bioma del tipo Hada (`PLAN.md`, propuesta C). Miguel lo quería "en la ruta d
 - **Salvajes** (tramo 6): Clefable, Wigglytuff, Granbull, Azumarill, Togetic, Kirlia, Floette, Aromatisse, Slurpuff, Dedenne y, raros, Comfey y Mimikyu. En las charcas (SURF y caña): Marill, Azumarill, Luvdisc, Goldeen, Surskit y Seaking.
 - **Objetos:** Piedra Día y Saquito Fragante (0x8F4-0x8F5), Pluma Feérica oculta (0x8FD) y un Ticket-Recuerdo (0x8FE).
 
+### ULTRAVUELO (en curso, Miguel, 11/12/2026; fase 1 de 3, falta probarlo)
+
+Como el Ultravuelo de Rubí Omega y Zafiro Alfa: con la **Flauta Eón**, el mapa de VUELO enseña lugares nuevos en el mar y alrededor de Hoenn, y se vuela directo a ellos. Herramienta: `tools/dualocke/crear_ultravuelo.py`; en el juego, `src/dualocke_ultravuelo.c` y `data/scripts/dualocke_ultravuelo.inc`.
+
+- **Lo que decidió Miguel:**
+  - la flauta, después de lo de ARRECÍPOLIS;
+  - los lugares siempre están ahí (no cambian por días);
+  - el diseño, el de Rubí Omega y Zafiro Alfa con nuestras baldosas;
+  - sin legendarios: un **Pokémon dominante** en cada lugar;
+  - los lugares especiales se abren **haciendo algo** (un combate, encontrar un objeto…), nunca según los Pokémon que lleves, porque con equipos al azar no todos podrían.
+- **La Flauta Eón** (`ITEM_EON_FLUTE`, objeto clave): la da PLUBIO en ARRECÍPOLIS justo después de CASCADA. Si ya tenías CASCADA, te la da la próxima vez que le hables. Abre los cuatro lugares espejismo.
+- **Los 11 lugares** (cada uno con su sección del mapa de la región, su casilla de mar, su cartel y su zona de captura):
+
+  | Lugar | Dónde | Cómo se abre | Dominante (antes del randomizer) | Estado |
+  | --- | --- | --- | --- | --- |
+  | ISLA ESPEJISMO | al oeste de AZULIZA | Flauta Eón | Gyarados | **Hecho** |
+  | BOSQUE ESPEJISMO | al norte de CALAGUA | Flauta Eón | Heracross | Fase 2 |
+  | CUEVA ESPEJISMO | al sur de PACIFIDLOG | Flauta Eón | Tyranitar | Fase 2 |
+  | MONTE ESPEJISMO | al este de ALGARIA | Flauta Eón | Aerodactyl | Fase 2 |
+  | CIELO TORMENTOSO | sobre ARBORADA | Combate contra el Castform dominante del INSTITUTO METEOROLÓGICO (no se captura): Talismán Clima | Pidgeot | Fase 3 |
+  | BOSQUE SIN SENDA | al este del BOSQUE PETALIA | El dominante del BOSQUE ESPEJISMO deja una Hoja Antigua | Lucario | Fase 3 |
+  | CUEVA FABULOSA | al norte de la RUTA 134 | La Escama Fabulosa, escondida en la ISLA ESPEJISMO | Kommo-o | Fase 3 |
+  | GUARIDA TORCIDA | al norte del MONTE CENIZO | La Raíz Retorcida, detrás de las rocas de GOLPE ROCA de la CUEVA ESPEJISMO | Abomasnow | Fase 3 |
+  | CAVERNA ANÓNIMA | junto a ARRECÍPOLIS | Tres Gemas del Lago: BOSQUE SIN SENDA, CUEVA FABULOSA y GUARIDA TORCIDA | Slowbro | Fase 3 |
+  | LLANURA IGNOTA | al sur de la RUTA 131 | Vencer a los dominantes del BOSQUE SIN SENDA, la CUEVA FABULOSA y la GUARIDA TORCIDA: un anciano de PACIFIDLOG da el Emblema Llanura | Gallade | Fase 3 |
+  | ISLA CRECIENTE | al sureste de la RUTA 129 | La Pluma Lunar, al fondo de la CAVERNA ANÓNIMA | Alakazam | Fase 3 |
+
+- **Los dominantes:**
+  - un Pokémon fuerte con **aura**, como los Pokémon dominantes de Alola (`settotemboost`: +1 en Ataque, Defensa, Velocidad, Ataque Especial y Defensa Especial al empezar);
+  - se puede capturar y deja premio, como los guardianes de las islas del ferry;
+  - nivel: el tope del tramo 8 (`reescalar_niveles.py`, regla "tope");
+  - con semilla, sale otro Pokémon fuerte y nunca repite uno de la partida (`estaticos.py`, `islas()`).
+- **ISLA ESPEJISMO** (38 × 34, tramo 8):
+  - **Diseño:** la isla espejismo de verdad de Esmeralda, la variante de la RUTA 130 (la del Wynaut), que Rubí Omega y Zafiro Alfa rehicieron. Tiene meseta con árboles y hierba alta, acantilados con escalera, prado bajo, playa y bajío. Se copia solo la isla, con mar alrededor (sin las rocas ni los remolinos sueltos).
+  - **Llegada:** VUELO te deja en la playa de abajo.
+  - **Dominante:** arriba, en la meseta.
+  - **Salvajes:** los de las islas espejismo de Rubí Omega y Zafiro Alfa (Xatu, Venomoth, Zebstrika, Maractus…) y el Wobbuffet de la de Esmeralda.
+  - **Objetos:** Perla Grande en la playa, y escondidos el Colmillo Agudo (entre las flores) y la **Escama Fabulosa** (en la tierra de la baya), que abrirá la CUEVA FABULOSA.
+- **Por dentro:**
+  - **Flags nuevos en SaveBlock3** (`dualockeFlags`, `DUALOCKE_FLAGS_START` 0x1000, 512 flags; `GetFlagPointer` en `src/event_data.c`), porque los de SaveBlock1 se acabaron. En una partida de antes salen a 0.
+    - Lugar abierto: `FLAG_DUALOCKE_UV_*` (0x1000-0x100A).
+    - Dominante: `FLAG_DUALOCKE_DOMINANTE_*` (0x1010-0x101A).
+    - Objetos: `FLAG_DUALOCKE_UV_OBJ_<número>` (desde 0x1020).
+  - **Zonas de captura:** una variable más (`VAR_DUALOCKE_ZONES_8`, 0x40A8): caben 144 y hay 132.
+  - **Mapa de VUELO** (`src/region_map.c`):
+    - `GetMapsecType`: un lugar abierto se puede elegir como una ciudad; uno cerrado no sale;
+    - `FilterFlyDestination`: te deja en su punto de llegada (`heal_locations.json`);
+    - `CreateFlyDestIcons`: su icono, solo si está abierto.
+  - **Objetos clave nuevos** (900-907): Flauta Eón, Talismán Clima, Hoja Antigua, Escama Fabulosa, Raíz Retorcida, Gema del Lago, Emblema Llanura y Pluma Lunar, con iconos que ya había. Los objetos clave no se sortean.
+  - **Sin entrenadores nuevos** (no quedan huecos): los combates de los desbloqueos son contra dominantes.
+- **Para la versión siguiente.** La partida guardada crece 64 bytes (`test/save.c`).
+
 ### ISLA DEL DRAGÓN y VALLE DEL DRAGÓN (hecho, Miguel, 21/11/2026; falta probarlo)
 
 El bioma del tipo Dragón (`PLAN.md`, propuesta I). Miguel: "una zona con cascadas o montañas, que le dé un aire épico, dirigida a la última parte del juego"; se llega surfeando desde una ruta del sur. Todo lo hace `tools/dualocke/crear_isla_dragon.py`.

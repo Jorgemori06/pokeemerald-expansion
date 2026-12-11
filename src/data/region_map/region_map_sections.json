@@ -1766,6 +1766,94 @@
       "y": 11,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_ISLA_ESPEJISMO",
+      "name": "ISLA ESPEJISMO",
+      "x": 1,
+      "y": 14,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_BOSQUE_ESPEJISMO",
+      "name": "BOSQUE ESPEJISMO",
+      "x": 19,
+      "y": 2,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_CUEVA_ESPEJISMO",
+      "name": "CUEVA ESPEJISMO",
+      "x": 17,
+      "y": 11,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_MONTE_ESPEJISMO",
+      "name": "MONTE ESPEJISMO",
+      "x": 26,
+      "y": 5,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_CIELO_TORMENTOSO",
+      "name": "CIELO TORMENTOSO",
+      "x": 12,
+      "y": 1,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_BOSQUE_SIN_SENDA",
+      "name": "BOSQUE SIN SENDA",
+      "x": 2,
+      "y": 7,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_CUEVA_FABULOSA",
+      "name": "CUEVA FABULOSA",
+      "x": 10,
+      "y": 9,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_GUARIDA_TORCIDA",
+      "name": "GUARIDA TORCIDA",
+      "x": 5,
+      "y": 1,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_CAVERNA_ANONIMA",
+      "name": "CAVERNA ANÓNIMA",
+      "x": 19,
+      "y": 7,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_LLANURA_IGNOTA",
+      "name": "LLANURA IGNOTA",
+      "x": 19,
+      "y": 11,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_ISLA_CRECIENTE",
+      "name": "ISLA CRECIENTE",
+      "x": 26,
+      "y": 12,
+      "width": 1,
+      "height": 1
     }
   ]
 }

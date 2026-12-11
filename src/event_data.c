@@ -208,6 +208,8 @@ u8 *GetFlagPointer(u16 id)
 {
     if (id == 0)
         return NULL;
+    else if (id >= DUALOCKE_FLAGS_START && id <= DUALOCKE_FLAGS_END) // Dualocke: los de SaveBlock3
+        return &gSaveBlock3Ptr->dualockeFlags[(id - DUALOCKE_FLAGS_START) / 8];
     else if (id < SPECIAL_FLAGS_START)
         return &gSaveBlock1Ptr->flags[id / 8];
 #if TESTING

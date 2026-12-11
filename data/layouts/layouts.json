@@ -9603,6 +9603,16 @@
       "secondary_tileset": "gTileset_EverGrande",
       "border_filepath": "data/layouts/IslaDragon_Valle/border.bin",
       "blockdata_filepath": "data/layouts/IslaDragon_Valle/map.bin"
+    },
+    {
+      "id": "LAYOUT_ISLA_ESPEJISMO",
+      "name": "IslaEspejismo_Layout",
+      "width": 38,
+      "height": 34,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/IslaEspejismo/border.bin",
+      "blockdata_filepath": "data/layouts/IslaEspejismo/map.bin"
     }
   ]
 }

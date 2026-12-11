@@ -178,6 +178,16 @@ SALVAJES = {
         "fishing_mons": ["MAGIKARP", "HORSEA", "DRATINI", "SKRELP", "SEADRA",
                          "DRAGONAIR", "DRAGALGE", "KINGDRA", "GYARADOS", "DRAGONAIR"],
     },
+    # ISLA ESPEJISMO (crear_ultravuelo.py, Ultravuelo): los de las islas espejismo de Rubí Omega y Zafiro Alfa (Xatu,
+    # Venomoth, Zebstrika, Maractus, Munna, Ditto, Porygon, Persian, Darmanitan…) y el Wobbuffet de la isla espejismo
+    # de Esmeralda. Tramo 8: evolucionados.
+    "MAP_ISLA_ESPEJISMO": {
+        "land_mons": ["XATU", "VENOMOTH", "ZEBSTRIKA", "MARACTUS", "MUSHARNA", "PERSIAN",
+                      "DARMANITAN", "TROPIUS", "WOBBUFFET", "EXEGGUTOR", "PORYGON2", "DITTO"],
+        "water_mons": ["WAILORD", "PELIPPER", "TENTACRUEL", "BARBARACLE", "GOREBYSS"],
+        "fishing_mons": ["MAGIKARP", "LUVDISC", "CORSOLA", "CLAMPERL", "WAILMER",
+                         "HUNTAIL", "GOREBYSS", "BARBARACLE", "GYARADOS", "WAILORD"],
+    },
     "MAP_ISLA_NEVADA_CUEVA": {
         "land_mons": ["SNORUNT", "SWINUB", "SNOVER", "CUBCHOO", "VANILLITE", "SNOM",
                       "BERGMITE", "SNEASEL", "CETODDLE", "CRYOGONAL", "EISCUE", "FRIGIBAX"],

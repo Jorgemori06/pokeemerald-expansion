@@ -33,6 +33,13 @@ Miguel probó la versión 8.5 (#114). **Las partidas de prueba siguen; el locke 
 - **Regla de la Liga: dentro del juego** (Miguel: "sí, entera"). Rama `miguel/regla-liga`, encima de la #118. Ver `registro/2026-11-22-miguel-regla-liga.md`.
 - **Las demás recomendaciones del bot (Miguel, 22/11/2026):** movimientos del randomizer, totalmente al azar; salvajes de la CALLE VICTORIA, a 87; jefes de mitad de juego, sin tocar hasta que los pruebe una persona.
 
+### Ultravuelo (Miguel, 11/12/2026; para la versión siguiente)
+
+Lugares nuevos a los que se vuela con la Flauta Eón, como en Rubí Omega y Zafiro Alfa (`DUALOCKE.md`, "ULTRAVUELO"). Rama `miguel/ultravuelo`, por fases:
+1. **Hecha:** lo de dentro (flags en SaveBlock3, una variable de zonas más, objetos clave, mapa de VUELO), la Flauta Eón y la ISLA ESPEJISMO.
+2. BOSQUE, CUEVA y MONTE ESPEJISMO.
+3. Los siete lugares especiales, con sus desbloqueos y dominantes.
+
 ## 0 bis. Preguntas de Jorge para Miguel (18/11/2026)
 
 **Contestadas por Miguel el 20/11/2026** (ver "Respuesta de Miguel" en cada una).

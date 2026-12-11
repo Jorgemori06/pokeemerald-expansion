@@ -1079,6 +1079,17 @@ enum __attribute__((packed)) Item
     ITEM_COPPERAJAHITE = 898,
     ITEM_DURALUDONITE = 899,
 
+    // Dualocke: Ultravuelo (Miguel, 11/12/2026). La flauta abre los lugares espejismo en el mapa de VUELO;
+    // los demás, los lugares especiales.
+    ITEM_EON_FLUTE = 900,
+    ITEM_WEATHER_CHARM = 901,
+    ITEM_ANCIENT_LEAF = 902,
+    ITEM_FABLED_SCALE = 903,
+    ITEM_GNARLED_ROOT = 904,
+    ITEM_LAKE_GEM = 905,
+    ITEM_PLAIN_EMBLEM = 906,
+    ITEM_LUNAR_PLUME = 907,
+
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };

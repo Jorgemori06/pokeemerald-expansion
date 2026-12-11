@@ -1,0 +1,66 @@
+{
+  "id": "MAP_ISLA_ESPEJISMO",
+  "name": "IslaEspejismo",
+  "layout": "LAYOUT_ISLA_ESPEJISMO",
+  "music": "MUS_ROUTE120",
+  "region_map_section": "MAPSEC_ISLA_ESPEJISMO",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_OCEAN_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "region": "REGION_HOENN",
+  "object_events": [
+    {
+      "local_id": "LOCALID_ISLA_ESPEJISMO_DOMINANTE",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
+      "x": 15,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "IslaEspejismo_EventScript_Dominante",
+      "flag": "FLAG_DUALOCKE_DOMINANTE_ISLA"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 4,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_BIG_PEARL",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_DUALOCKE_UV_OBJ_1020"
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 11,
+      "y": 14,
+      "elevation": 3,
+      "item": "ITEM_RAZOR_FANG",
+      "flag": "FLAG_DUALOCKE_UV_OBJ_1021"
+    },
+    {
+      "type": "hidden_item",
+      "x": 29,
+      "y": 9,
+      "elevation": 3,
+      "item": "ITEM_FABLED_SCALE",
+      "flag": "FLAG_DUALOCKE_UV_OBJ_1022"
+    }
+  ]
+}
