@@ -860,28 +860,6 @@ const struct Tileset gTileset_UnionRoom =
 #else
 
 // FRLG tilesets
-const struct Tileset gTileset_BuildingFrlg =
-{
-    .isCompressed = TRUE,
-    .isSecondary = FALSE,
-    .tiles = gTilesetTiles_Building_Frlg,
-    .palettes = gTilesetPalettes_Building_Frlg,
-    .metatiles = gMetatiles_Building_Frlg,
-    .metatileAttributes = gMetatileAttributes_Building_Frlg,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_General_Frlg =
-{
-    .isCompressed = TRUE,
-    .isSecondary = FALSE,
-    .tiles = gTilesetTiles_General_Frlg,
-    .palettes = gTilesetPalettes_General_Frlg,
-    .metatiles = gMetatiles_General_Frlg,
-    .metatileAttributes = gMetatileAttributes_General_Frlg,
-    .callback = InitTilesetAnim_General_Frlg,
-};
-
 const struct Tileset gTileset_PalletTown =
 {
     .isCompressed = TRUE,
@@ -1135,17 +1113,6 @@ const struct Tileset gTileset_GameCorner =
     .callback = NULL,
 };
 
-const struct Tileset gTileset_PewterGym =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_PewterGym,
-    .palettes = gTilesetPalettes_PewterGym,
-    .metatiles = gMetatiles_PewterGym,
-    .metatileAttributes = gMetatileAttributes_PewterGym,
-    .callback = NULL,
-};
-
 const struct Tileset gTileset_CeruleanGym =
 {
     .isCompressed = TRUE,
@@ -1209,17 +1176,6 @@ const struct Tileset gTileset_SSAnne =
     .palettes = gTilesetPalettes_SSAnne,
     .metatiles = gMetatiles_SSAnne,
     .metatileAttributes = gMetatileAttributes_SSAnne,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_ViridianForest =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_ViridianForest,
-    .palettes = gTilesetPalettes_ViridianForest,
-    .metatiles = gMetatiles_ViridianForest,
-    .metatileAttributes = gMetatileAttributes_ViridianForest,
     .callback = NULL,
 };
 
@@ -1308,17 +1264,6 @@ const struct Tileset gTileset_GenericBuilding2 =
     .palettes = gTilesetPalettes_GenericBuilding2,
     .metatiles = gMetatiles_GenericBuilding2,
     .metatileAttributes = gMetatileAttributes_GenericBuilding2,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_PowerPlant =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_PowerPlant,
-    .palettes = gTilesetPalettes_PowerPlant,
-    .metatiles = gMetatiles_PowerPlant,
-    .metatileAttributes = gMetatileAttributes_PowerPlant,
     .callback = NULL,
 };
 
@@ -1476,28 +1421,6 @@ const struct Tileset gTileset_NavelRock_Frlg =
     .callback = NULL,
 };
 
-const struct Tileset gTileset_TanobyRuins =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_TanobyRuins,
-    .palettes = gTilesetPalettes_TanobyRuins,
-    .metatiles = gMetatiles_TanobyRuins,
-    .metatileAttributes = gMetatileAttributes_TanobyRuins,
-    .callback = NULL,
-};
-
-const struct Tileset gTileset_SeviiIslands123 =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_SeviiIslands123,
-    .palettes = gTilesetPalettes_SeviiIslands123,
-    .metatiles = gMetatiles_SeviiIslands123,
-    .metatileAttributes = gMetatileAttributes_SeviiIslands123,
-    .callback = NULL,
-};
-
 const struct Tileset gTileset_SeviiIslands45 =
 {
     .isCompressed = TRUE,
@@ -1565,3 +1488,81 @@ const struct Tileset gTileset_HallOfFame =
 };
 
 #endif // IS_FRLG
+
+// Dualocke: tilesets de Rojo Fuego que también van en Esmeralda (tools/dualocke/tilesets_rojo_fuego.py)
+const struct Tileset gTileset_BuildingFrlg =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Building_Frlg,
+    .palettes = gTilesetPalettes_Building_Frlg,
+    .metatiles = gMetatiles_Building_Frlg,
+    .metatileAttributes = gMetatileAttributes_Building_Frlg,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_General_Frlg =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_General_Frlg,
+    .palettes = gTilesetPalettes_General_Frlg,
+    .metatiles = gMetatiles_General_Frlg,
+    .metatileAttributes = gMetatileAttributes_General_Frlg,
+    .callback = InitTilesetAnim_General_Frlg,
+};
+
+const struct Tileset gTileset_PewterGym =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PewterGym,
+    .palettes = gTilesetPalettes_PewterGym,
+    .metatiles = gMetatiles_PewterGym,
+    .metatileAttributes = gMetatileAttributes_PewterGym,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ViridianForest =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ViridianForest,
+    .palettes = gTilesetPalettes_ViridianForest,
+    .metatiles = gMetatiles_ViridianForest,
+    .metatileAttributes = gMetatileAttributes_ViridianForest,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PowerPlant =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PowerPlant,
+    .palettes = gTilesetPalettes_PowerPlant,
+    .metatiles = gMetatiles_PowerPlant,
+    .metatileAttributes = gMetatileAttributes_PowerPlant,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TanobyRuins =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TanobyRuins,
+    .palettes = gTilesetPalettes_TanobyRuins,
+    .metatiles = gMetatiles_TanobyRuins,
+    .metatileAttributes = gMetatileAttributes_TanobyRuins,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SeviiIslands123 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SeviiIslands123,
+    .palettes = gTilesetPalettes_SeviiIslands123,
+    .metatiles = gMetatiles_SeviiIslands123,
+    .metatileAttributes = gMetatileAttributes_SeviiIslands123,
+    .callback = NULL,
+};

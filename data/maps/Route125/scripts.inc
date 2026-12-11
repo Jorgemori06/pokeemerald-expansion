@@ -12,6 +12,7 @@ Route125_OnTransition:
 	end
 
 Route125_OnLoad:
+	call_if_unset FLAG_BADGE06_GET, Route125_EventScript_TaparSantuario
 	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_125_WEST, AbnormalWeather_EventScript_PlaceTilesRoute125West
 	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_125_EAST, AbnormalWeather_EventScript_PlaceTilesRoute125East
 	end
@@ -81,3 +82,7 @@ Route125_EventScript_Auron::
 	msgbox Route125_Text_AuronPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+@ Dualocke: la cueva del SANTUARIO ASTRAL (crear_biomas_rojo_fuego.py) se abre con la 6.ª medalla.
+Route125_EventScript_TaparSantuario::
+	setmetatile 47, 29, 0x089, TRUE
+	return

@@ -78,6 +78,15 @@ Todo lo grande ya está en `master`: reglas del locke, randomizer, equilibrio y 
 - [ ] **Cartel** "PRADO DE HADAS" y zona de captura propia. Salvajes de Hada; SURF y caña en las charcas. La florista habla.
 - [ ] **Guardián** del claro del norte (Gardevoir sin semilla): da la Tabla Duende y no vuelve a salir.
 
+### Biomas con baldosas de Rojo Fuego (desde el 11/12/2026)
+
+- [ ] **Que compile y que los mapas se vean bien:** las baldosas de Rojo Fuego en Esmeralda son nuevas (`tilesets_rojo_fuego.py`). Mirar los colores, la hierba alta y el agua (que se mueva) y el borde de fuera de cada mapa.
+- [ ] **ISLA DOJO:** el marinero del muelle de AZULIZA lleva a la isla y el de la isla te trae de vuelta. La cueva del risco lleva al dojo y se vuelve igual. Hierba alta con salvajes de Lucha y Roca (nivel 14-18) y pesca. El cinturón negro habla. **Guardián** Hariyama: da el Cinturón Negro y no vuelve a salir.
+- [ ] **CENTRAL TORMENTA:** con SURF, el islote nuevo de la bahía de la RUTA 118 tiene una cueva. Dentro, salvajes en todo el suelo (Eléctrico y Acero). La científica habla. **Guardián** Rotom: da el Imán.
+- [ ] **SELVA ARBORADA:** en ARBORADA, en la fila de abajo, bajo los árboles a la izquierda (x 9-12), bajando se pasa a la selva. La boca de arriba de la selva devuelve a la ciudad. Hierba alta con Planta y Bicho. **Guardián** Rillaboom: da la Semilla Milagro.
+- [ ] **SANTUARIO ASTRAL:** en la RUTA 125, el islote del este. **Antes de la 6.ª medalla la boca está tapada;** después, abierta. Dentro: salvajes en todo el suelo, las tres inscripciones se leen desde abajo, la vidente habla. **Guardián** Hatterene: da la Cuchara Torcida.
+- [ ] **Cartel y zona de captura propia** en los cuatro (el dojo cuenta como la isla).
+
 ### ULTRAVUELO (desde el 11/12/2026; las tres fases)
 
 - [ ] **Flauta Eón:** en ARRECÍPOLIS, PLUBIO te la da justo después de CASCADA. Con una partida en la que ya tenías CASCADA, te la da al hablarle.

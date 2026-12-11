@@ -31,6 +31,7 @@ PREFIJOS = (
     "BosqueEspejismo", "CuevaEspejismo", "MonteEspejismo",                # Ultravuelo (11/12/2026)
     "CieloTormentoso", "BosqueSinSenda", "CuevaFabulosa", "GuaridaTorcida",   # Ultravuelo, lugares especiales
     "CavernaAnonima", "LlanuraIgnota", "IslaCreciente",
+    "IslaDojo", "CentralTormenta", "SelvaArborada", "SantuarioAstral",   # baldosas de Rojo Fuego (11/12/2026)
 )
 
 # Flags de los objetos de las zonas nuevas (GRUPOS de colocar_objetos.py)
@@ -39,7 +40,8 @@ FLAGS_OBJETOS = ("FLAG_ITEM_ISLA_", "FLAG_ITEM_GRUTA_", "FLAG_ITEM_NEVADA_", "FL
                  "FLAG_ITEM_CUMBRE_", "FLAG_ITEM_SINIESTRO_", "FLAG_ITEM_CIENAGA_",
                  "FLAG_ITEM_CANTERA_", "FLAG_ITEM_PRADO_",
                  "FLAG_ITEM_DRAGON_",
-                 "FLAG_DUALOCKE_UV_OBJ_")   # Ultravuelo (crear_ultravuelo.py; los objetos clave no se sortean)
+                 "FLAG_DUALOCKE_UV_OBJ_",
+                 "FLAG_DUALOCKE_RF_OBJ_")   # biomas con baldosas de Rojo Fuego (crear_biomas_rojo_fuego.py)   # Ultravuelo (crear_ultravuelo.py; los objetos clave no se sortean)
 
 
 def es_nueva(nombre_mapa):

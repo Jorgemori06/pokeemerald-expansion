@@ -244,6 +244,25 @@ SALVAJES = {
         "water_mons": ["WAILORD", "PELIPPER", "TENTACRUEL", "STARMIE", "LANTURN"],
         "fishing_mons": ["MAGIKARP", "LUVDISC", "CORSOLA", "CLAMPERL", "WAILMER", "STARMIE", "GOREBYSS", "LANTURN", "GYARADOS", "WAILORD"],
     },
+    # Biomas con baldosas de Rojo Fuego (crear_biomas_rojo_fuego.py; Miguel, 11/12/2026).
+    # ISLA DOJO: el bioma del tipo Lucha (y Roca). Tramo 2: sin evolucionar. Raros, Hawlucha y Riolu. Se pesca
+    # desde la playa con la CAÑA VIEJA de AZULIZA.
+    "MAP_ISLA_DOJO": {
+        "land_mons": ["MACHOP", "MAKUHITA", "MANKEY", "MEDITITE", "GEODUDE", "TIMBURR",
+                      "ROGGENROLA", "CRABRAWLER", "MIENFOO", "TYROGUE", "HAWLUCHA", "RIOLU"],
+        "water_mons": ["TENTACOOL", "WINGULL", "CLOBBOPUS", "CLOBBOPUS", "BINACLE"],
+        "fishing_mons": ["MAGIKARP", "TENTACOOL", "CLOBBOPUS", "MAGIKARP", "CORPHISH",
+                         "CLOBBOPUS", "FINNEON", "CORPHISH", "BINACLE", "SHELLDER"],
+    },
+    # CENTRAL TORMENTA: el bioma del tipo Eléctrico (y Acero). Tramo 6: ya evolucionados. Raros, Eelektrik y Pawmo.
+    "MAP_CENTRAL_TORMENTA": {"land_mons": ["MAGNETON", "ELECTRODE", "KLANG", "ELECTABUZZ", "MANECTRIC", "GALVANTULA",
+                                           "HELIOLISK", "TOGEDEMARU", "EMOLGA", "BRONZONG", "EELEKTRIK", "PAWMO"]},
+    # SELVA ARBORADA: el bioma del tipo Planta (y Bicho). Tramo 6. Raros, Thwackey y Scyther.
+    "MAP_SELVA_ARBORADA": {"land_mons": ["LEAVANNY", "BRELOOM", "GLOOM", "WEEPINBELL", "AMOONGUSS", "TANGELA",
+                                         "LURANTIS", "TROPIUS", "GOGOAT", "VESPIQUEN", "THWACKEY", "SCYTHER"]},
+    # SANTUARIO ASTRAL: el bioma del tipo Psíquico (y Hada). Tramo 7. Raros, Hattrem y Gardevoir.
+    "MAP_SANTUARIO_ASTRAL": {"land_mons": ["CLAYDOL", "BRONZONG", "BEHEEYEM", "GOTHORITA", "DUOSION", "SIGILYPH",
+                                           "CHIMECHO", "MEOWSTIC", "LUNATONE", "SOLROCK", "HATTREM", "GARDEVOIR"]},
     "MAP_ISLA_NEVADA_CUEVA": {
         "land_mons": ["SNORUNT", "SWINUB", "SNOVER", "CUBCHOO", "VANILLITE", "SNOM",
                       "BERGMITE", "SNEASEL", "CETODDLE", "CRYOGONAL", "EISCUE", "FRIGIBAX"],

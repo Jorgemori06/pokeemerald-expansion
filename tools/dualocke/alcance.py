@@ -76,6 +76,9 @@ VIAJES = [
     # Arenas movedizas del DESIERTO PROFUNDO: caes a la CUEVA de abajo (crear_desierto_profundo.py; Miguel,
     # 21/11/2026). Se llega a la sala buena (su escalera es el warp 0), que sale junto a las ruinas.
     ("MAP_DESIERTO_PROFUNDO", "MAP_DESIERTO_PROFUNDO_CUEVA", 5),
+    # Barca del muelle de AZULIZA a la ISLA DOJO (crear_biomas_rojo_fuego.py; Miguel, 11/12/2026)
+    ("MAP_DEWFORD_TOWN", "MAP_ISLA_DOJO", 2, (16, 10)),
+    ("MAP_ISLA_DOJO", "MAP_DEWFORD_TOWN", 2, (17, 3)),
 ]
 
 # Entrenadores que da por alcanzables antes de tiempo, pero que no lo son por la historia
@@ -114,6 +117,10 @@ for _g, _mo in list(GFX_MO.items()):
 # La tormenta de arena del desierto de la RUTA 111 te echa para atrás sin las GAFAS AISLANTES, que
 # dan después de CANDELA (tramo 5).
 SCRIPTS_QUE_BLOQUEAN = [("ViciousSandstorm", 5)]
+
+# Puertas que un script tapa al cargar el mapa hasta cierto tramo: (mapa, x, y, tramo).
+# La cueva del SANTUARIO ASTRAL se abre con la 6.ª medalla (crear_biomas_rojo_fuego.py).
+PUERTAS_TAPADAS = [("MAP_ROUTE125", 47, 29, 7)]
 
 # Las elevaciones del motor (puentes, desniveles) no se siguen del todo bien: con ESTRICTO = False
 # se ignoran entre tierra y tierra, así que puede dar de más (se miran a mano) pero no de menos.
@@ -175,7 +182,11 @@ class Mundo:
         if ts not in self.attrs:
             with open(self.carpeta_ts[ts], "rb") as f:
                 datos = f.read()
-            self.attrs[ts] = struct.unpack(f"<{len(datos) // 2}H", datos)
+            if "_frlg/" in self.carpeta_ts[ts]:
+                # Rojo Fuego: 4 bytes por metatile y el comportamiento en los 9 bits de abajo
+                self.attrs[ts] = [v & 0x1FF for v in struct.unpack(f"<{len(datos) // 4}I", datos)]
+            else:
+                self.attrs[ts] = struct.unpack(f"<{len(datos) // 2}H", datos)
         return self.attrs[ts]
 
     def rejilla(self, map_id):
@@ -189,9 +200,10 @@ class Mundo:
             bloques = struct.unpack(f"<{len(datos) // 2}H", datos)
             prim, sec = self._atributos(l["primary_tileset"]), self._atributos(l["secondary_tileset"])
             casillas = []
+            d = 640 if "Frlg" in l["primary_tileset"] else 512   # primario de Rojo Fuego: 640 metatiles
             for b in bloques:
                 mt = b & 0x3FF
-                tabla, i = (prim, mt) if mt < 512 else (sec, mt - 512)
+                tabla, i = (prim, mt) if mt < d else (sec, mt - d)
                 mb = self.nombres_mb[tabla[i] & 0xFF] if i < len(tabla) and (tabla[i] & 0xFF) < len(self.nombres_mb) else "MB_NORMAL"
                 casillas.append(((b >> 10) & 3, b >> 12, mb))
             self.rejillas[map_id] = (l["width"], l["height"], casillas)
@@ -233,6 +245,9 @@ def alcanzables(mundo, tramo):
             for trozo, t in SCRIPTS_QUE_BLOQUEAN:
                 if trozo in e.get("script", "") and tramo < t:
                     bloqueos[(mid, e["x"], e["y"])] = True
+    for mid, x, y, t in PUERTAS_TAPADAS:
+        if tramo < t:
+            bloqueos[(mid, x, y)] = True
     viajes = {}  # mapa: [(destino, casilla desde la que se sale o None si da igual)]
     for desde, hasta, t, *casilla in VIAJES:
         if tramo >= t:

@@ -773,6 +773,18 @@ void process_groups(string groups_filepath, vector<string> &map_filepaths, strin
     write_text_file(output_c + sep + "map_groups.h", map_header_text);
 }
 
+// Dualocke: "frlg_dualocke" es un mapa con baldosas de Rojo Fuego que va en las dos versiones (los biomas de
+// tools/dualocke/crear_biomas_rojo_fuego.py). Se escribe con el formato de Rojo Fuego (isFrlg = TRUE).
+static bool layout_in_version(const string &layout_version) {
+    if (layout_version == "frlg_dualocke")
+        return true;
+    if (version == "emerald")
+        return layout_version == "emerald";
+    if (version == "firered")
+        return layout_version == "frlg";
+    return true;
+}
+
 string generate_layout_headers_text(Json layouts_data) {
     ostringstream text;
 
@@ -790,8 +802,7 @@ string generate_layout_headers_text(Json layouts_data) {
             else if (version == "firered")
                 layout_version = "frlg";
         }
-        if ((version == "emerald" && layout_version != "emerald")
-         || (version == "firered" && layout_version != "frlg"))
+        if (!layout_in_version(layout_version))
             continue;
         string layoutName = json_to_string(layout, "name");
         string border_label = layoutName + "_Border";
@@ -808,12 +819,12 @@ string generate_layout_headers_text(Json layouts_data) {
              << "\t.4byte " << blockdata_label << "\n"
              << "\t.4byte " << json_to_string(layout, "primary_tileset") << "\n"
              << "\t.4byte " << json_to_string(layout, "secondary_tileset") << "\n";
-        if (layout_version == "frlg")
+        if (layout_version == "frlg" || layout_version == "frlg_dualocke")
             text << "\t.byte TRUE\n";
         else
             text << "\t.byte FALSE\n";
 
-        if (layout_version == "frlg")
+        if (layout_version == "frlg" || layout_version == "frlg_dualocke")
         {
             text << "\t.byte " << json_to_string(layout, "border_width") << "\n"
                  << "\t.byte " << json_to_string(layout, "border_height") << "\n"
@@ -848,7 +859,7 @@ string generate_layouts_table_text(Json layouts_data) {
             else if (version == "firered")
                 layout_version = "frlg";
         }
-        if ((version == "emerald" && layout_version != "emerald") || (version == "firered" && layout_version != "frlg")) {
+        if (!layout_in_version(layout_version)) {
             text << "\t.4byte NULL\n";
         } else {
             string layout_name = json_to_string(layout, "name", true);

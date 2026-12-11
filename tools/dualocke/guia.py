@@ -25,12 +25,12 @@ GUIA = "GUIA.html"
 # Tramo de la historia (el de la medalla que se busca) en el que se puede llegar a cada mapa
 TRAMOS = [
     (1, r"^Route10[1-4]$|^PetalburgWoods"),
-    (2, r"^Route116$|^RusturfTunnel|^DewfordTown|^GraniteCave|^Route106$|^MarismaAzuliza|^BosqueFrondoso|^MansionOlvidada"),
+    (2, r"^Route116$|^RusturfTunnel|^DewfordTown|^GraniteCave|^Route106$|^MarismaAzuliza|^BosqueFrondoso|^MansionOlvidada|^IslaDojo"),
     (3, r"^Route109$|^SlateportCity|^Route110$|^MauvilleCity"),
     (4, r"^Route11[1-57]$|^Route110_TrickHouse|^VerdanturfTown|^CienagaToxica|^Cantera|^FieryPath|^MeteorFalls_1F|^MtChimney|^JaggedPass|^CumbreMeteoro"),
     (5, r"^MirageTower|^GrutaIgnea|^DesiertoProfundo|^RuinasArenosas"),
-    (6, r"^Route10[578]$|^AbandonedShip|^NewMauville|^Route11[89]|^Route120$|^MeteorFalls_B1F_1R|^BosqueSiniestro|^PradoHadas"),
-    (7, r"^Route12[1-5]$|^SafariZone|^LilycoveCity|^MtPyre|^MagmaHideout|^AquaHideout|^MossdeepCity$|^ShoalCave|^SouthernIsland|^IslaNevada|^PlayaVolcanica"),
+    (6, r"^Route10[578]$|^AbandonedShip|^NewMauville|^Route11[89]|^Route120$|^MeteorFalls_B1F_1R|^BosqueSiniestro|^PradoHadas|^CentralTormenta$|^SelvaArborada$"),
+    (7, r"^Route12[1-5]$|^SafariZone|^LilycoveCity|^MtPyre|^MagmaHideout|^AquaHideout|^MossdeepCity$|^ShoalCave|^SouthernIsland|^IslaNevada|^PlayaVolcanica|^SantuarioAstral$"),
     (8, r"^MossdeepCity_SpaceCenter|^Route12[6-9]$|^Route13[0-4]$|^Underwater_|^SootopolisCity|^SkyPillar|^FarawayIsland|^IslaDeRuinas|^IslaVolcanica|^IslaArenosa|^IslaDragon|^(Isla|Bosque|Cueva|Monte)Espejismo|^CieloTormentoso$|^BosqueSinSenda$|^CuevaFabulosa$|^GuaridaTorcida$|^CavernaAnonima$|^LlanuraIgnota$|^IslaCreciente$"),
     (9, r"^VictoryRoad|^MeteorFalls_B1F_2R|^BirthIsland|^NavelRock"),
 ]
@@ -100,7 +100,8 @@ class Mapas:
             if not (0 <= cx < w and 0 <= cy < h):
                 return ""
             mt = d[cy * w + cx] & 0x3FF
-            b = p[mt] if mt < 512 and mt < len(p) else (s[mt - 512] if 0 <= mt - 512 < len(s) else -1)
+            dv = c.division(l)
+            b = p[mt] if mt < dv and mt < len(p) else (s[mt - dv] if 0 <= mt - dv < len(s) else -1)
             return self.mb.get(b, "")
 
         aqui = comp(x, y)

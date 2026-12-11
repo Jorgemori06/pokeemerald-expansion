@@ -461,8 +461,18 @@ def atributos_tilesets():
         attr = re.search(r"\.metatileAttributes\s*=\s*(gMetatileAttributes_\w+)", cuerpo)
         if attr and attr.group(1) in rutas and os.path.exists(rutas[attr.group(1)]):
             datos = open(rutas[attr.group(1)], "rb").read()
-            resultado[nombre] = [v & 0xFF for v in struct.unpack(f"<{len(datos) // 2}H", datos)]
+            if "_frlg/" in rutas[attr.group(1)]:
+                # Rojo Fuego: 4 bytes por metatile y el comportamiento en los 9 bits de abajo (el mismo enum)
+                resultado[nombre] = [v & 0x1FF for v in struct.unpack(f"<{len(datos) // 4}I", datos)]
+            else:
+                resultado[nombre] = [v & 0xFF for v in struct.unpack(f"<{len(datos) // 2}H", datos)]
     return resultado
+
+
+def division(layout):
+    """Metatiles del primario: 512 en Esmeralda y 640 en los mapas con baldosas de Rojo Fuego
+    (los biomas de crear_biomas_rojo_fuego.py)."""
+    return 640 if "Frlg" in layout["primary_tileset"] else 512
 
 
 def cargar_layouts():
@@ -480,8 +490,9 @@ def buscar_casilla(mapa, layout, tilesets, mb, tipo, pista, ocupadas, vale=lambd
     def info(x, y):
         v = celdas[y * ancho + x]
         mt = v & 0x3FF
-        comp = (prim[mt] if mt < 512 and mt < len(prim) else
-                sec[mt - 512] if mt >= 512 and mt - 512 < len(sec) else -1)
+        d = division(layout)
+        comp = (prim[mt] if mt < d and mt < len(prim) else
+                sec[mt - d] if mt >= d and mt - d < len(sec) else -1)
         return (v >> 10) & 3, v >> 12, comp
 
     ok = {mb[n] for n in COMPORTAMIENTOS_OK if n in mb}
@@ -603,8 +614,9 @@ def mover_las_que_tapan():
             def info(x, y):
                 v = celdas[y * ancho + x]
                 mt = v & 0x3FF
-                comp = (prim[mt] if mt < 512 and mt < len(prim) else
-                        sec[mt - 512] if mt >= 512 and mt - 512 < len(sec) else -1)
+                d = division(layout)
+                comp = (prim[mt] if mt < d and mt < len(prim) else
+                        sec[mt - d] if mt >= d and mt - d < len(sec) else -1)
                 return (v >> 10) & 3, v >> 12, comp
 
             def vale(x, y):
@@ -738,8 +750,9 @@ def repartir(solo_resumen=False):
         def info(x, y):
             v = celdas[y * ancho + x]
             mt = v & 0x3FF
-            comp = (prim[mt] if mt < 512 and mt < len(prim) else
-                    sec[mt - 512] if mt >= 512 and mt - 512 < len(sec) else -1)
+            d = division(layout)
+            comp = (prim[mt] if mt < d and mt < len(prim) else
+                    sec[mt - d] if mt >= d and mt - d < len(sec) else -1)
             return (v >> 10) & 3, v >> 12, comp
 
         puestos = []

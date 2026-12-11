@@ -93,7 +93,7 @@ def valores_flags():
 
 
 # Prefijos de las carpetas de las zonas nuevas (los mismos que NUEVOS de autotile.py)
-NUEVOS = ("Marisma", "Playa", "Bosque", "Isla", "Cumbre", "Desierto", "Ruinas", "Gruta", "Mansion", "Cienaga", "Cantera", "Prado")
+NUEVOS = ("Marisma", "Playa", "Bosque", "Isla", "Cumbre", "Desierto", "Ruinas", "Gruta", "Mansion", "Cienaga", "Cantera", "Prado", "Central", "Selva", "Santuario")
 
 
 def alturas_alrededor(info, x, y, w, h, con_la_suya=False):
@@ -117,7 +117,8 @@ def rejilla_de(l, atributos, mb):
     def info(x, y):
         v = celdas[y * w + x]
         mt = v & 0x3FF
-        tabla, i = (prim, mt) if mt < 512 else (sec, mt - 512)
+        d = co.division(l)
+        tabla, i = (prim, mt) if mt < d else (sec, mt - d)
         return (v >> 10) & 3, v >> 12, mb.get(tabla[i] & 0xFF, "?") if i < len(tabla) else "?"
     return w, h, info
 
@@ -218,7 +219,8 @@ def main():
         def info(x, y):
             v = celdas[y * w + x]
             mt = v & 0x3FF
-            tabla, i = (prim, mt) if mt < 512 else (sec, mt - 512)
+            d = co.division(l)
+            tabla, i = (prim, mt) if mt < d else (sec, mt - d)
             return (v >> 10) & 3, v >> 12, mb.get(tabla[i] & 0xFF, "?") if i < len(tabla) else "?"
 
         for clave in ("region_map_section", "music", "weather"):

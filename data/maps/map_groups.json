@@ -158,7 +158,12 @@
     "GuaridaTorcida",
     "CavernaAnonima",
     "LlanuraIgnota",
-    "IslaCreciente"
+    "IslaCreciente",
+    "IslaDojo",
+    "IslaDojo_Dojo",
+    "CentralTormenta",
+    "SelvaArborada",
+    "SantuarioAstral"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",
