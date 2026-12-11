@@ -15913,6 +15913,111 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_PokeshiDoll,
         .iconPalette = gItemIconPalette_PokeshiDoll,
     },
+
+    // Dualocke: Ultravuelo (Miguel, 11/12/2026)
+    [ITEM_EON_FLUTE] =
+    {
+        .name = ES(ITEM_NAME("Eon Flute"), ITEM_NAME("Flauta Eón")),
+        .price = 0,
+        .description = ES(COMPOUND_STRING("A flute that calls\n" "for a ride on the\n" "wind to far places."), COMPOUND_STRING("Una flauta que te\n" "lleva con el viento\n" "a sitios lejanos.")),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_PokeFlute,
+        .iconPalette = gItemIconPalette_PokeFlute,
+    },
+
+    [ITEM_WEATHER_CHARM] =
+    {
+        .name = ES(ITEM_NAME("Weather Charm"), ITEM_NAME("Talismán Clima")),
+        .price = 0,
+        .description = ES(COMPOUND_STRING("A charm that lets\n" "you fly into the\n" "storm clouds."), COMPOUND_STRING("Un talismán para\n" "volar hasta las\n" "nubes de tormenta.")),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_DampRock,
+        .iconPalette = gItemIconPalette_DampRock,
+    },
+
+    [ITEM_ANCIENT_LEAF] =
+    {
+        .name = ES(ITEM_NAME("Ancient Leaf"), ITEM_NAME("Hoja Antigua")),
+        .price = 0,
+        .description = ES(COMPOUND_STRING("A leaf that points\n" "the way to a hidden\n" "forest."), COMPOUND_STRING("Una hoja que señala\n" "el camino a un\n" "bosque escondido.")),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_LeafStone,
+        .iconPalette = gItemIconPalette_LeafStone,
+    },
+
+    [ITEM_FABLED_SCALE] =
+    {
+        .name = ES(ITEM_NAME("Fabled Scale"), ITEM_NAME("Escama Fabulosa")),
+        .price = 0,
+        .description = ES(COMPOUND_STRING("A shining scale.\n" "It points to a\n" "fabled cave."), COMPOUND_STRING("Una escama que\n" "brilla. Señala una\n" "cueva legendaria.")),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_DragonScale,
+        .iconPalette = gItemIconPalette_DragonScale,
+    },
+
+    [ITEM_GNARLED_ROOT] =
+    {
+        .name = ES(ITEM_NAME("Gnarled Root"), ITEM_NAME("Raíz Retorcida")),
+        .price = 0,
+        .description = ES(COMPOUND_STRING("A twisted root that\n" "leads to a den by\n" "Mt. Chimney."), COMPOUND_STRING("Una raíz que lleva\n" "a una guarida junto\n" "al Monte Cenizo.")),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_BigRoot,
+        .iconPalette = gItemIconPalette_BigRoot,
+    },
+
+    [ITEM_LAKE_GEM] =
+    {
+        .name = ES(ITEM_NAME("Lake Gem"), ITEM_NAME("Gema del Lago")),
+        .price = 0,
+        .description = ES(COMPOUND_STRING("A gem from a lake.\n" "Three of them open\n" "a hidden cavern."), COMPOUND_STRING("Una gema de un lago.\n" "Con tres se abre una\n" "caverna escondida.")),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_WaterStone,
+        .iconPalette = gItemIconPalette_WaterStone,
+    },
+
+    [ITEM_PLAIN_EMBLEM] =
+    {
+        .name = ES(ITEM_NAME("Plain Emblem"), ITEM_NAME("Emblema Llanura")),
+        .price = 0,
+        .description = ES(COMPOUND_STRING("An emblem that lets\n" "you land on a plain\n" "near Pacifidlog."), COMPOUND_STRING("Un emblema para\n" "llegar a una llanura\n" "cerca de Pacifidlog.")),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_ShinyStone,
+        .iconPalette = gItemIconPalette_ShinyStone,
+    },
+
+    [ITEM_LUNAR_PLUME] =
+    {
+        .name = ES(ITEM_NAME("Lunar Plume"), ITEM_NAME("Pluma Lunar")),
+        .price = 0,
+        .description = ES(COMPOUND_STRING("A feather that\n" "shines like the moon."), COMPOUND_STRING("Una pluma que brilla\n" "como la luna.")),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_PrettyFeather,
+        .iconPalette = gItemIconPalette_PrettyFeather,
+    },
 };
 
 #undef ITEM_NAME

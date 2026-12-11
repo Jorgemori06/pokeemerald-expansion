@@ -1641,6 +1641,72 @@
 
 #define FLAGS_COUNT (DAILY_FLAGS_END + 1)
 
+// Dualocke: flags de más, guardados en SaveBlock3 (dualockeFlags), porque los de SaveBlock1 se acabaron.
+// Para el Ultravuelo (Miguel, 11/12/2026) y lo que venga. En una partida de antes salen a 0.
+#define DUALOCKE_FLAGS_START                    0x1000
+#define DUALOCKE_FLAGS_COUNT                    512
+#define DUALOCKE_FLAGS_END                      (DUALOCKE_FLAGS_START + DUALOCKE_FLAGS_COUNT - 1)
+
+// Dualocke: Ultravuelo (tools/dualocke/crear_ultravuelo.py). Lugar abierto en el mapa de VUELO, su dominante
+// vencido o capturado y sus objetos (FLAG_DUALOCKE_UV_OBJ_<número>).
+#define FLAG_DUALOCKE_UV_ISLA                             0x1000 // ISLA ESPEJISMO: abierto
+#define FLAG_DUALOCKE_UV_BOSQUE                           0x1001 // BOSQUE ESPEJISMO: abierto
+#define FLAG_DUALOCKE_UV_CUEVA                            0x1002 // CUEVA ESPEJISMO: abierto
+#define FLAG_DUALOCKE_UV_MONTE                            0x1003 // MONTE ESPEJISMO: abierto
+#define FLAG_DUALOCKE_UV_TORMENTA                         0x1004 // CIELO TORMENTOSO: abierto
+#define FLAG_DUALOCKE_UV_SENDA                            0x1005 // BOSQUE SIN SENDA: abierto
+#define FLAG_DUALOCKE_UV_FABULOSA                         0x1006 // CUEVA FABULOSA: abierto
+#define FLAG_DUALOCKE_UV_TORCIDA                          0x1007 // GUARIDA TORCIDA: abierto
+#define FLAG_DUALOCKE_UV_ANONIMA                          0x1008 // CAVERNA ANÓNIMA: abierto
+#define FLAG_DUALOCKE_UV_LLANURA                          0x1009 // LLANURA IGNOTA: abierto
+#define FLAG_DUALOCKE_UV_CRECIENTE                        0x100A // ISLA CRECIENTE: abierto
+#define FLAG_DUALOCKE_SIN_CAPTURA                         0x100F // combate sin poder capturar (WE_FLAG_NO_CATCHING)
+#define FLAG_DUALOCKE_DOMINANTE_ISLA                      0x1010 // ISLA ESPEJISMO: dominante
+#define FLAG_DUALOCKE_DOMINANTE_BOSQUE                    0x1011 // BOSQUE ESPEJISMO: dominante
+#define FLAG_DUALOCKE_DOMINANTE_CUEVA                     0x1012 // CUEVA ESPEJISMO: dominante
+#define FLAG_DUALOCKE_DOMINANTE_MONTE                     0x1013 // MONTE ESPEJISMO: dominante
+#define FLAG_DUALOCKE_DOMINANTE_TORMENTA                  0x1014 // CIELO TORMENTOSO: dominante
+#define FLAG_DUALOCKE_DOMINANTE_SENDA                     0x1015 // BOSQUE SIN SENDA: dominante
+#define FLAG_DUALOCKE_DOMINANTE_FABULOSA                  0x1016 // CUEVA FABULOSA: dominante
+#define FLAG_DUALOCKE_DOMINANTE_TORCIDA                   0x1017 // GUARIDA TORCIDA: dominante
+#define FLAG_DUALOCKE_DOMINANTE_ANONIMA                   0x1018 // CAVERNA ANÓNIMA: dominante
+#define FLAG_DUALOCKE_DOMINANTE_LLANURA                   0x1019 // LLANURA IGNOTA: dominante
+#define FLAG_DUALOCKE_DOMINANTE_CRECIENTE                 0x101A // ISLA CRECIENTE: dominante
+#define FLAG_DUALOCKE_UV_OBJ_1041                0x1041 // IslaCreciente: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1040                0x1040 // IslaCreciente: objeto
+#define FLAG_DUALOCKE_UV_OBJ_103F                0x103F // IslaCreciente: objeto
+#define FLAG_DUALOCKE_UV_OBJ_103E                0x103E // LlanuraIgnota: objeto
+#define FLAG_DUALOCKE_UV_OBJ_103D                0x103D // LlanuraIgnota: objeto
+#define FLAG_DUALOCKE_UV_OBJ_103C                0x103C // LlanuraIgnota: objeto
+#define FLAG_DUALOCKE_UV_OBJ_103B                0x103B // CavernaAnonima: objeto
+#define FLAG_DUALOCKE_UV_OBJ_103A                0x103A // CavernaAnonima: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1039                0x1039 // CavernaAnonima: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1038                0x1038 // GuaridaTorcida: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1037                0x1037 // GuaridaTorcida: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1036                0x1036 // GuaridaTorcida: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1035                0x1035 // CuevaFabulosa: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1034                0x1034 // CuevaFabulosa: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1033                0x1033 // CuevaFabulosa: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1032                0x1032 // BosqueSinSenda: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1031                0x1031 // BosqueSinSenda: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1030                0x1030 // BosqueSinSenda: objeto
+#define FLAG_DUALOCKE_UV_OBJ_102F                0x102F // CieloTormentoso: objeto
+#define FLAG_DUALOCKE_UV_OBJ_102E                0x102E // CieloTormentoso: objeto
+#define FLAG_DUALOCKE_UV_OBJ_102D                0x102D // CieloTormentoso: objeto
+#define FLAG_DUALOCKE_UV_OBJ_102C                0x102C // MonteEspejismo: objeto
+#define FLAG_DUALOCKE_UV_OBJ_102B                0x102B // MonteEspejismo: objeto
+#define FLAG_DUALOCKE_UV_OBJ_102A                0x102A // MonteEspejismo: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1029                0x1029 // CuevaEspejismo: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1028                0x1028 // CuevaEspejismo: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1027                0x1027 // CuevaEspejismo: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1026                0x1026 // CuevaEspejismo: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1025                0x1025 // BosqueEspejismo: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1024                0x1024 // BosqueEspejismo: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1023                0x1023 // BosqueEspejismo: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1022                0x1022 // IslaEspejismo: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1021                0x1021 // IslaEspejismo: objeto
+#define FLAG_DUALOCKE_UV_OBJ_1020                0x1020 // IslaEspejismo: objeto
+
 // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
 #define SPECIAL_FLAGS_START                     0x4000
 #define FLAG_HIDE_MAP_NAME_POPUP                (SPECIAL_FLAGS_START + 0x0)

@@ -24,6 +24,7 @@
 #include "decompress.h"
 #include "constants/region_map_sections.h"
 #include "heal_location.h"
+#include "dualocke_ultravuelo.h"
 #include "constants/field_specials.h"
 #include "constants/heal_locations.h"
 #include "constants/rgb.h"
@@ -1503,6 +1504,9 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
     case MAPSEC_ROUTE_10_POKECENTER:
         return FlagGet(FLAG_WORLD_MAP_ROUTE10_POKEMON_CENTER_1F) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_CITY_CANTFLY;
     default:
+        // Dualocke: los lugares del Ultravuelo se pueden elegir en VUELO si están abiertos; si no, no salen
+        if (Dualocke_EsLugarUltravuelo(mapSecId))
+            return Dualocke_LugarUltravueloAbierto(mapSecId) ? MAPSECTYPE_CITY_CANFLY : MAPSECTYPE_NONE;
         return MAPSECTYPE_ROUTE;
     }
 }
@@ -2367,6 +2371,26 @@ static void CreateFlyDestIcons(void)
             gSprites[spriteId].sIconMapSec = sFlyLocations[i].mapsec;
         }
     }
+
+    // Dualocke: los lugares del Ultravuelo abiertos (los cerrados no se ven)
+    for (i = 0; regionMapType == REGION_MAP_HOENN && i < Dualocke_NumLugaresUltravuelo(); i++)
+    {
+        u32 mapsec = Dualocke_MapsecLugarUltravuelo(i);
+
+        if (!Dualocke_LugarUltravueloAbierto(mapsec))
+            continue;
+        GetMapSecDimensions(mapsec, &x, &y, &width, &height);
+        x = (x + MAPCURSOR_X_MIN) * 8 + 4;
+        y = (y + MAPCURSOR_Y_MIN) * 8 + 4;
+        spriteId = CreateSpriteUnchecked(&sFlyDestIconSpriteTemplate, x, y, 10);
+        if (spriteId != MAX_SPRITES)
+        {
+            gSprites[spriteId].oam.shape = SPRITE_SHAPE(8x8);
+            gSprites[spriteId].callback = SpriteCB_FlyDestIcon;
+            StartSpriteAnim(&gSprites[spriteId], SPRITE_SHAPE(8x8));
+            gSprites[spriteId].sIconMapSec = mapsec;
+        }
+    }
 }
 
 // Draw a red outline box on the mapsec if its corresponding flag has been set
@@ -2512,6 +2536,8 @@ u32 FilterFlyDestination(struct RegionMap* regionMap)
     case MAPSEC_EVER_GRANDE_CITY:
         return (FlagGet(FLAG_LANDMARK_POKEMON_LEAGUE) && regionMap->posWithinMapSec == 0 ? HEAL_LOCATION_EVER_GRANDE_CITY_POKEMON_LEAGUE : HEAL_LOCATION_EVER_GRANDE_CITY);
     default:
+        if (Dualocke_EsLugarUltravuelo(regionMap->mapSecId)) // Dualocke: el punto de VUELO de su lugar
+            return Dualocke_LugarUltravueloCuracion(regionMap->mapSecId);
         if (sMapHealLocations[regionMap->mapSecId][2] != HEAL_LOCATION_NONE)
             return sMapHealLocations[regionMap->mapSecId][2];
         else

@@ -1,0 +1,66 @@
+{
+  "id": "MAP_BOSQUE_SIN_SENDA",
+  "name": "BosqueSinSenda",
+  "layout": "LAYOUT_BOSQUE_SIN_SENDA",
+  "music": "MUS_ROUTE120",
+  "region_map_section": "MAPSEC_BOSQUE_SIN_SENDA",
+  "requires_flash": false,
+  "weather": "WEATHER_FOG_HORIZONTAL",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "region": "REGION_HOENN",
+  "object_events": [
+    {
+      "local_id": "LOCALID_BOSQUE_SIN_SENDA_DOMINANTE",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
+      "x": 28,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "BosqueSinSenda_EventScript_Dominante",
+      "flag": "FLAG_DUALOCKE_DOMINANTE_SENDA"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 6,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_LAKE_GEM",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_DUALOCKE_UV_OBJ_1030"
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 28,
+      "y": 25,
+      "elevation": 3,
+      "item": "ITEM_MIRACLE_SEED",
+      "flag": "FLAG_DUALOCKE_UV_OBJ_1031"
+    },
+    {
+      "type": "hidden_item",
+      "x": 14,
+      "y": 10,
+      "elevation": 3,
+      "item": "ITEM_LEAF_STONE",
+      "flag": "FLAG_DUALOCKE_UV_OBJ_1032"
+    }
+  ]
+}

@@ -349,6 +349,116 @@
       "y": 12,
       "respawn_map": "MAP_SIX_ISLAND_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_SIX_ISLAND_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_ISLA_ESPEJISMO",
+      "map": "MAP_ISLA_ESPEJISMO",
+      "x": 19,
+      "y": 27,
+      "respawn_map": "MAP_ISLA_ESPEJISMO",
+      "respawn_npc": "LOCALID_NONE",
+      "respawn_x": 19,
+      "respawn_y": 27
+    },
+    {
+      "id": "HEAL_LOCATION_BOSQUE_ESPEJISMO",
+      "map": "MAP_BOSQUE_ESPEJISMO",
+      "x": 9,
+      "y": 23,
+      "respawn_map": "MAP_BOSQUE_ESPEJISMO",
+      "respawn_npc": "LOCALID_NONE",
+      "respawn_x": 9,
+      "respawn_y": 23
+    },
+    {
+      "id": "HEAL_LOCATION_CUEVA_ESPEJISMO",
+      "map": "MAP_CUEVA_ESPEJISMO",
+      "x": 29,
+      "y": 4,
+      "respawn_map": "MAP_CUEVA_ESPEJISMO",
+      "respawn_npc": "LOCALID_NONE",
+      "respawn_x": 29,
+      "respawn_y": 4
+    },
+    {
+      "id": "HEAL_LOCATION_MONTE_ESPEJISMO",
+      "map": "MAP_MONTE_ESPEJISMO",
+      "x": 17,
+      "y": 8,
+      "respawn_map": "MAP_MONTE_ESPEJISMO",
+      "respawn_npc": "LOCALID_NONE",
+      "respawn_x": 17,
+      "respawn_y": 8
+    },
+    {
+      "id": "HEAL_LOCATION_CIELO_TORMENTOSO",
+      "map": "MAP_CIELO_TORMENTOSO",
+      "x": 11,
+      "y": 16,
+      "respawn_map": "MAP_CIELO_TORMENTOSO",
+      "respawn_npc": "LOCALID_NONE",
+      "respawn_x": 11,
+      "respawn_y": 16
+    },
+    {
+      "id": "HEAL_LOCATION_BOSQUE_SIN_SENDA",
+      "map": "MAP_BOSQUE_SIN_SENDA",
+      "x": 8,
+      "y": 23,
+      "respawn_map": "MAP_BOSQUE_SIN_SENDA",
+      "respawn_npc": "LOCALID_NONE",
+      "respawn_x": 8,
+      "respawn_y": 23
+    },
+    {
+      "id": "HEAL_LOCATION_CUEVA_FABULOSA",
+      "map": "MAP_CUEVA_FABULOSA",
+      "x": 11,
+      "y": 28,
+      "respawn_map": "MAP_CUEVA_FABULOSA",
+      "respawn_npc": "LOCALID_NONE",
+      "respawn_x": 11,
+      "respawn_y": 28
+    },
+    {
+      "id": "HEAL_LOCATION_GUARIDA_TORCIDA",
+      "map": "MAP_GUARIDA_TORCIDA",
+      "x": 16,
+      "y": 11,
+      "respawn_map": "MAP_GUARIDA_TORCIDA",
+      "respawn_npc": "LOCALID_NONE",
+      "respawn_x": 16,
+      "respawn_y": 11
+    },
+    {
+      "id": "HEAL_LOCATION_CAVERNA_ANONIMA",
+      "map": "MAP_CAVERNA_ANONIMA",
+      "x": 12,
+      "y": 1,
+      "respawn_map": "MAP_CAVERNA_ANONIMA",
+      "respawn_npc": "LOCALID_NONE",
+      "respawn_x": 12,
+      "respawn_y": 1
+    },
+    {
+      "id": "HEAL_LOCATION_LLANURA_IGNOTA",
+      "map": "MAP_LLANURA_IGNOTA",
+      "x": 17,
+      "y": 24,
+      "respawn_map": "MAP_LLANURA_IGNOTA",
+      "respawn_npc": "LOCALID_NONE",
+      "respawn_x": 17,
+      "respawn_y": 24
+    },
+    {
+      "id": "HEAL_LOCATION_ISLA_CRECIENTE",
+      "map": "MAP_ISLA_CRECIENTE",
+      "x": 14,
+      "y": 22,
+      "respawn_map": "MAP_ISLA_CRECIENTE",
+      "respawn_npc": "LOCALID_NONE",
+      "respawn_x": 14,
+      "respawn_y": 22
     }
   ]
 }

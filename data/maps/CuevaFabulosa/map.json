@@ -1,0 +1,66 @@
+{
+  "id": "MAP_CUEVA_FABULOSA",
+  "name": "CuevaFabulosa",
+  "layout": "LAYOUT_CUEVA_FABULOSA",
+  "music": "MUS_CAVE_OF_ORIGIN",
+  "region_map_section": "MAPSEC_CUEVA_FABULOSA",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "region": "REGION_HOENN",
+  "object_events": [
+    {
+      "local_id": "LOCALID_CUEVA_FABULOSA_DOMINANTE",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
+      "x": 24,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CuevaFabulosa_EventScript_Dominante",
+      "flag": "FLAG_DUALOCKE_DOMINANTE_FABULOSA"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 13,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_LAKE_GEM",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_DUALOCKE_UV_OBJ_1033"
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 25,
+      "y": 20,
+      "elevation": 3,
+      "item": "ITEM_DRAGON_SCALE",
+      "flag": "FLAG_DUALOCKE_UV_OBJ_1034"
+    },
+    {
+      "type": "hidden_item",
+      "x": 17,
+      "y": 27,
+      "elevation": 3,
+      "item": "ITEM_MAX_REVIVE",
+      "flag": "FLAG_DUALOCKE_UV_OBJ_1035"
+    }
+  ]
+}

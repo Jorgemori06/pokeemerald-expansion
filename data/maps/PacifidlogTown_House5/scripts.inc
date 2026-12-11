@@ -4,6 +4,7 @@ PacifidlogTown_House5_MapScripts::
 PacifidlogTown_House5_EventScript_MirageIslandWatcher::
 	lock
 	faceplayer
+	call Dualocke_EventScript_AncianoLlanura  @ Dualocke: Ultravuelo, el Emblema Llanura
 	specialvar VAR_RESULT, IsMirageIslandPresent
 	goto_if_eq VAR_RESULT, TRUE, PacifidlogTown_House5_EventScript_MirageIslandPresent
 	msgbox PacifidlogTown_House5_Text_CantSeeMirageIslandToday, MSGBOX_DEFAULT

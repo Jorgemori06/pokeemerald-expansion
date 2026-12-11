@@ -147,7 +147,18 @@
     "Cantera",
     "PradoHadas",
     "IslaDragon",
-    "IslaDragon_Valle"
+    "IslaDragon_Valle",
+    "IslaEspejismo",
+    "BosqueEspejismo",
+    "CuevaEspejismo",
+    "MonteEspejismo",
+    "CieloTormentoso",
+    "BosqueSinSenda",
+    "CuevaFabulosa",
+    "GuaridaTorcida",
+    "CavernaAnonima",
+    "LlanuraIgnota",
+    "IslaCreciente"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",

@@ -9603,6 +9603,116 @@
       "secondary_tileset": "gTileset_EverGrande",
       "border_filepath": "data/layouts/IslaDragon_Valle/border.bin",
       "blockdata_filepath": "data/layouts/IslaDragon_Valle/map.bin"
+    },
+    {
+      "id": "LAYOUT_ISLA_ESPEJISMO",
+      "name": "IslaEspejismo_Layout",
+      "width": 38,
+      "height": 34,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/IslaEspejismo/border.bin",
+      "blockdata_filepath": "data/layouts/IslaEspejismo/map.bin"
+    },
+    {
+      "id": "LAYOUT_BOSQUE_ESPEJISMO",
+      "name": "BosqueEspejismo_Layout",
+      "width": 32,
+      "height": 28,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/BosqueEspejismo/border.bin",
+      "blockdata_filepath": "data/layouts/BosqueEspejismo/map.bin"
+    },
+    {
+      "id": "LAYOUT_CUEVA_ESPEJISMO",
+      "name": "CuevaEspejismo_Layout",
+      "width": 32,
+      "height": 16,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/CuevaEspejismo/border.bin",
+      "blockdata_filepath": "data/layouts/CuevaEspejismo/map.bin"
+    },
+    {
+      "id": "LAYOUT_MONTE_ESPEJISMO",
+      "name": "MonteEspejismo_Layout",
+      "width": 30,
+      "height": 31,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Lavaridge",
+      "border_filepath": "data/layouts/MonteEspejismo/border.bin",
+      "blockdata_filepath": "data/layouts/MonteEspejismo/map.bin"
+    },
+    {
+      "id": "LAYOUT_CIELO_TORMENTOSO",
+      "name": "CieloTormentoso_Layout",
+      "width": 27,
+      "height": 23,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Pacifidlog",
+      "border_filepath": "data/layouts/CieloTormentoso/border.bin",
+      "blockdata_filepath": "data/layouts/CieloTormentoso/map.bin"
+    },
+    {
+      "id": "LAYOUT_BOSQUE_SIN_SENDA",
+      "name": "BosqueSinSenda_Layout",
+      "width": 34,
+      "height": 29,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/BosqueSinSenda/border.bin",
+      "blockdata_filepath": "data/layouts/BosqueSinSenda/map.bin"
+    },
+    {
+      "id": "LAYOUT_CUEVA_FABULOSA",
+      "name": "CuevaFabulosa_Layout",
+      "width": 30,
+      "height": 31,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_MeteorFalls",
+      "border_filepath": "data/layouts/CuevaFabulosa/border.bin",
+      "blockdata_filepath": "data/layouts/CuevaFabulosa/map.bin"
+    },
+    {
+      "id": "LAYOUT_GUARIDA_TORCIDA",
+      "name": "GuaridaTorcida_Layout",
+      "width": 31,
+      "height": 31,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/GuaridaTorcida/border.bin",
+      "blockdata_filepath": "data/layouts/GuaridaTorcida/map.bin"
+    },
+    {
+      "id": "LAYOUT_CAVERNA_ANONIMA",
+      "name": "CavernaAnonima_Layout",
+      "width": 27,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/CavernaAnonima/border.bin",
+      "blockdata_filepath": "data/layouts/CavernaAnonima/map.bin"
+    },
+    {
+      "id": "LAYOUT_LLANURA_IGNOTA",
+      "name": "LlanuraIgnota_Layout",
+      "width": 36,
+      "height": 28,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/LlanuraIgnota/border.bin",
+      "blockdata_filepath": "data/layouts/LlanuraIgnota/map.bin"
+    },
+    {
+      "id": "LAYOUT_ISLA_CRECIENTE",
+      "name": "IslaCreciente_Layout",
+      "width": 40,
+      "height": 34,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/IslaCreciente/border.bin",
+      "blockdata_filepath": "data/layouts/IslaCreciente/map.bin"
     }
   ]
 }

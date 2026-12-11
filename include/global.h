@@ -283,6 +283,9 @@ struct SaveBlock3
     struct ItemSlot bagItems[BAG_ITEMS_COUNT];
     struct ItemSlot bagMedicine[BAG_MEDICINE_COUNT];
     struct ItemSlot bagMegaStones[BAG_MEGASTONES_COUNT];
+    // Dualocke: flags de DUALOCKE_FLAGS_START a DUALOCKE_FLAGS_END (GetFlagPointer, src/event_data.c). Al final:
+    // en una partida de antes salen a 0.
+    u8 dualockeFlags[DUALOCKE_FLAGS_COUNT / 8];
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;
